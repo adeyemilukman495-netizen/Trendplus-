@@ -22,7 +22,10 @@ async function loadOne(t){
  const url=cfg.api+"/en.wikipedia/all-access/all-agents/"+encodeURIComponent(t.article)+"/daily/"+dateA+"/"+dateB;
  let res;
  for(let attempt=0;attempt<4;attempt++){
-   res=await fetch(url,{headers:{Accept:"application/json","Api-User-Agent":"TrendPulse/1.0 (https://adeyemilukman495-netizen.github.io/Trendplus-/)"}});
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),12000);
+   try{res=await fetch(url,{headers:{Accept:"application/json","Api-User-Agent":"TrendPulse/1.0 (https://adeyemilukman495-netizen.github.io/Trendplus-/)"},signal:controller.signal});}
+   finally{clearTimeout(timer)}
    if(res.status===404)return {...t,views:0,previous:0,avg:0,growth:0,series:[],noData:true};
    if(res.status!==429&&res.status!==503)break;
    if(attempt===3)throw new Error("API "+res.status);
@@ -65,11 +68,17 @@ async function loadImages(){
 async function refreshData(){
  const unique=[...new Map(topics.map(t=>[t.article,t])).values()];
  const output=[];
- // Keep Wikimedia requests sequential to respect its Analytics API guidance.
- for(let i=0;i<unique.length;i++){
-   const t=unique[i];
-   try{output.push(await loadOne(t));}
-   catch(e){output.push({...t,views:0,previous:0,avg:0,growth:0,series:[],error:true});}
+ // Small batches keep requests responsive while avoiding a long blank homepage.
+ for(let i=0;i<unique.length;i+=4){
+   const batch=unique.slice(i,i+4);
+   const settled=await Promise.all(batch.map(async t=>{
+     try{return await loadOne(t);}
+     catch(e){return {...t,views:0,previous:0,avg:0,growth:0,series:[],error:true};}
+   }));
+   output.push(...settled);
+   const byArticle=new Map(output.map(x=>[x.article,x]));
+   records=topics.filter(t=>byArticle.has(t.article)).map(t=>({...byArticle.get(t.article),...t}));
+   render();
  }
  const byArticle=new Map(output.map(x=>[x.article,x]));
  records=topics.map(t=>({...byArticle.get(t.article),...t}));
@@ -109,8 +118,7 @@ function render(){
  const trend=[...all].sort((a,b)=>b.avg-a.avg);
  const rise=[...all].filter(t=>t.previous>=cfg.minimumViews).sort((a,b)=>b.growth-a.growth);
  renderList($("#home-trend"),trend.slice(0,6));
- const movieTopics=all.filter(t=>["movies","hollywood","international-movies","bollywood","nollywood","animation"].includes(t.category)).sort((a,b)=>b.avg-a.avg);
- renderList($("#home-movies"),movieTopics.slice(0,8));
+ // The dedicated film-catalog.js owns #home-movies; do not overwrite its cards here.
  renderList($("#home-rise"),rise.slice(0,6));
  const out=$("#out");
  if(out){
