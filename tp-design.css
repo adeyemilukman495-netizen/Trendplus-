@@ -420,3 +420,102 @@ body[data-feature="profile"] .tp-bottom-nav{background:rgba(33,31,28,.97)!import
   .points-card{padding:16px!important}
   .tiktok-profile-tabs a{gap:3px;font-size:.72rem}
 }
+
+/* 2026-11-29 full product polish: shared visual language for every primary destination. */
+:root{
+ --tp-ink:#171715;--tp-ink-2:#201f1c;--tp-panel:#292722;--tp-panel-2:#333029;
+ --tp-paper:#f3eee4;--tp-text:#f8f4ec;--tp-muted:#b8afa2;
+ --tp-line:rgba(248,244,236,.13);--tp-pulse:#ed7957;--tp-pulse-soft:#ffb69a;
+ --tp-accent:#e6ca88;--tp-radius:22px;--tp-ease:cubic-bezier(.2,.75,.25,1);
+}
+body{letter-spacing:-.008em}
+main{isolation:isolate}
+h1,h2,h3{ text-wrap:balance }
+p{max-width:72ch}
+a,button{ -webkit-tap-highlight-color:transparent }
+button,a,[role=button]{transition:color .18s var(--tp-ease),background .18s var(--tp-ease),border-color .18s var(--tp-ease),transform .18s var(--tp-ease),box-shadow .18s var(--tp-ease)}
+button:active,[role=button]:active{transform:scale(.985)}
+/* Shared page framing and hierarchy */
+body[data-feature],body:not([data-feature]){background-color:var(--tp-ink)!important}
+body[data-feature] main,body:not([data-feature]) main{color:var(--tp-text)}
+.page-h,.pina-welcome h1,.points-hero h1{letter-spacing:-.065em!important}
+.page-h{line-height:1.02!important}
+section{scroll-margin-top:88px}
+.card:hover,.points-card:hover,.pina-poster-card:hover,.cats a:hover{border-color:rgba(255,182,154,.45)!important;box-shadow:0 18px 42px rgba(0,0,0,.2);transform:translateY(-2px)}
+/* Home: clear editorial hero, crisp content rails and readable cards */
+.pina-home{max-width:1240px}
+.pina-welcome{min-height:300px;display:flex;flex-direction:column;justify-content:center}
+.pina-welcome h1{max-width:760px}
+.pina-intro{max-width:600px;font-size:clamp(.96rem,1.5vw,1.12rem)}
+.pina-section-head{margin-bottom:18px}
+.pina-poster-row{scrollbar-width:thin;scrollbar-color:var(--tp-panel-2) transparent;padding:4px 2px 14px}
+.pina-poster-card{transition:transform .2s var(--tp-ease),border-color .2s,box-shadow .2s}
+.pina-poster-card img{background:var(--tp-panel-2)}
+.pina-category-row a,.pina-poster-link{background:linear-gradient(145deg,var(--tp-panel),var(--tp-ink-2))!important}
+.pina-featured{box-shadow:var(--tp-shadow)}
+/* Discover: make search the unmistakable starting point */
+.discover-page{max-width:1240px}
+.discover-search{padding-top:clamp(26px,5vw,58px)}
+.discover-search-panel{display:grid;gap:12px;padding:clamp(16px,2.5vw,24px)!important}
+.discover-search-form{display:flex;align-items:stretch;flex-wrap:wrap}
+.discover-search-form input{flex:1 1 260px}
+.discover-search-form .btn{min-width:112px}
+.cats{gap:12px}
+.cats a{min-height:76px;font-weight:750}
+.discover-results-section{min-height:160px}
+/* Shorts: immersive shell without fabricating feed content */
+.shorts-app{background:radial-gradient(ellipse at 50% 0,rgba(237,121,87,.08),transparent 38%),var(--tp-ink)!important}
+.shorts-topbar{min-height:68px}
+.shorts-feed-switch{top:0}
+.shorts-empty{min-height:55vh;display:grid;align-content:center;justify-items:center;padding:28px}
+.shorts-empty p{max-width:420px;text-align:center}
+.shorts-create{box-shadow:0 8px 24px rgba(237,121,87,.16)!important}
+/* Community: messaging-product hierarchy and calm empty states */
+.wa-app{min-height:100svh;background:var(--tp-ink)!important}
+.wa-topbar{min-height:68px;padding-inline:clamp(14px,3vw,28px)!important}
+.wa-sidebar-heading h1{font-size:clamp(1.6rem,3vw,2.2rem)!important}
+.wa-room-list{scrollbar-width:thin;scrollbar-color:var(--tp-panel-2) transparent}
+.wa-room-list>*,.wa-chat-messages>*{border-radius:14px}
+.wa-search input{min-height:46px}
+.wa-create-button{min-height:44px;padding-inline:18px!important}
+.wa-chat-panel{min-width:0}
+.wa-welcome{min-height:48vh;display:grid;align-content:center;justify-items:center;padding:28px;text-align:center}
+/* Earn: reward dashboard with a single clear progress hierarchy */
+.points-page{max-width:1040px}
+.points-hero{position:relative;overflow:hidden;box-shadow:var(--tp-shadow)}
+.points-hero:after{content:"";position:absolute;right:-85px;top:-130px;width:280px;height:280px;border:1px solid rgba(255,182,154,.18);border-radius:50%;box-shadow:0 0 0 28px rgba(255,182,154,.035),0 0 0 58px rgba(255,182,154,.025);pointer-events:none}
+.points-grid{gap:14px}
+.points-card{padding:clamp(16px,2.5vw,22px)!important}
+.points-card .tag{color:var(--tp-pulse-soft)!important}
+.points-card button{min-height:44px}
+.points-quiz{border-color:var(--tp-line)!important;border-radius:20px!important}
+/* Profile: account identity, creator stats and settings feel cohesive */
+.profile-page{max-width:1040px}
+.tiktok-profile-panel{border-radius:26px!important;padding:clamp(18px,4vw,34px)!important}
+.tiktok-profile-stats>div{padding:12px 8px}
+.tiktok-profile-actions{gap:10px}
+.tiktok-profile-actions button{min-height:42px}
+.settings-menu-item,.settings-menu-link{min-height:46px;padding:12px 14px!important}
+.profile-creator-rewards{border-radius:18px!important}
+/* Navigation and forms */
+.tp-bottom-nav{max-width:720px;margin-inline:auto}
+.tp-bottom-nav a{min-width:0}
+input,select,textarea{min-height:44px}
+dialog{max-width:min(94vw,560px);max-height:88svh;overflow:auto}
+@media(min-width:900px){
+ .tp-bottom-nav{display:none!important}
+ body[data-feature=community] .wa-layout{max-width:1440px;margin-inline:auto}
+}
+@media(max-width:760px){
+ .pina-welcome{min-height:260px}
+ .discover-search-form{display:grid;grid-template-columns:1fr}
+ .discover-search-form .btn{width:100%}
+ .points-bucket{grid-template-columns:76px minmax(0,1fr);gap:13px}
+ .bucket-icon{min-height:84px;font-size:2.8rem}
+ .points-grid{grid-template-columns:1fr}
+ .wa-layout{border-radius:0!important}
+ .tiktok-profile-panel{margin-inline:0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
