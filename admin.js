@@ -3,6 +3,7 @@ const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const money=(n,c)=>new Intl.NumberFormat(undefined,{style:'currency',currency:c||'NGN',maximumFractionDigits:2}).format(Number(n)||0);
 const client=()=>window.TPBackend?.client;
 let rightsCache=[];
+let availableBalance=0,availableCurrency='NGN',singleCurrency=true;
 const loading=$('#admin-loading'),denied=$('#admin-denied'),app=$('#admin-app'),signout=$('#admin-signout');
 function deny(msg){loading.hidden=true;app.hidden=true;denied.hidden=false;$('#admin-denied-message').textContent=msg;}
 async function boot(){
@@ -32,6 +33,9 @@ async function refresh(){
  // Totals are separated by currency; show a total only when the ledger uses one currency.
  const currencies=[...new Set(entries.map(x=>x.currency))];
  const fmt=(key)=>currencies.length>1?'Multiple currencies':money(totals[key],currencies[0]||'NGN');
+ availableBalance=totals.income-totals.expense;availableCurrency=currencies[0]||'NGN';singleCurrency=currencies.length<=1;
+ $('#open-withdrawal').disabled=!singleCurrency||availableBalance<=0;
+ $('#open-withdrawal').textContent=singleCurrency?'Withdraw':'Withdraw (one currency at a time)';
  $('#total-income').textContent=fmt('income');$('#ads-income').textContent=fmt('ads');$('#tools-income').textContent=fmt('tools');$('#points-income').textContent=fmt('points');$('#total-expenses').textContent=fmt('expense');$('#net-balance').textContent=currencies.length>1?'Multiple currencies':money(totals.income-totals.expense,currencies[0]||'NGN');
  
  const number=n=>new Intl.NumberFormat().format(Number(n)||0);
@@ -136,6 +140,10 @@ $('#rights-copy-request').onclick=async()=>{
 $('#admin-refresh').onclick=()=>refresh().catch(e=>alert(e.message));
 signout.onclick=async()=>{await window.TPBackend.signOut();location.href='./profile.html'};
 $('#entry-date').value=new Date().toISOString().slice(0,10);
+$('#withdrawal-date').value=new Date().toISOString().slice(0,10);
+$('#open-withdrawal').onclick=()=>{if(!singleCurrency||availableBalance<=0)return;$('#withdrawal-available').value=money(availableBalance,availableCurrency);$('#withdrawal-currency').value=availableCurrency;$('#withdrawal-amount').max=availableBalance.toFixed(2);$('#withdrawal-amount').value='';$('#withdrawal-note').value='Owner withdrawal';$('#withdrawal-status').textContent='';$('#withdrawal-panel').hidden=false;$('#withdrawal-panel').scrollIntoView({behavior:'smooth',block:'start'});};
+$('#cancel-withdrawal').onclick=()=>{$('#withdrawal-panel').hidden=true;};
+$('#withdrawal-form').addEventListener('submit',async e=>{e.preventDefault();const status=$('#withdrawal-status');const amount=Number($('#withdrawal-amount').value);status.textContent='Checking balance…';try{await refresh();if(!singleCurrency)throw Error('Withdrawals require a single ledger currency.');if(!(amount>0))throw Error('Enter a withdrawal amount greater than zero.');if(amount>availableBalance+0.000001)throw Error('The withdrawal cannot exceed the current available balance of '+money(availableBalance,availableCurrency)+'.');const note=$('#withdrawal-note').value.trim()||'Owner withdrawal';const {error}=await client().from('admin_finance_entries').insert({entry_type:'expense',source:'other',amount,currency:availableCurrency,note:'Owner withdrawal — '+note,entry_date:$('#withdrawal-date').value||new Date().toISOString().slice(0,10)});if(error)throw error;status.textContent='Withdrawal recorded in the ledger. No bank or wallet transfer was made.';await refresh();$('#withdrawal-amount').value='';$('#withdrawal-available').value=money(availableBalance,availableCurrency);}catch(err){status.textContent=err.message||'Could not record withdrawal.'}});
 boot();
 setInterval(()=>{if(!document.hidden&&!app.hidden)refresh().catch(()=>{});},60000);
 })();
