@@ -25,10 +25,20 @@ async function details(t){
  }catch(_){return fallback}
 }
 function authorised(t){
- if(t.title==='Big Buck Bunny')return {url:'https://trendpulse.adigunlukman259.workers.dev/download/big-buck-bunny',name:'Big-Buck-Bunny.webm',type:'video/webm'};
- const records=Array.isArray(window.TP_AUTHORIZED_DOWNLOADS)?window.TP_AUTHORIZED_DOWNLOADS:[];
- const x=records.find(x=>x&&x.title===t.title&&x.direct_download===true&&x.rights_basis&&x.provider&&safeHttps(x.url));
- return x?{url:safeHttps(x.url),name:(t.title.replace(/[^a-z0-9_-]/gi,'_')+'.'+(x.file_extension||'mp4')),type:x.content_type||'video/mp4'}:null;
+ const slug=String(t.downloadSlug||'');
+ const validCommon=(/^[a-z0-9-]+$/.test(slug)&&t.downloadLicense&&safeHttps(t.downloadLicenseUrl)&&t.downloadAttribution&&safeHttps(t.downloadSourceUrl)&&t.downloadFormat);
+ if(!validCommon)return null;
+ if(t.mediaKind==='open-licence'&&t.downloadAuthorised===true){
+  return {url:'https://trendpulse.adigunlukman259.workers.dev/download/'+slug,name:t.downloadFilename||slug+'.webm',type:'video/webm',license:t.downloadLicense,licenseUrl:safeHttps(t.downloadLicenseUrl),attribution:t.downloadAttribution,sourceUrl:safeHttps(t.downloadSourceUrl),format:t.downloadFormat,provider:t.downloadProvider||'Open-licence publisher',label:'Download open-licence film'};
+ }
+ if(t.mediaKind==='rights-holder-approved'&&t.permissionStatus==='approved'&&t.permissionReference&&t.permissionDate&&Array.isArray(t.allowedTerritories)&&(t.allowedTerritories.includes('Nigeria')||t.allowedTerritories.includes('NG')||t.allowedTerritories.includes('Worldwide'))&&t.rightsHolder&&Array.isArray(t.permittedUses)&&t.permittedUses.includes('end-user-downloads')){
+  return {url:'https://trendpulse.adigunlukman259.workers.dev/download/'+slug,name:t.downloadFilename||slug+'.webm',type:'video/webm',license:t.downloadLicense,licenseUrl:safeHttps(t.downloadLicenseUrl),attribution:t.downloadAttribution,sourceUrl:safeHttps(t.downloadSourceUrl),format:t.downloadFormat,provider:t.downloadProvider||t.rightsHolder,label:'Download authorised film'};
+ }
+ return null;
+}
+function downloadMarkup(file){
+ if(!file)return '<p class="tp-film-download-note">Direct download is available only for verified open-licence or rights-holder-approved files. Use the legal viewing options above for commercial titles.</p>';
+ return '<a class="tp-film-download" href="'+esc(file.url)+'" download="'+esc(file.name)+'">'+esc(file.label||'Download authorised film')+' ↓</a><div class="tp-film-license"><strong>'+esc(file.license)+'</strong><p>Required credit: '+esc(file.attribution)+'</p><p>File: '+esc(file.format)+' · supplied by '+esc(file.provider)+'.</p><p><a href="'+esc(file.licenseUrl||file.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Read licence</a>'+(file.sourceUrl?' · <a href="'+esc(file.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Original source and file details</a>':'')+'</p><small>Source video is not edited by TrendPulse. Attribution is displayed for reuse under the listed licence.</small></div>';
 }
 function card(t,d,compact){
  const r=region(),country=REGIONS.find(x=>x[0]===r)[1],q=encodeURIComponent(t.title);
@@ -36,7 +46,7 @@ function card(t,d,compact){
  const trailer='https://www.youtube.com/results?search_query='+q+'+official+trailer';
  const file=authorised(t);
  const text=(d.summary||'Details are not available yet.').slice(0,compact?155:290);
- return '<article class="tp-film-card">'+(d.image?'<img class="tp-film-poster" loading="lazy" decoding="async" src="'+esc(d.image)+'" alt="Artwork for '+esc(t.title)+'">':'<div class="tp-film-poster tp-film-no-poster" aria-hidden="true">🎬<span>Poster unavailable</span></div>')+'<div class="tp-film-copy"><span class="tp-film-category">'+esc(t.category.replace(/-/g,' '))+'</span><h3>'+esc(t.title)+'</h3><p class="tp-film-release">'+esc(d.year?'Release year: '+d.year:'Release date not confirmed')+'</p><p class="tp-film-summary">'+esc(text)+(d.summary&&d.summary.length>(compact?155:290)?'…':'')+'</p><div class="tp-film-actions"><a href="'+esc(trailer)+'" target="_blank" rel="noopener noreferrer">Official trailer search ↗</a><a href="'+esc(d.article)+'" target="_blank" rel="noopener noreferrer">Title details ↗</a></div><a class="tp-film-watch" href="'+esc(watch)+'" target="_blank" rel="noopener noreferrer">Find legal viewing options · '+esc(country)+' ↗</a>'+(file?'<a class="tp-film-download" href="'+esc(file.url)+'" '+(file.url.includes('trendpulse.adigunlukman259.workers.dev')?'':'target="_blank" rel="noopener noreferrer"')+' download="'+esc(file.name)+'">Download authorised file ↓</a>':'<p class="tp-film-download-note">Direct download is shown only when a verified rights-holder file is configured. Use the official viewing options above for commercial titles.</p>')+'</div></article>';
+ return '<article class="tp-film-card">'+(d.image?'<img class="tp-film-poster" loading="lazy" decoding="async" src="'+esc(d.image)+'" alt="Artwork for '+esc(t.title)+'">':'<div class="tp-film-poster tp-film-no-poster" aria-hidden="true">🎬<span>Poster unavailable</span></div>')+'<div class="tp-film-copy"><span class="tp-film-category">'+esc(t.category.replace(/-/g,' '))+'</span><h3>'+esc(t.title)+'</h3><p class="tp-film-release">'+esc(d.year?'Release year: '+d.year:'Release date not confirmed')+'</p><p class="tp-film-summary">'+esc(text)+(d.summary&&d.summary.length>(compact?155:290)?'…':'')+'</p><div class="tp-film-actions"><a href="'+esc(trailer)+'" target="_blank" rel="noopener noreferrer">Official trailer search ↗</a><a href="'+esc(d.article)+'" target="_blank" rel="noopener noreferrer">Title details ↗</a></div><a class="tp-film-watch" href="'+esc(watch)+'" target="_blank" rel="noopener noreferrer">Find legal viewing options · '+esc(country)+' ↗</a>'+downloadMarkup(file)+'</div></article>';
 }
 async function render(root,list,compact){
  if(!root)return;

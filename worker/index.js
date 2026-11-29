@@ -2,10 +2,43 @@ const ALLOWED_ORIGIN = "https://adeyemilukman495-netizen.github.io";
 
 const FILES = {
   "big-buck-bunny": {
-    // Wikimedia Commons' original, openly licensed Big Buck Bunny file.
-    // CC BY 3.0 attribution: (c) copyright Blender Foundation | www.bigbuckbunny.org
     url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/41/Big_Buck_Bunny_medium.ogv/Big_Buck_Bunny_medium.ogv.480p.vp9.webm",
     filename: "Big-Buck-Bunny.webm",
+    contentType: "video/webm"
+  },
+  "sintel": {
+    url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f1/Sintel_movie_4K.webm/Sintel_movie_4K.webm.720p.vp9.webm",
+    filename: "Sintel-720p.webm",
+    contentType: "video/webm"
+  },
+  "tears-of-steel": {
+    url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cb/Tears_of_Steel_1080p.webm/Tears_of_Steel_1080p.webm.720p.vp9.webm",
+    filename: "Tears-of-Steel-720p.webm",
+    contentType: "video/webm"
+  },
+  "elephants-dream": {
+    url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/28/Elephants_Dream_%282006%29_1080p24.webm/Elephants_Dream_%282006%29_1080p24.webm.720p.vp9.webm",
+    filename: "Elephants-Dream-720p.webm",
+    contentType: "video/webm"
+  },
+  "spring": {
+    url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a5/Spring_-_Blender_Open_Movie.webm/Spring_-_Blender_Open_Movie.webm.720p.vp9.webm",
+    filename: "Spring-720p.webm",
+    contentType: "video/webm"
+  },
+  "glass-half": {
+    url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/02/Glass_Half_-_Blender_Open_Movie-full_movie.webm/Glass_Half_-_Blender_Open_Movie-full_movie.webm.720p.vp9.webm",
+    filename: "Glass-Half-720p.webm",
+    contentType: "video/webm"
+  },
+  "coffee-run": {
+    url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/Coffee_Run_-_Blender_Open_Movie-full_movie.webm/Coffee_Run_-_Blender_Open_Movie-full_movie.webm.720p.vp9.webm",
+    filename: "Coffee-Run-720p.webm",
+    contentType: "video/webm"
+  },
+  "charge": {
+    url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/Charge_-_Blender_Open_Movie-full_movie.webm/Charge_-_Blender_Open_Movie-full_movie.webm.720p.vp9.webm",
+    filename: "Charge-720p.webm",
     contentType: "video/webm"
   }
 };
