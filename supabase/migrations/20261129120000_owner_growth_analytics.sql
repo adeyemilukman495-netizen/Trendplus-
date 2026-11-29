@@ -87,7 +87,7 @@ begin
     'registrations_today',(select count(*) from auth.users where created_at >= date_trunc('day',now())),
     'registrations_7d',(select count(*) from auth.users where created_at >= now()-interval '7 days'),
     'registrations_30d',(select count(*) from auth.users where created_at >= now()-interval '30 days'),
-    'active_signed_in_30d',(select count(distinct user_id) from events30 where user_id is not null),
+    'active_signed_in_30d',(select count(distinct user_id) from activity),
     'returning_visitors_30d',(select count(*) from (select visitor_id from events30 where event_type='page_view' group by visitor_id having count(distinct created_at::date)>1) r),
     'page_views_30d',(select count(*) from events30 where event_type='page_view'),
     'sessions_30d',(select count(distinct session_id) from events30 where event_type='page_view'),
