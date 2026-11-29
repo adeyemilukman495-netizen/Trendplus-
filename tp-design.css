@@ -650,3 +650,25 @@ body{background:radial-gradient(ellipse at 90% -10%,rgba(37,244,238,.075),transp
 .wa-chat-mark,.wa-room-avatar,.bucket-icon,.cats a span{background:rgba(37,244,238,.1)!important;color:var(--tp-accent)!important}
 .points-track>span,.points-fill,.xp-level-track>span,.profile-rewards-track>span{background:linear-gradient(90deg,var(--tp-pulse),var(--tp-accent))!important}
 :focus-visible{outline-color:var(--tp-accent)!important}
+
+
+/* Cache-busted home palette correction: no legacy amber/orange on the home header. */
+body[data-page="home"]{background:#08090c!important;color:#f7f7fb!important}
+body[data-page="home"] .top{background:rgba(8,9,12,.97)!important;border-color:rgba(255,255,255,.12)!important}
+body[data-page="home"] .logo span{color:#25f4ee!important}
+body[data-page="home"] nav a[aria-current=page]{background:rgba(37,244,238,.12)!important;color:#25f4ee!important}
+body[data-page="home"] .pina-welcome{background:linear-gradient(115deg,#111217,#08090c)!important;border-color:rgba(37,244,238,.2)!important}
+body[data-page="home"] .pina-welcome h1 span,body[data-page="home"] .pina-eyebrow{color:#25f4ee!important}
+body[data-page="home"] .pina-search{background:#191b22!important;border:1px solid rgba(255,255,255,.14)!important;color:#f7f7fb!important}
+body[data-page="home"] .pina-search input{color:#f7f7fb!important}
+body[data-page="home"] .pina-search input::placeholder{color:#a7a9b5!important}
+body[data-page="home"] .pina-search button{background:#fe2c55!important;color:#fff!important}
+body[data-page="home"] .pina-section-head>a{color:#25f4ee!important}
+body[data-page="home"] .tp-film-card{min-height:190px;align-items:start;background:#191b22!important;border:1px solid rgba(255,255,255,.13)!important;border-top:2px solid #25f4ee!important;box-shadow:none!important}
+body[data-page="home"] .tp-film-copy{display:block!important;min-width:0;color:#f7f7fb!important}
+body[data-page="home"] .tp-film-copy h3,body[data-page="home"] .tp-film-summary{color:#f7f7fb!important}
+body[data-page="home"] .tp-film-category,body[data-page="home"] .tp-film-actions a{color:#25f4ee!important}
+body[data-page="home"] .tp-film-poster{background:#242631!important}
+body[data-page="home"] .tp-film-download-options,body[data-page="home"] .tp-film-watch{background:rgba(37,244,238,.1)!important;color:#25f4ee!important;border-color:rgba(37,244,238,.35)!important}
+body[data-page="home"] .tp-film-download{background:#fe2c55!important;color:#fff!important;border-color:#fe2c55!important}
+body[data-page="home"] .pina-loading,body[data-page="home"] .pina-empty{color:#a7a9b5!important;border-color:rgba(255,255,255,.18)!important}
