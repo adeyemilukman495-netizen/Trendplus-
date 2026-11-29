@@ -16,3 +16,28 @@
 .rights-status.rejected,.rights-status.expired{background:#442526;color:#ffb4ae}
 .rights-edit{padding:7px 10px;font-size:.78rem}
 @media(max-width:480px){.rights-actions{display:grid;grid-template-columns:1fr}.rights-actions .admin-button{width:100%}}
+
+/* Owner console information architecture and growth analytics */
+.admin-subnav{position:sticky;top:58px;z-index:8;display:flex;gap:7px;overflow-x:auto;padding:10px;margin:0 0 20px;background:#0b1422ed;border:1px solid #293952;border-radius:13px;backdrop-filter:blur(14px)}
+.admin-subnav a{flex:0 0 auto;padding:8px 12px;border-radius:9px;color:#dbe5f5;text-decoration:none;font-size:.8rem;font-weight:750;background:#172338}
+.admin-subnav a:hover,.admin-subnav a:focus-visible{background:#253854;outline:2px solid #a6f36b;outline-offset:1px}
+.admin-panel[id],.admin-heading[id]{scroll-margin-top:120px}
+.growth-panel{margin-bottom:20px}
+.growth-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 22px}
+.growth-metrics .traffic-card{min-width:0}
+.growth-metrics .traffic-card strong{font-size:clamp(1.25rem,2.7vw,1.8rem)}
+.growth-metrics .traffic-card small{color:#8fa0b9;font-size:.72rem}
+.growth-columns{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:18px 0}
+.growth-columns h3,.growth-users h3{font-size:1rem;margin:0 0 12px}
+.growth-daily{height:150px;display:flex;align-items:flex-end;gap:4px;padding:10px 0 0;border-bottom:1px solid #33425c;overflow:hidden}
+.growth-day{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px}
+.growth-day i{width:70%;max-width:13px;min-height:2px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#25f4ee,#fe2c55)}
+.growth-day small{font-size:.55rem;color:#8494ad;white-space:nowrap;transform:rotate(-45deg);transform-origin:center top}
+.growth-stat-list{display:grid;gap:8px}
+.growth-stat-list>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 13px;background:#0b1422;border:1px solid #293952;border-radius:11px}
+.growth-stat-list span{color:#aab7cc;font-size:.84rem}
+.growth-stat-list b{font-size:1.1rem}
+.growth-users{margin-top:22px}
+.growth-handle{display:block;color:#8fa0b9;font-size:.72rem;margin-top:4px}
+@media(max-width:800px){.growth-columns{grid-template-columns:1fr}.growth-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.admin-subnav{top:54px;margin-left:-2px;margin-right:-2px}.growth-metrics{gap:8px}.growth-metrics .traffic-card{padding:11px}.growth-stat-list>div{padding:10px}.growth-stat-list span{font-size:.78rem}}
