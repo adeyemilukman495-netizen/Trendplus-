@@ -26,16 +26,19 @@ async function details(t){
 }
 function authorised(t){
  const slug=String(t.downloadSlug||'');
- if(t.downloadAuthorised===true&&/^[a-z0-9-]+$/.test(slug)&&t.downloadLicense&&safeHttps(t.downloadLicenseUrl)&&t.downloadAttribution&&safeHttps(t.downloadSourceUrl)&&t.downloadFormat){
-  return {url:'https://trendpulse.adigunlukman259.workers.dev/download/'+slug,name:t.downloadFilename||slug+'.webm',type:'video/webm',license:t.downloadLicense,licenseUrl:safeHttps(t.downloadLicenseUrl),attribution:t.downloadAttribution,sourceUrl:safeHttps(t.downloadSourceUrl),format:t.downloadFormat,provider:t.downloadProvider||'Rights-holder source'};
+ const validCommon=(/^[a-z0-9-]+$/.test(slug)&&t.downloadLicense&&safeHttps(t.downloadLicenseUrl)&&t.downloadAttribution&&safeHttps(t.downloadSourceUrl)&&t.downloadFormat);
+ if(!validCommon)return null;
+ if(t.mediaKind==='open-licence'&&t.downloadAuthorised===true){
+  return {url:'https://trendpulse.adigunlukman259.workers.dev/download/'+slug,name:t.downloadFilename||slug+'.webm',type:'video/webm',license:t.downloadLicense,licenseUrl:safeHttps(t.downloadLicenseUrl),attribution:t.downloadAttribution,sourceUrl:safeHttps(t.downloadSourceUrl),format:t.downloadFormat,provider:t.downloadProvider||'Open-licence publisher',label:'Download open-licence film'};
  }
- const records=Array.isArray(window.TP_AUTHORIZED_DOWNLOADS)?window.TP_AUTHORIZED_DOWNLOADS:[];
- const x=records.find(x=>x&&x.title===t.title&&x.direct_download===true&&x.rights_basis&&x.provider&&safeHttps(x.url));
- return x?{url:safeHttps(x.url),name:(t.title.replace(/[^a-z0-9_-]/gi,'_')+'.'+(x.file_extension||'mp4')),type:x.content_type||'video/mp4',license:x.rights_basis,licenseUrl:safeHttps(x.license_url),attribution:x.attribution||'',sourceUrl:safeHttps(x.source_url),format:x.format||x.content_type||'Verified file'}:null;
+ if(t.mediaKind==='rights-holder-approved'&&t.permissionStatus==='approved'&&t.permissionReference&&t.permissionDate&&Array.isArray(t.allowedTerritories)&&(t.allowedTerritories.includes('Nigeria')||t.allowedTerritories.includes('NG')||t.allowedTerritories.includes('Worldwide'))&&t.rightsHolder&&Array.isArray(t.permittedUses)&&t.permittedUses.includes('end-user-downloads')){
+  return {url:'https://trendpulse.adigunlukman259.workers.dev/download/'+slug,name:t.downloadFilename||slug+'.webm',type:'video/webm',license:t.downloadLicense,licenseUrl:safeHttps(t.downloadLicenseUrl),attribution:t.downloadAttribution,sourceUrl:safeHttps(t.downloadSourceUrl),format:t.downloadFormat,provider:t.downloadProvider||t.rightsHolder,label:'Download authorised film'};
+ }
+ return null;
 }
 function downloadMarkup(file){
  if(!file)return '<p class="tp-film-download-note">Direct download is available only for verified open-licence or rights-holder-approved files. Use the legal viewing options above for commercial titles.</p>';
- return '<a class="tp-film-download" href="'+esc(file.url)+'" download="'+esc(file.name)+'">Download open-licence film ↓</a><div class="tp-film-license"><strong>'+esc(file.license)+'</strong><p>Required credit: '+esc(file.attribution)+'</p><p>File: '+esc(file.format)+' · supplied by '+esc(file.provider)+'.</p><p><a href="'+esc(file.licenseUrl||file.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Read licence</a>'+(file.sourceUrl?' · <a href="'+esc(file.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Original source and file details</a>':'')+'</p><small>Source video is not edited by TrendPulse. Attribution is displayed for reuse under the listed licence.</small></div>';
+ return '<a class="tp-film-download" href="'+esc(file.url)+'" download="'+esc(file.name)+'">'+esc(file.label||'Download authorised film')+' ↓</a><div class="tp-film-license"><strong>'+esc(file.license)+'</strong><p>Required credit: '+esc(file.attribution)+'</p><p>File: '+esc(file.format)+' · supplied by '+esc(file.provider)+'.</p><p><a href="'+esc(file.licenseUrl||file.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Read licence</a>'+(file.sourceUrl?' · <a href="'+esc(file.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Original source and file details</a>':'')+'</p><small>Source video is not edited by TrendPulse. Attribution is displayed for reuse under the listed licence.</small></div>';
 }
 function card(t,d,compact){
  const r=region(),country=REGIONS.find(x=>x[0]===r)[1],q=encodeURIComponent(t.title);
