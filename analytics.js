@@ -11,7 +11,8 @@
  const session=get('tp_analytics_session_v1',sessionStorage);
  const path=location.pathname.slice(0,300)||'/';
  const dedupe='tp_analytics_last_'+path;
- try{const last=Number(sessionStorage.getItem(dedupe)||0);if(Date.now()-last<30000)return;sessionStorage.setItem(dedupe,String(Date.now()))}catch(e){}
+ let shouldSendPageView=true;
+ try{const last=Number(sessionStorage.getItem(dedupe)||0);if(Date.now()-last<30000)shouldSendPageView=false;else sessionStorage.setItem(dedupe,String(Date.now()))}catch(e){}
  const referrer=(()=>{try{return document.referrer?new URL(document.referrer).hostname.slice(0,255):null}catch(e){return null}})();
  const db=()=>window.TPBackend?.client||window.supabase.createClient(window.TRENDPULSE_SUPABASE_URL,window.TRENDPULSE_SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  const sendEvent=async(eventType,eventPath)=>{
@@ -29,6 +30,6 @@
   try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1')}catch(e){}
   sendEvent('short_view','/shorts/'+id);
  };
- const send=()=>sendEvent('page_view',path);
+ const send=()=>{if(shouldSendPageView)sendEvent('page_view',path)};
  if(document.readyState==='complete')send();else window.addEventListener('load',send,{once:true});
 })();
