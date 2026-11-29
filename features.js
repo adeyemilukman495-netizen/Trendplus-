@@ -31,9 +31,9 @@ draw();
 function posts(){
 const root=$('#community-root'),roomList=$('#community-room-list'),chat=$('#community-chat'),welcome=$('#community-welcome');
 const signIn=$('#community-signin'),title=$('#community-room-title'),subtitle=$('#community-room-subtitle'),feed=$('#community-chat-messages'),form=$('#community-message-form'),input=$('#community-message-input'),send=$('#community-send'),back=$('#community-back');
-const searchBox=$('#community-search'),filterButtons=[...document.querySelectorAll('[data-room-filter]')];let roomFilter='all';
-function filterRoomRows(){const q=(searchBox?.value||'').trim().toLowerCase();roomList.querySelectorAll('.wa-room').forEach(row=>{const matchesText=!q||row.dataset.roomName.includes(q)||row.dataset.roomCategory.includes(q);const matchesFilter=roomFilter==='all'||roomFilter==='groups'||(roomFilter==='unread'&&false)||(roomFilter==='favourites'&&JSON.parse(localStorage.getItem('tp-community-favourites')||'[]').includes(row.dataset.roomName));row.hidden=!(matchesText&&matchesFilter)});}
-searchBox?.addEventListener('input',filterRoomRows);filterButtons.forEach(button=>button.addEventListener('click',()=>{roomFilter=button.dataset.roomFilter;filterButtons.forEach(x=>x.classList.toggle('active',x===button));filterRoomRows()}));
+const searchBox=$('#community-search'),filterButtons=[...document.querySelectorAll('[data-room-filter]')];
+function filterRoomRows(){const q=(searchBox?.value||'').trim().toLowerCase();roomList.querySelectorAll('.wa-room').forEach(row=>{const matchesText=!q||row.dataset.roomName.includes(q)||row.dataset.roomCategory.includes(q);row.hidden=!matchesText;});}
+searchBox?.addEventListener('input',filterRoomRows);filterButtons.forEach(button=>button.addEventListener('click',()=>{filterButtons.forEach(x=>x.classList.toggle('active',x===button));filterRoomRows()}));
 let currentUser=null,activeRoom=null,activeChannel=null,typingTimer=null;
 const stamp=value=>new Date(value).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
 function appendMessage(item){
