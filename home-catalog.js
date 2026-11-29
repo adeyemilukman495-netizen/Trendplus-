@@ -19,26 +19,46 @@ function feature(show){
  root.querySelector('.pina-featured-copy').innerHTML='<span class="pina-label">FEATURED DISCOVERY</span><h2>'+esc(show.name)+'</h2><p>'+esc((show.summary||'Explore this series and discover more titles in the TrendPulse catalogue.').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,190))+'</p><a class="pina-primary" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View title <span>→</span></a>';
  const art=root.querySelector('.pina-featured-art');if(art)art.style.display=image?'none':'block';
 }
+async function fetchPage(page){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+ try{
+  const response=await fetch('https://api.tvmaze.com/shows?page='+page,{headers:{Accept:'application/json'},signal:controller.signal});
+  if(!response.ok)throw new Error('TVmaze returned '+response.status);
+  const data=await response.json();
+  return Array.isArray(data)?data.filter(s=>s&&s.name&&s.url):[];
+ }finally{clearTimeout(timer)}
+}
 async function load(){
  const ids=['home-popular','home-latest','home-anime','home-drama'];
+ let shows=[],cachedShows=[];
  try{
-  let shows=[];
-  try{const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');if(cached&&Date.now()-cached.time<cacheAge&&Array.isArray(cached.shows))shows=cached.shows;}catch(e){}
-  if(!shows.length){
-   const pages=await Promise.all([0,1].map(async page=>{const response=await fetch('https://api.tvmaze.com/shows?page='+page,{headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Catalogue request failed');return response.json()}));
-   shows=pages.flat().filter(s=>s&&s.name&&s.url);
+  const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');
+  if(cached&&Array.isArray(cached.shows))cachedShows=cached.shows.filter(s=>s&&s.name&&s.url);
+  if(cachedShows.length&&Date.now()-Number(cached.time||0)<cacheAge)shows=cachedShows;
+ }catch(e){}
+ if(!shows.length){
+  const pages=await Promise.allSettled([fetchPage(0),fetchPage(1)]);
+  shows=pages.filter(x=>x.status==='fulfilled').flatMap(x=>x.value);
+  if(shows.length){
+   shows=[...new Map(shows.map(s=>[s.id||s.url,s])).values()];
    try{localStorage.setItem(cacheKey,JSON.stringify({time:Date.now(),shows}))}catch(e){}
+  }else if(cachedShows.length){
+   shows=cachedShows;
   }
-  const rated=shows.filter(s=>s.rating?.average!=null&&Number.isFinite(Number(s.rating.average))).sort((a,b)=>Number(b.rating.average)-Number(a.rating.average));
-  const latest=shows.filter(s=>s.premiered).sort((a,b)=>String(b.premiered).localeCompare(String(a.premiered)));
-  const anime=shows.filter(s=>(s.genres||[]).some(g=>/anime|animation/i.test(g)));
-  const drama=shows.filter(s=>(s.genres||[]).some(g=>/drama/i.test(g)));
-  feature(rated[0]||latest[0]);
-  drawRow(ids[0],rated.slice(0,18));
-  drawRow(ids[1],latest.slice(0,18));
-  drawRow(ids[2],anime.slice(0,18));
-  drawRow(ids[3],drama.slice(0,18));
- }catch(error){ids.forEach(id=>{const root=$(id);if(root)root.innerHTML='<p class="pina-empty">The catalogue is temporarily unavailable. Please refresh later.</p>'});}
+ }
+ if(!shows.length){
+  ids.forEach(id=>{const root=$(id);if(root)root.innerHTML='<p class="pina-empty">The live catalogue is temporarily unavailable. Please try again shortly.</p>'});
+  return;
+ }
+ const rated=shows.filter(s=>s.rating?.average!=null&&Number.isFinite(Number(s.rating.average))).sort((a,b)=>Number(b.rating.average)-Number(a.rating.average));
+ const latest=shows.filter(s=>s.premiered).sort((a,b)=>String(b.premiered).localeCompare(String(a.premiered)));
+ const anime=shows.filter(s=>(s.genres||[]).some(g=>/anime|animation/i.test(g)));
+ const drama=shows.filter(s=>(s.genres||[]).some(g=>/drama/i.test(g)));
+ feature(rated[0]||latest[0]);
+ drawRow(ids[0],rated.slice(0,18));
+ drawRow(ids[1],latest.slice(0,18));
+ drawRow(ids[2],anime.slice(0,18));
+ drawRow(ids[3],drama.slice(0,18));
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
 })();
