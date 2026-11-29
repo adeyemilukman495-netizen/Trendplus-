@@ -2,9 +2,11 @@ const ALLOWED_ORIGIN = "https://adeyemilukman495-netizen.github.io";
 
 const FILES = {
   "big-buck-bunny": {
-    url: "https://video.blender.org/static/webseed/bf1f3fb5-b119-4f9f-9930-8e20e892b898-720.mp4",
-    filename: "Big-Buck-Bunny.mp4",
-    contentType: "video/mp4"
+    // Wikimedia Commons' original, openly licensed Big Buck Bunny file.
+    // CC BY 3.0 attribution: (c) copyright Blender Foundation | www.bigbuckbunny.org
+    url: "https://upload.wikimedia.org/wikipedia/commons/4/41/Big_Buck_Bunny_medium.ogv",
+    filename: "Big-Buck-Bunny.ogv",
+    contentType: "video/ogg"
   }
 };
 
@@ -58,7 +60,7 @@ export default {
       upstream = await fetch(file.url, {
         method: request.method,
         headers: upstreamHeaders,
-        redirect: "error"
+        redirect: "follow"
       });
     } catch {
       return errorResponse("The publisher file is temporarily unavailable.", 502, origin);
