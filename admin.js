@@ -1,7 +1,8 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=(n,c)=>new Intl.NumberFormat(undefined,{style:'currency',currency:c||'NGN',maximumFractionDigits:2}).format(Number(n)||0);
-const client=()=>window.TPBackend?.client;\nlet rightsCache=[];
+const client=()=>window.TPBackend?.client;
+let rightsCache=[];
 const loading=$('#admin-loading'),denied=$('#admin-denied'),app=$('#admin-app'),signout=$('#admin-signout');
 function deny(msg){loading.hidden=true;app.hidden=true;denied.hidden=false;$('#admin-denied-message').textContent=msg;}
 async function boot(){
@@ -112,7 +113,8 @@ $('#rights-copy-request').onclick=async()=>{
  try{await navigator.clipboard.writeText('Subject: '+subject+'\n\n'+body);$('#rights-status-message').textContent='Permission request email copied. Review it and send it to the verified official licensing contact.'}
  catch(_){$('#rights-status-message').textContent='Clipboard unavailable on this browser. You can prepare the request using the wording in the licensing section.'}
 };
-\n$('#admin-refresh').onclick=()=>refresh().catch(e=>alert(e.message));
+
+$('#admin-refresh').onclick=()=>refresh().catch(e=>alert(e.message));
 signout.onclick=async()=>{await window.TPBackend.signOut();location.href='./profile.html'};
 $('#entry-date').value=new Date().toISOString().slice(0,10);
 boot();
