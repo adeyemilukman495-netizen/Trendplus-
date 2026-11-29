@@ -3,6 +3,10 @@
 alter table public.site_analytics_events
   add column if not exists user_id uuid references auth.users(id) on delete set null;
 
+alter table public.site_analytics_events drop constraint if exists site_analytics_events_event_type_check;
+alter table public.site_analytics_events add constraint site_analytics_events_event_type_check
+  check (event_type in ('page_view','short_view'));
+
 drop policy if exists "Public can record page views" on public.site_analytics_events;
 create policy "Public can record privacy-safe analytics events"
 on public.site_analytics_events for insert
