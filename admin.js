@@ -19,13 +19,14 @@ async function boot(){
 }
 async function refresh(){
  const db=client();
- const [{data:entries,error:e1},{data:services,error:e2},{data:analytics,error:e3},{data:rights,error:e4}]=await Promise.all([
+ const [{data:entries,error:e1},{data:services,error:e2},{data:analytics,error:e3},{data:growth,error:e5},{data:rights,error:e4}]=await Promise.all([
   db.from('admin_finance_entries').select('*').order('entry_date',{ascending:false}).limit(300),
   db.from('admin_services').select('*').order('updated_at',{ascending:false}),
   db.rpc('get_trendpulse_analytics'),
+  db.rpc('get_trendpulse_growth_analytics'),
   db.from('admin_media_rights').select('*').order('updated_at',{ascending:false}).limit(200)
  ]);
- if(e1)throw e1;if(e2)throw e2;if(e3)throw e3;
+ if(e1)throw e1;if(e2)throw e2;if(e3)throw e3;if(e5)throw e5;
  const totals={income:0,expense:0,ads:0,tools:0,points:0};
  for(const x of entries){const amount=Number(x.amount)||0;if(x.entry_type==='income'){totals.income+=amount;if(x.source in totals)totals[x.source]+=amount}else totals.expense+=amount}
  // Totals are separated by currency; show a total only when the ledger uses one currency.
@@ -33,6 +34,25 @@ async function refresh(){
  const fmt=(key)=>currencies.length>1?'Multiple currencies':money(totals[key],currencies[0]||'NGN');
  $('#total-income').textContent=fmt('income');$('#ads-income').textContent=fmt('ads');$('#tools-income').textContent=fmt('tools');$('#points-income').textContent=fmt('points');$('#total-expenses').textContent=fmt('expense');$('#net-balance').textContent=currencies.length>1?'Multiple currencies':money(totals.income-totals.expense,currencies[0]||'NGN');
  
+ const number=n=>new Intl.NumberFormat().format(Number(n)||0);
+ $('#growth-registrations').textContent=number(growth.registrations_30d);
+ $('#growth-registrations-today').textContent=number(growth.registrations_today)+' today · '+number(growth.registrations_7d)+' this week';
+ $('#growth-accounts').textContent=number(growth.registered_accounts);
+ $('#growth-active-users').textContent=number(growth.active_signed_in_30d);
+ $('#growth-returning').textContent=number(growth.returning_visitors_30d);
+ $('#growth-pageviews').textContent=number(growth.page_views_30d);
+ $('#growth-sessions').textContent=number(growth.sessions_30d);
+ $('#growth-shorts-uploaded').textContent=number(growth.public_shorts_total);
+ $('#growth-shorts-views').textContent=number(growth.short_views_total);
+ $('#growth-shorts-views-month').textContent=number(growth.short_views_30d);
+ $('#growth-community-posts').textContent=number(growth.community_posts_30d);
+ $('#growth-community-messages').textContent=number(growth.community_messages_30d);
+ $('#growth-community-comments').textContent=number(growth.community_comments_30d);
+ $('#growth-updated').textContent='Updated '+new Date().toLocaleTimeString();
+ const daily=growth.daily_engagement||[], dailyMax=Math.max(1,...daily.map(x=>Number(x.views)||0));
+ $('#growth-daily').innerHTML=daily.map(x=>{const h=Math.max(2,Math.round((Number(x.views)||0)/dailyMax*100));return '<div class="growth-day" title="'+esc(x.date)+': '+number(x.views)+' views, '+number(x.visitors)+' visitors, '+number(x.active_users)+' active accounts"><i style="height:'+h+'%"></i><small>'+esc(x.date.slice(5))+'</small></div>'}).join('');
+ $('#growth-monthly').innerHTML=(growth.monthly_engagement||[]).map(x=>'<tr><td>'+esc(x.month)+'</td><td>'+number(x.views)+'</td><td>'+number(x.visitors)+'</td><td>'+number(x.active_users)+'</td></tr>').join('')||'<tr><td colspan="4">No monthly activity yet.</td></tr>';
+ $('#growth-top-users').innerHTML=(growth.top_users||[]).length?(growth.top_users||[]).map(x=>'<tr><td><strong>'+esc(x.display_name||'TrendPulse member')+'</strong><small class="growth-handle">'+(x.username?'@'+esc(x.username):'Account …'+esc(x.account_ref))+' · …'+esc(x.account_ref)+'</small></td><td>'+number(x.activity_count)+'</td><td>'+number(x.active_days)+'</td><td>'+number(x.shorts_count)+'</td><td>'+number(x.community_count)+'</td></tr>').join(''):'<tr><td colspan="5">No signed-in activity has been recorded yet.</td></tr>';
  const number=n=>new Intl.NumberFormat().format(Number(n)||0);
  $('#traffic-today-visitors').textContent=number(analytics.today_visitors);
  $('#traffic-today-views').textContent=number(analytics.today_views);
