@@ -36,3 +36,11 @@
 .tp-film-watch,.tp-film-download-options{background:rgba(37,244,238,.1);color:#25f4ee!important;border-color:rgba(37,244,238,.35)}
 .tp-film-download{background:#fe2c55;color:#fff!important;border-color:#fe2c55}
 @media(max-width:480px){.tp-film-card{grid-template-columns:82px minmax(0,1fr);gap:.7rem;padding:.7rem}.tp-film-poster{width:82px;height:123px}}
+
+/* Verified links only; Nigerian services are destinations, not availability guarantees. */
+.tp-film-unverified{display:inline-block;color:#aeb3c2;font-size:.76rem}
+.tp-film-watch-group{margin-top:.35rem}
+.tp-film-watch-label{display:block;color:#aeb3c2;font-size:.72rem;line-height:1.45;margin-bottom:.4rem}
+.tp-film-provider-links{display:flex;flex-wrap:wrap;gap:.45rem}
+.tp-film-provider-links a{display:inline-flex;padding:.42rem .6rem;border:1px solid rgba(37,244,238,.35);border-radius:8px;background:rgba(37,244,238,.08);color:#25f4ee;text-decoration:none;font-size:.74rem;font-weight:700}
+.tp-film-provider-links a:focus-visible{outline:3px solid #fff;outline-offset:3px}
