@@ -25,7 +25,7 @@ async function refresh(){
   db.rpc('get_trendpulse_analytics'),
   db.from('admin_media_rights').select('*').order('updated_at',{ascending:false}).limit(200)
  ]);
- if(e1)throw e1;if(e2)throw e2;if(e3)throw e3;if(e4)throw e4;
+ if(e1)throw e1;if(e2)throw e2;if(e3)throw e3;
  const totals={income:0,expense:0,ads:0,tools:0,points:0};
  for(const x of entries){const amount=Number(x.amount)||0;if(x.entry_type==='income'){totals.income+=amount;if(x.source in totals)totals[x.source]+=amount}else totals.expense+=amount}
  // Totals are separated by currency; show a total only when the ledger uses one currency.
@@ -52,7 +52,7 @@ async function refresh(){
  document.querySelectorAll('[data-delete-service]').forEach(b=>b.onclick=async()=>{if(!confirm('Remove this service from monitoring?'))return;const {error}=await db.from('admin_services').delete().eq('id',b.dataset.deleteService);if(error)alert(error.message);else refresh()});
  rightsCache=rights||[];
  const statusLabels={not_contacted:'Not contacted',contacted:'Contacted',under_review:'Under review',approved:'Approved',rejected:'Rejected',expired:'Expired'};
- $('#rights-rows').innerHTML=rightsCache.length?rightsCache.map(x=>'<tr><td>'+esc(x.title)+'<small class="rights-category">'+esc(x.category)+'</small></td><td>'+esc(x.rights_holder||'—')+'</td><td><span class="rights-status '+esc(x.status)+'">'+esc(statusLabels[x.status]||x.status)+'</span></td><td>'+esc((x.allowed_territories||[]).join(', ')||'—')+'</td><td>'+esc((x.updated_at||'').slice(0,10))+'</td><td><button class="admin-button secondary rights-edit" type="button" data-edit-right="'+esc(x.id)+'">Edit</button></td></tr>').join(''):'<tr><td colspan="6">No permission requests recorded yet.</td></tr>';
+ $('#rights-rows').innerHTML=e4?'<tr><td colspan="6">Permission tracker database migration has not been applied yet. Apply 20261129100000_commercial_download_permissions.sql in Supabase, then refresh.</td></tr>':rightsCache.length?rightsCache.map(x=>'<tr><td>'+esc(x.title)+'<small class="rights-category">'+esc(x.category)+'</small></td><td>'+esc(x.rights_holder||'—')+'</td><td><span class="rights-status '+esc(x.status)+'">'+esc(statusLabels[x.status]||x.status)+'</span></td><td>'+esc((x.allowed_territories||[]).join(', ')||'—')+'</td><td>'+esc((x.updated_at||'').slice(0,10))+'</td><td><button class="admin-button secondary rights-edit" type="button" data-edit-right="'+esc(x.id)+'">Edit</button></td></tr>').join(''):'<tr><td colspan="6">No permission requests recorded yet.</td></tr>';
  document.querySelectorAll('[data-edit-right]').forEach(b=>b.onclick=()=>loadRightsRecord(b.dataset.editRight));
 }
 $('#finance-form').addEventListener('submit',async e=>{e.preventDefault();const status=$('#finance-status');status.textContent='Saving…';try{const {error}=await client().from('admin_finance_entries').insert({entry_type:$('#entry-type').value,source:$('#entry-source').value,amount:Number($('#entry-amount').value),currency:$('#entry-currency').value,note:$('#entry-note').value.trim(),entry_date:$('#entry-date').value||new Date().toISOString().slice(0,10)});if(error)throw error;e.target.reset();$('#entry-date').value=new Date().toISOString().slice(0,10);status.textContent='Financial record saved.';await refresh()}catch(err){status.textContent=err.message}});
