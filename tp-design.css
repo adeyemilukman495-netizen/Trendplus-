@@ -519,3 +519,121 @@ dialog{max-width:min(94vw,560px);max-height:88svh;overflow:auto}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
+
+
+/* TikTok-inspired colour system: near-black surfaces, vivid pink and electric cyan. */
+:root{
+  color-scheme:dark;
+  --tp-ink:#08090c;
+  --tp-ink-2:#111217;
+  --tp-panel:#191b22;
+  --tp-panel-2:#242631;
+  --tp-paper:#f8f8fb;
+  --tp-paper-2:#e8e9ef;
+  --tp-text:#f7f7fb;
+  --tp-muted:#a7a9b5;
+  --tp-line:rgba(255,255,255,.12);
+  --tp-pulse:#fe2c55;
+  --tp-pulse-soft:#ff5578;
+  --tp-accent:#25f4ee;
+  --bg:var(--tp-ink);
+  --s:var(--tp-ink-2);
+  --s2:var(--tp-panel);
+  --line:var(--tp-line);
+  --text:var(--tp-text);
+  --mut:var(--tp-muted);
+  --lime:var(--tp-pulse);
+  --ink:var(--tp-ink);
+}
+html,body{background-color:var(--tp-ink)!important;color:var(--tp-text)!important}
+body{
+ background:radial-gradient(ellipse at 90% -10%,rgba(37,244,238,.075),transparent 34%),
+ radial-gradient(ellipse at 5% 12%,rgba(254,44,85,.09),transparent 35%),var(--tp-ink)!important;
+}
+header.top,.shorts-topbar,.wa-topbar,.tp-bottom-nav,.tiktok-profile-tabs{
+ background:rgba(8,9,12,.96)!important;border-color:var(--tp-line)!important;
+}
+.logo span,.auth-brand span{color:var(--tp-pulse)!important}
+.pina-eyebrow,.kicker,.points-kicker,.auth-kicker,.eyebrow,.pina-label,
+.shorts-topbar>span,.settings-kicker,.settings-menu-group h3{
+ color:var(--tp-accent)!important;
+}
+.pina-welcome{
+ background:linear-gradient(115deg,rgba(20,21,28,.98),rgba(10,11,15,.94)),
+ radial-gradient(circle at 84% 20%,rgba(254,44,85,.2),transparent 42%)!important;
+ border-color:rgba(37,244,238,.2)!important;
+}
+.pina-welcome:after{
+ border-color:rgba(37,244,238,.24)!important;
+ box-shadow:0 0 0 34px rgba(254,44,85,.045),0 0 0 72px rgba(37,244,238,.025)!important;
+}
+.pina-welcome h1 span,.page-h em,.points-number,.points-bucket .points-number,
+.streak-count,.profile-rewards-icon,.profile-rewards-score strong{
+ color:var(--tp-pulse)!important;
+}
+.header-profile,.btn:not(.ghost),.pina-primary,.points-shortcuts a,.shorts-create,
+.wa-create-button,.wa-create-submit,.short-follow,.tiktok-edit-button{
+ background:var(--tp-pulse)!important;color:#fff!important;border-color:var(--tp-pulse)!important;
+}
+.btn.ghost,.tiktok-share-button,.tiktok-settings-button{
+ background:transparent!important;color:var(--tp-text)!important;border-color:var(--tp-line)!important;
+}
+nav a:hover,nav a[aria-current=page],.tp-bottom-nav a[aria-current=page],
+.tp-bottom-nav a.active,.tiktok-profile-tabs a.active{
+ color:var(--tp-accent)!important;background:rgba(37,244,238,.09)!important;
+ border-color:var(--tp-accent)!important;
+}
+.pina-search,.discover-search-panel,.field,.auth-card,.points-card,.panel,.card,.battle,.stat,
+.return-panel,.spotlight-panel,.weekly-battle-panel,.daily-pulse,.points-bucket,.xp-level-card,
+.profile-creator-rewards,.pina-poster-card,.pina-featured,.cats a,.threads li,.daily-pulse-card,
+.return-card,.tiktok-profile-panel,.profile-settings,.settings-menu-content,
+.upload-dialog,.upload-sheet,.short-comments-panel,.short-creator-panel,.short-settings-dialog,
+.wa-sidebar,.wa-chat-panel,.wa-create-dialog,.wa-create-form{
+ background:var(--tp-panel)!important;border-color:var(--tp-line)!important;
+}
+.pina-poster-card,.pina-featured,.tiktok-profile-panel{box-shadow:0 16px 42px rgba(0,0,0,.3)!important}
+input,select,textarea,.field input,.discover-search-form input,.pina-search input,.wa-search input,
+.upload-sheet input,.upload-sheet textarea,.upload-sheet select,.wa-compose textarea{
+ background:#0b0c11!important;color:var(--tp-text)!important;border-color:var(--tp-line)!important;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--tp-accent)!important;box-shadow:0 0 0 3px rgba(37,244,238,.12)!important}
+:focus-visible{outline:3px solid var(--tp-accent)!important}
+.points-track>span,.points-fill,.xp-level-track>span,.profile-rewards-track>span{
+ background:linear-gradient(90deg,var(--tp-pulse),var(--tp-accent))!important;
+}
+.points-track,.points-level-track,.profile-rewards-track{background:#343641!important}
+.points-card button,.points-quiz button,.points-options button{
+ background:rgba(254,44,85,.12)!important;border-color:rgba(254,44,85,.45)!important;color:#ff7894!important;
+}
+.points-card button:hover,.points-quiz button:hover,.points-options button:hover{
+ background:var(--tp-pulse)!important;color:#fff!important;
+}
+.pulse-tile,.points-hero,.settings-hero,.profile-creator-rewards{
+ background:linear-gradient(135deg,#20222c,#111217)!important;border-color:var(--tp-line)!important;
+}
+.pulse-tile.radar{background:radial-gradient(circle at 90% 15%,rgba(37,244,238,.16),transparent 42%),#171922!important}
+.pulse-tile.battles{background:radial-gradient(circle at 90% 15%,rgba(254,44,85,.18),transparent 42%),#19151d!important}
+.pulse-tile.challenges{background:radial-gradient(circle at 90% 15%,rgba(37,244,238,.12),transparent 42%),#151a20!important}
+.pulse-tile .pulse-tag,.pulse-tile.battles .pulse-tag,.pulse-tile.challenges .pulse-tag{
+ color:var(--tp-accent)!important;
+}
+.wa-chat-mark,.wa-room-avatar,.bucket-icon,.cats a span{
+ background:rgba(37,244,238,.1)!important;color:var(--tp-accent)!important;
+}
+.wa-filter-chip.active,.short-category{
+ background:rgba(254,44,85,.14)!important;color:#ff7894!important;border-color:var(--tp-pulse)!important;
+}
+.short-action{background:rgba(8,9,12,.84)!important;border-color:rgba(255,255,255,.2)!important}
+.short-action.is-liked,.short-comments-head button,.short-creator-panel-head button{
+ color:var(--tp-pulse-soft)!important;
+}
+.tiktok-avatar{border-color:var(--tp-pulse)!important;box-shadow:0 0 0 5px rgba(254,44,85,.14)!important}
+.tiktok-profile-stats,.tiktok-profile-tabs{border-color:var(--tp-line)!important}
+.settings-menu-item:hover,.settings-menu-link:hover{
+ background:rgba(37,244,238,.08)!important;
+}
+.empty,.discover-empty,.tiktok-profile-empty,.wa-welcome,.shorts-empty{
+ background:rgba(25,27,34,.72)!important;border-color:var(--tp-line)!important;
+}
+.tp-bottom-nav a{color:var(--tp-muted)!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
