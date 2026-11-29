@@ -11,7 +11,7 @@ const current=(document.body.dataset.cat||'movies').toLowerCase();
 const media=all.filter(t=>t.category===current);
 const movies=all.filter(t=>['movies','hollywood','international-movies','bollywood','nollywood','animation'].includes(t.category));
 function safeHttps(v){try{const u=new URL(v);return u.protocol==='https:'?u.href:''}catch(_){return ''}}
-function region(){const v=localStorage.getItem('tp-film-region')||'ng';return REGIONS.some(x=>x[0]===v)?v:'ng'}
+function region(){try{const v=localStorage.getItem('tp-film-region')||'ng';return REGIONS.some(x=>x[0]===v)?v:'ng'}catch(_){return 'ng'}}
 function summaryDate(s){const m=s.match(/\b(?:19|20)\d{2}\b/);return m?m[0]:''}
 async function details(t){
  if(cache[t.article])return cache[t.article];
@@ -31,12 +31,15 @@ function authorised(t){
  return x?{url:safeHttps(x.url),name:(t.title.replace(/[^a-z0-9_-]/gi,'_')+'.'+(x.file_extension||'mp4')),type:x.content_type||'video/mp4'}:null;
 }
 function card(t,d,compact){
- const r=region(),country=REGIONS.find(x=>x[0]===r)[1],q=encodeURIComponent(t.title);
- const watch='https://www.justwatch.com/'+r+'/search?q='+q;
- const trailer='https://www.youtube.com/results?search_query='+q+'+official+trailer';
+ const r=region(),country=REGIONS.find(x=>x[0]===r)[1];
  const file=authorised(t);
+ const verifiedTrailer=t.officialTrailerVerified===true&&safeHttps(t.officialTrailerUrl)&&safeHttps(t.trailerSourceUrl);
+ const trailerMarkup=verifiedTrailer?'<a href="'+esc(safeHttps(t.officialTrailerUrl))+'" target="_blank" rel="noopener noreferrer">Official trailer ↗</a>':'<span class="tp-film-unverified">Official trailer link not verified yet</span>';
+ const watchMarkup=r==='ng'
+  ?'<div class="tp-film-watch-group"><span class="tp-film-watch-label">Check official streaming services in Nigeria (availability varies by title)</span><div class="tp-film-provider-links"><a href="https://www.netflix.com/ng/" target="_blank" rel="noopener noreferrer">Netflix ↗</a><a href="https://www.primevideo.com/" target="_blank" rel="noopener noreferrer">Prime Video ↗</a><a href="https://www.showmax.com/" target="_blank" rel="noopener noreferrer">Showmax ↗</a></div></div>'
+  :'<a class="tp-film-watch" href="'+esc('https://www.justwatch.com/'+r+'/search?q='+encodeURIComponent(t.title))+'" target="_blank" rel="noopener noreferrer">Search legal viewing options · '+esc(country)+' ↗</a>';
  const text=(d.summary||'Details are not available yet.').slice(0,compact?155:290);
- return '<article class="tp-film-card">'+(d.image?'<img class="tp-film-poster" loading="lazy" decoding="async" src="'+esc(d.image)+'" alt="Artwork for '+esc(t.title)+'">':'<div class="tp-film-poster tp-film-no-poster" aria-hidden="true">🎬<span>Poster unavailable</span></div>')+'<div class="tp-film-copy"><span class="tp-film-category">'+esc(t.category.replace(/-/g,' '))+'</span><h3>'+esc(t.title)+'</h3><p class="tp-film-release">'+esc(d.year?'Release year: '+d.year:'Release date not confirmed')+'</p><p class="tp-film-summary">'+esc(text)+(d.summary&&d.summary.length>(compact?155:290)?'…':'')+'</p><div class="tp-film-actions"><a href="'+esc(trailer)+'" target="_blank" rel="noopener noreferrer">Official trailer search ↗</a><a href="'+esc(d.article)+'" target="_blank" rel="noopener noreferrer">Title details ↗</a></div><a class="tp-film-watch" href="'+esc(watch)+'" target="_blank" rel="noopener noreferrer">Find legal viewing options · '+esc(country)+' ↗</a>'+(file?'<a class="tp-film-download" href="'+esc(file.url)+'" '+(file.url.includes('trendpulse.adigunlukman259.workers.dev')?'':'target="_blank" rel="noopener noreferrer"')+' download="'+esc(file.name)+'">Download authorised file ↓</a>':'<p class="tp-film-download-note">Direct download is shown only when a verified rights-holder file is configured. Use the official viewing options above for commercial titles.</p>')+'</div></article>';
+ return '<article class="tp-film-card">'+(d.image?'<img class="tp-film-poster" loading="lazy" decoding="async" src="'+esc(d.image)+'" alt="Artwork for '+esc(t.title)+'">':'<div class="tp-film-poster tp-film-no-poster" aria-hidden="true">🎬<span>Poster unavailable</span></div>')+'<div class="tp-film-copy"><span class="tp-film-category">'+esc(t.category.replace(/-/g,' '))+'</span><h3>'+esc(t.title)+'</h3><p class="tp-film-release">'+esc(d.year?'Release year: '+d.year:'Release date not confirmed')+'</p><p class="tp-film-summary">'+esc(text)+(d.summary&&d.summary.length>(compact?155:290)?'…':'')+'</p><div class="tp-film-actions">'+trailerMarkup+'<a href="'+esc(d.article)+'" target="_blank" rel="noopener noreferrer">Title details ↗</a></div>'+watchMarkup+(file?'<a class="tp-film-download" href="'+esc(file.url)+'" '+(file.url.includes('trendpulse.adigunlukman259.workers.dev')?'':'target="_blank" rel="noopener noreferrer"')+' download="'+esc(file.name)+'">Download authorised file ↓</a>':'<p class="tp-film-download-note">Direct downloads appear only for files with verified redistribution rights. Commercial titles link to official viewing services instead.</p>')+'</div></article>';
 }
 async function render(root,list,compact){
  if(!root)return;
