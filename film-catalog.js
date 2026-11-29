@@ -1,25 +1,42 @@
-/* Film discovery cards */
-.tp-film-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:1rem}
-.tp-film-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:1rem;padding:1rem;border:1px solid rgba(168,190,230,.2);border-radius:19px;background:linear-gradient(145deg,rgba(27,43,70,.96),rgba(15,23,40,.98));min-width:0}
-.tp-film-poster{width:112px;height:166px;object-fit:cover;border-radius:12px;background:#1a2942}
-.tp-film-no-poster{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;color:var(--mut);font-size:2rem}
-.tp-film-no-poster span{font-size:.68rem}
-.tp-film-copy{min-width:0}
-.tp-film-category{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--lime);font-weight:800}
-.tp-film-copy h3{font-size:1.12rem;margin:.35rem 0}
-.tp-film-release{font-size:.78rem;color:var(--mut);margin:.25rem 0}
-.tp-film-summary{font-size:.82rem;line-height:1.5;color:#c4cee2;margin:.45rem 0}
-.tp-film-actions{display:flex;flex-wrap:wrap;gap:.7rem;font-size:.78rem;margin:.55rem 0}
-.tp-film-actions a{color:var(--lime);text-decoration:none}
-.tp-film-watch{display:inline-flex;margin-top:.2rem;padding:.45rem .65rem;border-radius:9px;background:rgba(114,245,208,.1);border:1px solid rgba(114,245,208,.25);font-size:.75rem;font-weight:700;text-decoration:none}
-.tp-film-region-row{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:1rem 0}
-.tp-film-region-row label{color:var(--mut);font-size:.88rem}
-.tp-film-region-row select{padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--s);color:var(--text);font:inherit}
-@media(max-width:480px){.tp-film-card{grid-template-columns:92px minmax(0,1fr);gap:.75rem;padding:.75rem}.tp-film-poster{width:92px;height:138px}.tp-film-summary{font-size:.78rem}}
-
-/* Lawful offline download actions */
-.tp-film-download-options{display:inline-flex;align-items:center;justify-content:center;margin:.55rem .45rem 0 0;padding:.55rem .75rem;border-radius:10px;background:rgba(114,245,208,.12);color:#8ff5d8!important;border:1px solid rgba(114,245,208,.4);font-size:.76rem;font-weight:800;text-decoration:none;max-width:100%}.tp-film-download-note{font-size:.7rem;line-height:1.4;color:var(--mut);margin:.4rem 0 0}.tp-film-download-options:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.tp-film-download,.tp-film-official-download{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;margin:.55rem .45rem 0 0;padding:.55rem .75rem;border-radius:10px;font-size:.76rem;font-weight:800;text-decoration:none;max-width:100%}
-.tp-film-download{background:var(--lime);color:#10150b!important;border:1px solid var(--lime)}
-.tp-film-official-download{background:rgba(168,190,230,.1);color:#e8efff!important;border:1px solid rgba(168,190,230,.3)}
-.tp-film-download:focus-visible,.tp-film-official-download:focus-visible{outline:3px solid #fff;outline-offset:3px}
+(()=>{'use strict';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+const key='tp-film-details-v1',ttl=3*864e5;
+const regions=[['ng','Nigeria'],['ca','Canada'],['us','United States'],['gb','United Kingdom']];
+let cache={};
+try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&Date.now()-saved.time<ttl)cache=saved.data||{}}catch(e){}
+const topics=(window.TP_TOPICS||[]).filter(t=>['movies','hollywood','international-movies','bollywood','nollywood','animation'].includes(t.category));
+const downloadFirstTopics=[...topics.filter(t=>t.downloadAuthorised===true),...topics.filter(t=>t.downloadAuthorised!==true)];
+const byTitle=new Map(topics.map(t=>[t.title.toLowerCase(),t]));
+function dateFrom(text){const patterns=[/\b(?:released|release date|premiered)\s+(?:on\s+)?([A-Z][a-z]+\s+\d{1,2},?\s+\d{4})/i,/\b([A-Z][a-z]+\s+\d{1,2},?\s+\d{4})\s+\(\w+\)/];for(const re of patterns){const m=text.match(re);if(m)return m[1]}const y=text.match(/\b(?:film|movie)\s+(?:was\s+)?released\s+in\s+(\d{4})/i);return y?y[1]:''}
+async function details(topic){if(cache[topic.article])return cache[topic.article];try{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7000);let r;try{r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(topic.article.replace(/_/g,' ')),{headers:{Accept:'application/json'},signal:controller.signal})}finally{clearTimeout(timer)}if(!r.ok)throw new Error('summary unavailable');const d=await r.json();const extract=clean(d.extract||'');const item={image:d.thumbnail?.source||d.originalimage?.source||'',summary:extract,description:d.description||'',date:dateFrom(extract),year:(extract.match(/\b(19|20)\d{2}\b/)||[])[0]||'',article:d.content_urls?.desktop?.page||'https://en.wikipedia.org/wiki/'+encodeURIComponent(topic.article)};cache[topic.article]=item;return item}catch(e){return {image:'',summary:'Film information could not load right now. You can still open the title details or trailer below.',description:'',date:'',article:'https://en.wikipedia.org/wiki/'+encodeURIComponent(topic.article)}}}
+function safeHttps(value){try{const u=new URL(value);return u.protocol==='https:'?u.href:''}catch(e){return ''}}
+function card(topic,info,compact=false){const publisherFile=topic.downloadAuthorised===true?safeHttps(topic.downloadUrl):'';const direct=topic.title==='Big Buck Bunny'?'https://trendpulse.adigunlukman259.workers.dev/download/big-buck-bunny':publisherFile;const official=safeHttps(topic.officialDownloadUrl);const officialLabel=clean(topic.officialDownloadLabel||'Official download');const region=localStorage.getItem('tp-film-region')||'ng';const label=regions.find(x=>x[0]===region)?.[1]||'Nigeria';const search=encodeURIComponent(topic.title);const justwatch='https://www.justwatch.com/'+region+'/search?q='+search;const trailer='https://www.youtube.com/results?search_query='+search+'+official+trailer';const release=info.date?'Release date: '+info.date:info.year?'Release year: '+info.year:'Release date not confirmed';return '<article class="tp-film-card">'+(info.image?'<img class="tp-film-poster" loading="lazy" decoding="async" src="'+esc(info.image)+'" alt="Artwork for '+esc(topic.title)+'">':'<div class="tp-film-poster tp-film-no-poster">🎬<span>Poster unavailable</span></div>')+'<div class="tp-film-copy"><span class="tp-film-category">'+esc(topic.category.replace(/-/g,' '))+'</span><h3>'+esc(topic.title)+'</h3><p class="tp-film-release">'+esc(release)+'</p><p class="tp-film-summary">'+esc((info.summary||'Film details are not available yet.').slice(0,compact?170:340))+(info.summary&&info.summary.length>(compact?170:340)?'…':'')+'</p><div class="tp-film-actions"><a href="'+esc(trailer)+'" target="_blank" rel="noopener noreferrer">Find trailer ↗</a><a href="'+esc(info.article)+'" target="_blank" rel="noopener noreferrer">Full details ↗</a></div><a class="tp-film-watch" href="'+esc(justwatch)+'" target="_blank" rel="noopener noreferrer">Where to watch in '+esc(label)+' ↗</a>'+'<a class="tp-film-download-options" href="'+esc(justwatch)+'" target="_blank" rel="noopener noreferrer" aria-label="Check legal offline download options for '+esc(topic.title)+'">Check offline download options ↗</a>'+(direct?'<button type="button" class="tp-film-download" data-film-download="'+esc(direct)+'" data-film-fallback="'+esc(topic.title==='Big Buck Bunny'?'':publisherFile)+'" data-film-name="'+esc(topic.title)+'" data-film-type="'+esc(topic.downloadFileType||'mp4')+'" aria-label="Download authorised file for '+esc(topic.title)+'">Download film ↓</button>':'<button type="button" class="tp-film-download" disabled title="A verified downloadable video file has not been supplied by the rights-holder for this title.">Direct download unavailable</button>')+(official?'<a class="tp-film-official-download" href="'+esc(official)+'" target="_blank" rel="noopener noreferrer">'+esc(officialLabel)+' ↗</a>':'')+(topic.downloadLicense?'<p class="tp-film-license">Licence: <a href="'+esc(safeHttps(topic.downloadLicenseUrl))+'" target="_blank" rel="noopener noreferrer">'+esc(topic.downloadLicense)+'</a><br>Credit: '+esc(topic.downloadAttribution||'See official source')+'</p>':'')+'<p class="tp-film-download-note">Only files explicitly released by their rights-holders are offered here. Large files may use significant mobile data and storage.</p>'+'</div></article>'}
+async function render(root,list,compact){if(!root)return;if(!list.length){root.innerHTML='<p class="pina-empty">No film details are available yet.</p>';return}const fallback=t=>({image:'',summary:'Loading verified film information…',description:'',date:'',year:'',article:'https://en.wikipedia.org/wiki/'+encodeURIComponent(t.article)});root.innerHTML=list.map(t=>card(t,fallback(t),compact)).join('');const out=await Promise.all(list.map(async topic=>({topic,info:await details(topic)})));try{localStorage.setItem(key,JSON.stringify({time:Date.now(),data:cache}))}catch(e){}root.innerHTML=out.map(x=>card(x.topic,x.info,compact)).join('');
+ root.querySelectorAll('[data-film-download]').forEach(button=>button.addEventListener('click',async()=>{
+  const downloadUrl=button.dataset.filmDownload;
+  button.disabled=true;button.textContent='Preparing download…';
+  try{
+   const target=new URL(downloadUrl);
+   if(target.hostname==='trendpulse.adigunlukman259.workers.dev'){
+    // Let the Worker stream the file directly to the browser. Avoid buffering a
+    // ~94 MB video into a Blob, which can exhaust memory on mobile devices.
+    window.location.assign(target.href);
+    button.textContent='Download started…';
+    return;
+   }
+   const response=await fetch(downloadUrl,{mode:'cors',credentials:'omit'});
+   if(!response.ok)throw new Error('The authorised file host did not provide the video.');
+   const contentType=(response.headers.get('content-type')||'').toLowerCase();if(contentType.includes('text/html'))throw new Error('The publisher returned a web page instead of the authorised file.');const blob=await response.blob();if(!blob.size)throw new Error('The video file was empty.');
+   const urlPath=new URL(downloadUrl).pathname.toLowerCase();const ext=button.dataset.filmType||urlPath.split('.').pop()||(blob.type.includes('webm')?'webm':'mp4');
+   const filename=(button.dataset.filmName||'trendpulse-film').replace(/[^a-z0-9_-]/gi,'_').slice(0,90)+'.'+ext;
+   const objectUrl=URL.createObjectURL(blob),link=document.createElement('a');link.href=objectUrl;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
+   button.textContent='Downloaded ✓';
+  }catch(error){const fallback=button.dataset.filmFallback;if(fallback){button.textContent='Open publisher file ↗';window.open(fallback,'_blank','noopener');alert('Your browser could not save the file directly. The authorised publisher file has been opened; use your browser’s download or save option.');}else{button.textContent='Download unavailable';alert('The authorised download is temporarily unavailable. Please try again later.');}}
+  finally{button.disabled=false}
+ }));
+}
+function mountHome(){const root=document.getElementById('home-movies');if(!root)return;render(root,downloadFirstTopics.slice(0,8),true);}
+function mountLibrary(){const root=document.getElementById('film-library');if(!root)return;render(root,downloadFirstTopics,false);const selector=document.querySelector('[data-film-region]');if(selector){selector.value=localStorage.getItem('tp-film-region')||'ng';selector.addEventListener('change',()=>{localStorage.setItem('tp-film-region',selector.value);render(root,downloadFirstTopics,false)})}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{mountHome();mountLibrary()});else{mountHome();mountLibrary()}
+})();
