@@ -1,0 +1,94 @@
+(()=>{'use strict';
+if(window.__TP_NAV_READY)return;
+window.__TP_NAV_READY=true;
+const file=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+const page=file.replace(/\.html?$/,'');
+const active={
+ 'index':'home','':'home','discover':'discover','shorts':'shorts','community':'community',
+ 'messages':'community','members':'community','earn':'earn','points':'earn','challenge':'earn','leaderboard':'earn',
+ 'profile':'profile','watchlist':'profile','reviews':'profile',
+ 'trending':'discover','rising':'discover','battles':'discover','history':'discover','catalog':'discover',
+ 'movies':'discover','tv-series':'discover','anime':'discover','k-drama':'discover','c-drama':'discover','j-drama':'discover',
+ 'nollywood':'discover','bollywood':'discover','animation':'discover','gaming':'discover','music':'discover',
+ 'technology':'discover','sports':'discover','internet-culture':'discover'
+}[page]||'';
+const items=[
+ ['home','⌂','Home','./'],
+ ['discover','⌕','Discover','./discover.html'],
+ ['shorts','▣','Shorts','./shorts.html'],
+ ['community','◎','Community','./community.html'],
+ ['earn','✦','Earn','./earn.html'],
+ ['profile','◉','Profile','./profile.html']
+];
+const nav=document.createElement('nav');
+nav.className='tp-bottom-nav';
+nav.setAttribute('aria-label','Primary navigation');
+for(const [key,icon,label,href] of items){
+ const a=document.createElement('a');a.href=href;a.dataset.section=key;
+ const glyph=document.createElement('span');glyph.setAttribute('aria-hidden','true');glyph.textContent=icon;
+ const text=document.createElement('small');text.textContent=label;
+ a.append(glyph,text);
+ if(active===key){a.setAttribute('aria-current','page');a.setAttribute('aria-label',label+' (current page)');}
+ nav.append(a);
+}
+document.querySelectorAll('.tp-bottom-nav').forEach(existing=>existing.remove());
+document.body.append(nav);
+const style=document.createElement('style');style.id='tp-global-navigation-style';
+style.textContent=`
+.tp-bottom-nav{display:none}
+@media(max-width:760px){
+ .tp-bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:1000!important;width:100%!important;height:calc(66px + env(safe-area-inset-bottom))!important;margin:0!important;padding:7px 5px calc(7px + env(safe-area-inset-bottom))!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;align-items:center!important;gap:0!important;box-sizing:border-box!important;border:0!important;border-top:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;background:rgba(18,17,16,.97)!important;box-shadow:0 -5px 22px rgba(0,0,0,.28)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+ .tp-bottom-nav>a{min-width:0!important;width:100%!important;height:100%!important;margin:0!important;padding:3px 1px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;overflow:hidden!important;white-space:nowrap!important;text-decoration:none!important;color:#aaa!important;background:transparent!important;border:0!important;border-radius:0!important;font-size:11px!important;line-height:1!important}
+ .tp-bottom-nav>a>span{display:block!important;font-size:21px!important;line-height:1.1!important;color:#f5f5f5!important}
+ .tp-bottom-nav>a>small{display:block!important;font-size:10px!important;line-height:1.1!important;color:inherit!important}
+ .tp-bottom-nav>a[aria-current=page]{color:#fff!important;font-weight:800!important}
+ .tp-bottom-nav>a[aria-current=page]>span{color:#ffb18f!important}
+ body{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
+}
+@media(prefers-reduced-motion:reduce){.tp-bottom-nav,.tp-bottom-nav *{animation:none!important;transition:none!important}}
+/* Compact secondary navigation: the six app destinations stay in the persistent bar. */
+.nav-more{position:relative}
+.nav-more>summary{cursor:pointer;list-style:none;white-space:nowrap;padding:.45rem .7rem;border-radius:10px}
+.nav-more>summary::-webkit-details-marker{display:none}
+.nav-menu{display:grid;grid-template-columns:repeat(2,minmax(130px,1fr));gap:4px;min-width:280px;padding:10px;background:#211f1c;border:1px solid rgba(255,255,255,.16);border-radius:14px;box-shadow:0 16px 40px #0008}
+.nav-menu a{display:block;padding:10px 12px;border-radius:9px;color:#f7f2e9;text-decoration:none}
+.nav-menu a:hover,.nav-menu a:focus-visible{background:rgba(255,177,143,.12);color:#ffb18f}
+header.top .nav-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:50}
+.feature-nav .nav-more{display:block}
+.feature-nav .nav-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:50}
+@media(max-width:760px){header.top .nav-menu,.feature-nav .nav-menu{position:static;min-width:0;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));box-shadow:none;margin-top:5px}.feature-nav .nav-more{width:100%}.feature-nav .nav-more>summary{padding:12px 14px}}
+`;
+document.head.append(style);
+function makeLink(href,label){const a=document.createElement('a');a.href=href;a.textContent=label;return a;}
+function addMore(nav,asList){
+ const more=document.createElement('details');more.className='nav-more';
+ const summary=document.createElement('summary');summary.textContent='More';more.append(summary);
+ const menu=document.createElement('div');menu.className='nav-menu';
+ const extras=[
+  ['./trending.html','Trending'],['./rising.html','Rising'],['./battles.html','Battles'],
+  ['./challenge.html','Daily Duel'],['./history.html','Trend History'],['./catalog.html','Explore catalogue'],
+  ['./watchlist.html','Watchlist'],['./reviews.html','Reviews'],['./messages.html','Messages'],
+  ['./members.html','Members'],['./earn.html','Earn'],['./profile.html','Profile']
+ ];
+ extras.forEach(([href,label])=>menu.append(makeLink(href,label)));
+ more.append(menu);
+ if(asList){const li=document.createElement('li');li.append(more);nav.querySelector('ul')?.append(li);}
+ else nav.append(more);
+}
+const legacyNav=document.querySelector('header.top nav');
+if(legacyNav&&!legacyNav.querySelector('.nav-more')&&legacyNav.querySelector('ul')){
+ const ul=legacyNav.querySelector('ul');ul.replaceChildren();
+ const entries=[['./','Home'],['./discover.html','Discover'],['./trending.html','Trending'],['./community.html','Community']];
+ entries.forEach(([href,label])=>{const li=document.createElement('li');li.append(makeLink(href,label));ul.append(li);});
+ addMore(legacyNav,true);
+}
+const featureNav=document.querySelector('header nav.feature-nav');
+if(featureNav&&!featureNav.querySelector('.nav-more')){
+ featureNav.replaceChildren();
+ [['./','Home'],['./discover.html','Discover'],['./shorts.html','Shorts'],['./community.html','Community']].forEach(([href,label])=>featureNav.append(makeLink(href,label)));
+ addMore(featureNav,false);
+}
+document.querySelectorAll('header.top nav a,header nav.feature-nav a').forEach(a=>{
+ a.addEventListener('click',()=>{const details=a.closest('details');if(details)details.open=false;const n=a.closest('nav');n?.classList.remove('is-open');});
+});
+})();

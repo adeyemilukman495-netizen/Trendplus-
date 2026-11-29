@@ -712,4 +712,6 @@ function earn(){
  const params=new URLSearchParams(location.search);if(params.has('request'))show('requests');if(params.has('order'))show('orders');
 }
 const map={watchlist,reviews,community:posts,shorts,messages,profile,catalog,earn,services};if(map[page])map[page]();
+
+if(!window.__TP_NAV_SCRIPT){window.__TP_NAV_SCRIPT=true;const tpNavScript=document.createElement('script');tpNavScript.src='./navigation.js?v=20261129-nav1';tpNavScript.async=false;document.head.append(tpNavScript);}
 })();
