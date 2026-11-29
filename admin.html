@@ -63,7 +63,35 @@
 </form>
 <div id="service-list" class="service-list"></div></section>
 </div>
+<section class="admin-panel rights-panel">
+<div class="panel-heading"><div><p class="admin-kicker">CONTENT LICENSING</p><h2>Commercial download permissions</h2><p class="panel-help">Private owner-only records for studio/distributor permission requests. A record marked approved does not publish a download; the approved file must also be added to the fixed Cloudflare Worker allowlist.</p></div></div>
+<div class="rights-warning">Never upload a signed contract to a public URL or enter private contract text here. Store sensitive documents securely and record a restricted reference. Confirm territory, download rights, hosting rights, term and attribution before approving.</div>
+<form id="rights-form" class="admin-form rights-form">
+<input id="rights-record-id" type="hidden">
+<label>Film / series title<input id="rights-title" maxlength="180" required placeholder="Exact title"></label>
+<label>Category<select id="rights-category"><option>Anime</option><option>Hollywood</option><option>Nollywood</option><option>Bollywood</option><option>K-drama</option><option>C-drama</option><option>J-drama</option><option>Other</option></select></label>
+<label>Rights holder / distributor<input id="rights-holder" maxlength="180" placeholder="Company or rights owner"></label>
+<label>Licensing contact email<input id="rights-email" type="email" maxlength="254" placeholder="licensing@example.com"></label>
+<label class="wide">Official contact / licensing page<input id="rights-contact-url" type="url" placeholder="https://..."></label>
+<label>Request status<select id="rights-status"><option value="not_contacted">Not contacted</option><option value="contacted">Contacted</option><option value="under_review">Under review</option><option value="approved">Approved — evidence required</option><option value="rejected">Rejected</option><option value="expired">Expired</option></select></label>
+<label>Date request sent<input id="rights-request-date" type="date"></label>
+<label class="wide">Permission evidence reference<input id="rights-reference" maxlength="1000" placeholder="Private document reference or secure internal record ID"></label>
+<label>Permission date<input id="rights-permission-date" type="date"></label>
+<label>Permission expiry (if any)<input id="rights-expiry" type="date"></label>
+<label class="wide">Allowed territories<input id="rights-territories" maxlength="300" placeholder="e.g. Nigeria, Ghana (comma-separated)"></label>
+<label class="wide">Permitted uses<input id="rights-uses" maxlength="300" placeholder="e.g. host and allow end-user downloads (comma-separated)"></label>
+<label class="wide">Approved original file URL<input id="rights-source-url" type="url" placeholder="https://..."></label>
+<label>Approved filename<input id="rights-filename" maxlength="180" placeholder="Title-720p.mp4"></label>
+<label>Verified MIME type<input id="rights-content-type" maxlength="100" placeholder="video/mp4 or video/webm"></label>
+<label class="wide">Required attribution<input id="rights-attribution" maxlength="1000" placeholder="Exact credit required by the rights holder"></label>
+<label class="wide">Licence conditions<textarea id="rights-conditions" rows="3" maxlength="4000" placeholder="Territory, term, hosting, download, DRM, monetisation and other conditions"></textarea></label>
+<label class="wide">Private owner notes<textarea id="rights-notes" rows="2" maxlength="3000" placeholder="Follow-ups and internal notes"></textarea></label>
+<div class="rights-actions wide"><button class="admin-button" type="submit" id="rights-save">Save permission record</button><button class="admin-button secondary" type="button" id="rights-reset">Clear form</button><button class="admin-button secondary" type="button" id="rights-copy-request">Copy permission request email</button></div>
+<p id="rights-status-message" class="form-status wide" role="status"></p>
+</form>
+<div class="table-wrap rights-table-wrap"><table><thead><tr><th>Title</th><th>Rights holder</th><th>Status</th><th>Territories</th><th>Updated</th><th>Action</th></tr></thead><tbody id="rights-rows"><tr><td colspan="6">Loading permission records…</td></tr></tbody></table></div>
+</section>
 <section class="admin-panel"><div class="panel-heading"><div><p class="admin-kicker">RECENT ACTIVITY</p><h2>Financial records</h2></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Source</th><th>Note</th><th>Amount</th></tr></thead><tbody id="finance-rows"><tr><td colspan="5">Loading records…</td></tr></tbody></table></div></section>
 </div></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./backend-client.js"></script><script src="./admin.js?v=20261125-admin1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./backend-client.js"></script><script src="./admin.js?v=20261129-rights1"></script>
 <script src="./notifications.js?v=20261126-notify1"></script></body></html>
