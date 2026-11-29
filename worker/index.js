@@ -4,9 +4,9 @@ const FILES = {
   "big-buck-bunny": {
     // Wikimedia Commons' original, openly licensed Big Buck Bunny file.
     // CC BY 3.0 attribution: (c) copyright Blender Foundation | www.bigbuckbunny.org
-    url: "https://upload.wikimedia.org/wikipedia/commons/4/41/Big_Buck_Bunny_medium.ogv",
-    filename: "Big-Buck-Bunny.ogv",
-    contentType: "video/ogg"
+    url: "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/41/Big_Buck_Bunny_medium.ogv/Big_Buck_Bunny_medium.ogv.480p.vp9.webm",
+    filename: "Big-Buck-Bunny.webm",
+    contentType: "video/webm"
   }
 };
 
@@ -52,7 +52,7 @@ export default {
     if (!file) return errorResponse("This authorised download is not configured.", 404, origin);
 
     const upstreamHeaders = new Headers({
-      "Accept": "video/ogg, application/ogg, */*",
+      "Accept": "video/webm, video/*, */*",
       "User-Agent": "TrendPulse/1.0 (https://adeyemilukman495-netizen.github.io/Trendplus-/; authorised media download)",
       "Referer": "https://commons.wikimedia.org/"
     });
