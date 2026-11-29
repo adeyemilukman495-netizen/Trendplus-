@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Owner dashboard | TrendPulse</title><meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="./features.css?v=20261125-admin1"><link rel="stylesheet" href="./admin.css?v=20261125-admin1">
+<link rel="stylesheet" href="./features.css?v=20261125-admin1"><link rel="stylesheet" href="./admin.css?v=20261129-growth1">
 
 <style id="trendpulse-theme-fallback">
 :root{color-scheme:dark}html{min-height:100%;background:#0c0f0b!important;color-scheme:dark}body{min-height:100vh;background-color:#0c0f0b!important;color:#eef3e6!important}body[data-feature="shorts"]{background-color:#05060b!important}body[data-feature="community"]{background-color:#090d18!important}body[data-feature="profile"]{background-color:#111216!important}input,textarea,select{color-scheme:dark}
@@ -12,7 +12,8 @@
 <section id="admin-loading" class="admin-panel"><p>Checking your owner access…</p></section>
 <section id="admin-denied" class="admin-panel" hidden><h1>Owner access only</h1><p id="admin-denied-message">Sign in with the authorised owner account to continue.</p><a class="admin-button" href="./profile.html">Go to sign in</a></section>
 <div id="admin-app" hidden>
-<div class="admin-heading"><div><p class="admin-kicker">PRIVATE CONTROL CENTRE</p><h1>Business overview</h1><p>Track recorded revenue, costs and services that are running low on points.</p></div><button id="admin-refresh" class="admin-button secondary" type="button">↻ Refresh</button></div>
+<nav class="admin-subnav" aria-label="Owner console sections"><a href="#business-overview">Overview</a><a href="#site-traffic">Traffic</a><a href="#growth-analytics">Growth</a><a href="#finance">Finance</a><a href="#service-monitor">Services</a><a href="#licensing">Licensing</a></nav>
+<div class="admin-heading" id="business-overview"><div><p class="admin-kicker">PRIVATE CONTROL CENTRE</p><h1>Business overview</h1><p>Track recorded revenue, costs and services that are running low on points.</p></div><button id="admin-refresh" class="admin-button secondary" type="button">↻ Refresh</button></div>
 <div class="admin-notice">Amounts are based on entries you record here. Ad networks, payment providers and tool vendors are not connected automatically yet.</div>
 <section class="admin-metrics">
 <article class="metric-card"><span>Total income</span><strong id="total-income">—</strong><small>All recorded income</small></article>
@@ -22,7 +23,7 @@
 <article class="metric-card"><span>Total expenses</span><strong id="total-expenses">—</strong><small>All recorded costs</small></article>
 <article class="metric-card highlight"><span>Net balance</span><strong id="net-balance">—</strong><small>Income minus expenses</small></article>
 </section>
-<section class="admin-panel analytics-panel">
+<section class="admin-panel analytics-panel" id="site-traffic">
 <div class="panel-heading"><div><p class="admin-kicker">LIVE SITE TRAFFIC</p><h2>Visitors & page views</h2><p class="panel-help">First-party counts from TrendPulse pages. Visitors are anonymous browser IDs, not names or email addresses.</p></div><span id="analytics-updated" class="analytics-updated">Loading analytics…</span></div>
 <div class="traffic-metrics">
 <article class="traffic-card"><span>Visitors · today</span><strong id="traffic-today-visitors">—</strong></article>
@@ -38,8 +39,29 @@
 <div><h3>Most viewed pages · 30 days</h3><div class="table-wrap"><table><thead><tr><th>Page</th><th>Views</th></tr></thead><tbody id="traffic-top-pages"><tr><td colspan="2">Loading…</td></tr></tbody></table></div></div></div>
 <p class="analytics-footnote">Tracking starts after this update is published. Earlier visits cannot be recovered. Repeat visits from the same browser count as one visitor when its anonymous ID remains available.</p>
 </section>
+<section class="admin-panel growth-panel" id="growth-analytics">
+<div class="panel-heading"><div><p class="admin-kicker">AUDIENCE & ENGAGEMENT</p><h2>Growth analytics</h2><p class="panel-help">Account and activity totals from TrendPulse. Account emails are never displayed here; user labels use public profile names and shortened account IDs.</p></div><span id="growth-updated" class="analytics-updated">Loading growth data…</span></div>
+<div class="growth-metrics">
+<article class="traffic-card"><span>New registrations · 30 days</span><strong id="growth-registrations">—</strong><small id="growth-registrations-today">— today</small></article>
+<article class="traffic-card"><span>Registered accounts</span><strong id="growth-accounts">—</strong><small>All TrendPulse accounts</small></article>
+<article class="traffic-card"><span>Active signed-in users · 30 days</span><strong id="growth-active-users">—</strong><small>Accounts with recorded activity</small></article>
+<article class="traffic-card"><span>Returning visitors · 30 days</span><strong id="growth-returning">—</strong><small>Browsers seen on 2+ different days</small></article>
+<article class="traffic-card"><span>Page views · 30 days</span><strong id="growth-pageviews">—</strong><small>Page-view events only</small></article>
+<article class="traffic-card"><span>Sessions · 30 days</span><strong id="growth-sessions">—</strong><small>Distinct anonymous sessions</small></article>
+</div>
+<div class="growth-columns">
+<div><h3>Daily engagement · 30 days</h3><div id="growth-daily" class="growth-daily" aria-label="Daily engagement activity"><p class="panel-help">Loading daily activity…</p></div></div>
+<div><h3>Monthly engagement · 12 months</h3><div class="table-wrap"><table><thead><tr><th>Month</th><th>Views</th><th>Visitors</th><th>Active accounts</th></tr></thead><tbody id="growth-monthly"><tr><td colspan="4">Loading…</td></tr></tbody></table></div></div>
+</div>
+<div class="growth-columns growth-content">
+<div><h3>Shorts performance</h3><div class="growth-stat-list"><div><span>Public Shorts uploaded</span><b id="growth-shorts-uploaded">—</b></div><div><span>Short views · all time</span><b id="growth-shorts-views">—</b></div><div><span>Short views · 30 days</span><b id="growth-shorts-views-month">—</b></div></div></div>
+<div><h3>Community activity · 30 days</h3><div class="growth-stat-list"><div><span>Community posts</span><b id="growth-community-posts">—</b></div><div><span>Group messages</span><b id="growth-community-messages">—</b></div><div><span>Comments</span><b id="growth-community-comments">—</b></div></div></div>
+</div>
+<div class="growth-users"><h3>Most active accounts · 30 days</h3><p class="panel-help">Ranked by recorded page views, Shorts activity and community contributions. Emails and full account IDs are hidden.</p><div class="table-wrap"><table><thead><tr><th>Account</th><th>Activity</th><th>Active days</th><th>Shorts</th><th>Community</th></tr></thead><tbody id="growth-top-users"><tr><td colspan="5">Loading…</td></tr></tbody></table></div></div>
+<p class="analytics-footnote">Tracking begins when this update is published. Older page views remain anonymous; signed-in activity attribution is collected only from new events after this update. A Short view is counted when its video enters the visible feed. No emails, message contents or private media are exposed in this report.</p>
+</section>
 <div class="admin-columns">
-<section class="admin-panel"><div class="panel-heading"><div><p class="admin-kicker">LEDGER</p><h2>Record money in or out</h2></div></div>
+<section class="admin-panel" id="finance"><div class="panel-heading"><div><p class="admin-kicker">LEDGER</p><h2>Record money in or out</h2></div></div>
 <form id="finance-form" class="admin-form">
 <label>Record type<select id="entry-type"><option value="income">Income received</option><option value="expense">Expense paid</option></select></label>
 <label>Source<select id="entry-source"><option value="ads">Ads</option><option value="tools">Tools</option><option value="points">Points / credits</option><option value="other">Other</option></select></label>
@@ -49,7 +71,7 @@
 <label class="wide">Note<input id="entry-note" maxlength="180" placeholder="e.g. Ad network payout for November"></label>
 <button class="admin-button wide" type="submit">Save financial entry</button><p id="finance-status" class="form-status wide" role="status"></p>
 </form></section>
-<section class="admin-panel"><div class="panel-heading"><div><p class="admin-kicker">SERVICE MONITOR</p><h2>Websites & tools using points</h2></div></div>
+<section class="admin-panel" id="service-monitor"><div class="panel-heading"><div><p class="admin-kicker">SERVICE MONITOR</p><h2>Websites & tools using points</h2></div></div>
 <p class="panel-help">Add a service and its remaining points. Low balances will appear here with the estimated top-up cost.</p>
 <form id="service-form" class="admin-form">
 <label>Service / website name<input id="service-name" maxlength="80" required placeholder="e.g. AI video tool"></label>
@@ -63,7 +85,7 @@
 </form>
 <div id="service-list" class="service-list"></div></section>
 </div>
-<section class="admin-panel rights-panel">
+<section class="admin-panel rights-panel" id="licensing">
 <div class="panel-heading"><div><p class="admin-kicker">CONTENT LICENSING</p><h2>Commercial download permissions</h2><p class="panel-help">Private owner-only records for studio/distributor permission requests. A record marked approved does not publish a download; the approved file must also be added to the fixed Cloudflare Worker allowlist.</p></div></div>
 <div class="rights-warning">Never upload a signed contract to a public URL or enter private contract text here. Store sensitive documents securely and record a restricted reference. Confirm territory, download rights, hosting rights, term and attribution before approving.</div>
 <form id="rights-form" class="admin-form rights-form">
@@ -91,7 +113,7 @@
 </form>
 <div class="table-wrap rights-table-wrap"><table><thead><tr><th>Title</th><th>Rights holder</th><th>Status</th><th>Territories</th><th>Updated</th><th>Action</th></tr></thead><tbody id="rights-rows"><tr><td colspan="6">Loading permission records…</td></tr></tbody></table></div>
 </section>
-<section class="admin-panel"><div class="panel-heading"><div><p class="admin-kicker">RECENT ACTIVITY</p><h2>Financial records</h2></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Source</th><th>Note</th><th>Amount</th></tr></thead><tbody id="finance-rows"><tr><td colspan="5">Loading records…</td></tr></tbody></table></div></section>
+<section class="admin-panel" id="recent-activity"><div class="panel-heading"><div><p class="admin-kicker">RECENT ACTIVITY</p><h2>Financial records</h2></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Source</th><th>Note</th><th>Amount</th></tr></thead><tbody id="finance-rows"><tr><td colspan="5">Loading records…</td></tr></tbody></table></div></section>
 </div></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./backend-client.js"></script><script src="./admin.js?v=20261129-rights1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./backend-client.js"></script><script src="./admin.js?v=20261129-growth1"></script>
 <script src="./notifications.js?v=20261126-notify1"></script></body></html>
