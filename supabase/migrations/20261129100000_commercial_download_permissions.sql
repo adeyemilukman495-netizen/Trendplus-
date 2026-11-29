@@ -16,7 +16,7 @@ create table if not exists public.admin_media_rights (
   allowed_territories text[] not null default '{}',
   permitted_uses text[] not null default '{}',
   approved_source_url text not null default '' check (approved_source_url = '' or approved_source_url ~ '^https://'),
-  approved_filename text not null default '' check (approved_filename = '' or approved_filename !~ '[/\\\\]'),
+  approved_filename text not null default '' check (approved_filename = '' or (position('/' in approved_filename) = 0 and position(chr(92) in approved_filename) = 0)),
   approved_content_type text not null default '' check (approved_content_type = '' or approved_content_type like 'video/%'),
   required_attribution text not null default '',
   licence_conditions text not null default '',
