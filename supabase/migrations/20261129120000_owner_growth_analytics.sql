@@ -92,11 +92,11 @@ begin
     'page_views_30d',(select count(*) from events30 where event_type='page_view'),
     'sessions_30d',(select count(distinct session_id) from events30 where event_type='page_view'),
     'daily_engagement',(select coalesce(jsonb_agg(jsonb_build_object('date',to_char(g.d,'YYYY-MM-DD'),'views',coalesce(a.views,0),'visitors',coalesce(a.visitors,0),'active_users',coalesce(a.active_users,0)) order by g.d),'[]'::jsonb)
-      from generate_series(current_date-29,current_date,interval '1 day') g(day)
-      left join (select created_at::date as d,count(*) filter(where event_type='page_view')::int views,count(distinct visitor_id) filter(where event_type='page_view')::int visitors,count(distinct user_id) filter(where user_id is not null)::int active_users from public.site_analytics_events where created_at >= current_date-29 group by created_at::date) a on a.day=g.d::date),
+      from generate_series(current_date-29,current_date,interval '1 day') g(d)
+      left join (select created_at::date as d,count(*) filter(where event_type='page_view')::int views,count(distinct visitor_id) filter(where event_type='page_view')::int visitors,count(distinct user_id) filter(where user_id is not null)::int active_users from public.site_analytics_events where created_at >= current_date-29 group by created_at::date) a on a.d=g.d::date),
     'monthly_engagement',(select coalesce(jsonb_agg(jsonb_build_object('month',to_char(g.m,'YYYY-MM'),'views',coalesce(a.views,0),'visitors',coalesce(a.visitors,0),'active_users',coalesce(a.active_users,0)) order by g.m),'[]'::jsonb)
       from generate_series(date_trunc('month',current_date)-interval '11 months',date_trunc('month',current_date),interval '1 month') g(m)
-      left join (select date_trunc('month',created_at) month,count(*) filter(where event_type='page_view')::int views,count(distinct visitor_id) filter(where event_type='page_view')::int visitors,count(distinct user_id) filter(where user_id is not null)::int active_users from public.site_analytics_events where created_at >= date_trunc('month',current_date)-interval '11 months' group by 1) a on a.month=g.m),
+      left join (select date_trunc('month',created_at) as m,count(*) filter(where event_type='page_view')::int views,count(distinct visitor_id) filter(where event_type='page_view')::int visitors,count(distinct user_id) filter(where user_id is not null)::int active_users from public.site_analytics_events where created_at >= date_trunc('month',current_date)-interval '11 months' group by 1) a on a.m=g.m),
     'public_shorts_total',(select count(*) from public.shorts where visibility='public'),
     'short_views_total',(select count(*) from public.site_analytics_events where event_type='short_view'),
     'short_views_30d',(select count(*) from events30 where event_type='short_view'),
