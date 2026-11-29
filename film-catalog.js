@@ -1,42 +1,57 @@
 (()=>{'use strict';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-const key='tp-film-details-v1',ttl=3*864e5;
-const regions=[['ng','Nigeria'],['ca','Canada'],['us','United States'],['gb','United Kingdom']];
+const CACHE='tp-media-details-v2',TTL=3*864e5;
+const CATEGORIES=new Set(['movies','hollywood','international-movies','bollywood','nollywood','animation','anime','k-drama','c-drama','j-drama','tv-series']);
+const REGIONS=[['ng','Nigeria'],['us','United States'],['gb','United Kingdom'],['ca','Canada']];
 let cache={};
-try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&Date.now()-saved.time<ttl)cache=saved.data||{}}catch(e){}
-const topics=(window.TP_TOPICS||[]).filter(t=>['movies','hollywood','international-movies','bollywood','nollywood','animation'].includes(t.category));
-const downloadFirstTopics=[...topics.filter(t=>t.downloadAuthorised===true),...topics.filter(t=>t.downloadAuthorised!==true)];
-const byTitle=new Map(topics.map(t=>[t.title.toLowerCase(),t]));
-function dateFrom(text){const patterns=[/\b(?:released|release date|premiered)\s+(?:on\s+)?([A-Z][a-z]+\s+\d{1,2},?\s+\d{4})/i,/\b([A-Z][a-z]+\s+\d{1,2},?\s+\d{4})\s+\(\w+\)/];for(const re of patterns){const m=text.match(re);if(m)return m[1]}const y=text.match(/\b(?:film|movie)\s+(?:was\s+)?released\s+in\s+(\d{4})/i);return y?y[1]:''}
-async function details(topic){if(cache[topic.article])return cache[topic.article];try{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),7000);let r;try{r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(topic.article.replace(/_/g,' ')),{headers:{Accept:'application/json'},signal:controller.signal})}finally{clearTimeout(timer)}if(!r.ok)throw new Error('summary unavailable');const d=await r.json();const extract=clean(d.extract||'');const item={image:d.thumbnail?.source||d.originalimage?.source||'',summary:extract,description:d.description||'',date:dateFrom(extract),year:(extract.match(/\b(19|20)\d{2}\b/)||[])[0]||'',article:d.content_urls?.desktop?.page||'https://en.wikipedia.org/wiki/'+encodeURIComponent(topic.article)};cache[topic.article]=item;return item}catch(e){return {image:'',summary:'Film information could not load right now. You can still open the title details or trailer below.',description:'',date:'',article:'https://en.wikipedia.org/wiki/'+encodeURIComponent(topic.article)}}}
-function safeHttps(value){try{const u=new URL(value);return u.protocol==='https:'?u.href:''}catch(e){return ''}}
-function card(topic,info,compact=false){const publisherFile=topic.downloadAuthorised===true?safeHttps(topic.downloadUrl):'';const direct=topic.title==='Big Buck Bunny'?'https://trendpulse.adigunlukman259.workers.dev/download/big-buck-bunny':publisherFile;const official=safeHttps(topic.officialDownloadUrl);const officialLabel=clean(topic.officialDownloadLabel||'Official download');const region=localStorage.getItem('tp-film-region')||'ng';const label=regions.find(x=>x[0]===region)?.[1]||'Nigeria';const search=encodeURIComponent(topic.title);const justwatch='https://www.justwatch.com/'+region+'/search?q='+search;const trailer='https://www.youtube.com/results?search_query='+search+'+official+trailer';const release=info.date?'Release date: '+info.date:info.year?'Release year: '+info.year:'Release date not confirmed';return '<article class="tp-film-card">'+(info.image?'<img class="tp-film-poster" loading="lazy" decoding="async" src="'+esc(info.image)+'" alt="Artwork for '+esc(topic.title)+'">':'<div class="tp-film-poster tp-film-no-poster">🎬<span>Poster unavailable</span></div>')+'<div class="tp-film-copy"><span class="tp-film-category">'+esc(topic.category.replace(/-/g,' '))+'</span><h3>'+esc(topic.title)+'</h3><p class="tp-film-release">'+esc(release)+'</p><p class="tp-film-summary">'+esc((info.summary||'Film details are not available yet.').slice(0,compact?170:340))+(info.summary&&info.summary.length>(compact?170:340)?'…':'')+'</p><div class="tp-film-actions"><a href="'+esc(trailer)+'" target="_blank" rel="noopener noreferrer">Find trailer ↗</a><a href="'+esc(info.article)+'" target="_blank" rel="noopener noreferrer">Full details ↗</a></div><a class="tp-film-watch" href="'+esc(justwatch)+'" target="_blank" rel="noopener noreferrer">Where to watch in '+esc(label)+' ↗</a>'+'<a class="tp-film-download-options" href="'+esc(justwatch)+'" target="_blank" rel="noopener noreferrer" aria-label="Check legal offline download options for '+esc(topic.title)+'">Check offline download options ↗</a>'+(direct?'<button type="button" class="tp-film-download" data-film-download="'+esc(direct)+'" data-film-fallback="'+esc(topic.title==='Big Buck Bunny'?'':publisherFile)+'" data-film-name="'+esc(topic.title)+'" data-film-type="'+esc(topic.downloadFileType||'mp4')+'" aria-label="Download authorised file for '+esc(topic.title)+'">Download film ↓</button>':'<button type="button" class="tp-film-download" disabled title="A verified downloadable video file has not been supplied by the rights-holder for this title.">Direct download unavailable</button>')+(official?'<a class="tp-film-official-download" href="'+esc(official)+'" target="_blank" rel="noopener noreferrer">'+esc(officialLabel)+' ↗</a>':'')+(topic.downloadLicense?'<p class="tp-film-license">Licence: <a href="'+esc(safeHttps(topic.downloadLicenseUrl))+'" target="_blank" rel="noopener noreferrer">'+esc(topic.downloadLicense)+'</a><br>Credit: '+esc(topic.downloadAttribution||'See official source')+'</p>':'')+'<p class="tp-film-download-note">Only files explicitly released by their rights-holders are offered here. Large files may use significant mobile data and storage.</p>'+'</div></article>'}
-async function render(root,list,compact){if(!root)return;if(!list.length){root.innerHTML='<p class="pina-empty">No film details are available yet.</p>';return}const fallback=t=>({image:'',summary:'Loading verified film information…',description:'',date:'',year:'',article:'https://en.wikipedia.org/wiki/'+encodeURIComponent(t.article)});root.innerHTML=list.map(t=>card(t,fallback(t),compact)).join('');const out=await Promise.all(list.map(async topic=>({topic,info:await details(topic)})));try{localStorage.setItem(key,JSON.stringify({time:Date.now(),data:cache}))}catch(e){}root.innerHTML=out.map(x=>card(x.topic,x.info,compact)).join('');
- root.querySelectorAll('[data-film-download]').forEach(button=>button.addEventListener('click',async()=>{
-  const downloadUrl=button.dataset.filmDownload;
-  button.disabled=true;button.textContent='Preparing download…';
-  try{
-   const target=new URL(downloadUrl);
-   if(target.hostname==='trendpulse.adigunlukman259.workers.dev'){
-    // Let the Worker stream the file directly to the browser. Avoid buffering a
-    // ~94 MB video into a Blob, which can exhaust memory on mobile devices.
-    window.location.assign(target.href);
-    button.textContent='Download started…';
-    return;
-   }
-   const response=await fetch(downloadUrl,{mode:'cors',credentials:'omit'});
-   if(!response.ok)throw new Error('The authorised file host did not provide the video.');
-   const contentType=(response.headers.get('content-type')||'').toLowerCase();if(contentType.includes('text/html'))throw new Error('The publisher returned a web page instead of the authorised file.');const blob=await response.blob();if(!blob.size)throw new Error('The video file was empty.');
-   const urlPath=new URL(downloadUrl).pathname.toLowerCase();const ext=button.dataset.filmType||urlPath.split('.').pop()||(blob.type.includes('webm')?'webm':'mp4');
-   const filename=(button.dataset.filmName||'trendpulse-film').replace(/[^a-z0-9_-]/gi,'_').slice(0,90)+'.'+ext;
-   const objectUrl=URL.createObjectURL(blob),link=document.createElement('a');link.href=objectUrl;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
-   button.textContent='Downloaded ✓';
-  }catch(error){const fallback=button.dataset.filmFallback;if(fallback){button.textContent='Open publisher file ↗';window.open(fallback,'_blank','noopener');alert('Your browser could not save the file directly. The authorised publisher file has been opened; use your browser’s download or save option.');}else{button.textContent='Download unavailable';alert('The authorised download is temporarily unavailable. Please try again later.');}}
-  finally{button.disabled=false}
- }));
+try{const x=JSON.parse(localStorage.getItem(CACHE)||'null');if(x&&Date.now()-x.time<TTL&&x.data)cache=x.data}catch(_){}
+const all=(window.TP_TOPICS||[]).filter(t=>t&&t.title&&t.article&&CATEGORIES.has(t.category));
+const current=(document.body.dataset.cat||'movies').toLowerCase();
+const media=all.filter(t=>t.category===current);
+const movies=all.filter(t=>['movies','hollywood','international-movies','bollywood','nollywood','animation'].includes(t.category));
+function safeHttps(v){try{const u=new URL(v);return u.protocol==='https:'?u.href:''}catch(_){return ''}}
+function region(){const v=localStorage.getItem('tp-film-region')||'ng';return REGIONS.some(x=>x[0]===v)?v:'ng'}
+function summaryDate(s){const m=s.match(/\b(?:19|20)\d{2}\b/);return m?m[0]:''}
+async function details(t){
+ if(cache[t.article])return cache[t.article];
+ const fallback={image:'',summary:'Film and series information is temporarily unavailable.',year:'',article:'https://en.wikipedia.org/wiki/'+encodeURIComponent(t.article)};
+ try{
+  const c=new AbortController(),timer=setTimeout(()=>c.abort(),8000);let r;
+  try{r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t.article.replace(/_/g,' ')),{headers:{Accept:'application/json'},signal:c.signal})}finally{clearTimeout(timer)}
+  if(!r.ok)throw new Error('summary unavailable');const d=await r.json(),extract=clean(d.extract||'');
+  const item={image:safeHttps(d.thumbnail?.source||d.originalimage?.source),summary:extract||fallback.summary,year:summaryDate(extract),article:safeHttps(d.content_urls?.desktop?.page)||fallback.article};
+  cache[t.article]=item;return item;
+ }catch(_){return fallback}
 }
-function mountHome(){const root=document.getElementById('home-movies');if(!root)return;render(root,downloadFirstTopics.slice(0,8),true);}
-function mountLibrary(){const root=document.getElementById('film-library');if(!root)return;render(root,downloadFirstTopics,false);const selector=document.querySelector('[data-film-region]');if(selector){selector.value=localStorage.getItem('tp-film-region')||'ng';selector.addEventListener('change',()=>{localStorage.setItem('tp-film-region',selector.value);render(root,downloadFirstTopics,false)})}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{mountHome();mountLibrary()});else{mountHome();mountLibrary()}
+function authorised(t){
+ if(t.title==='Big Buck Bunny')return {url:'https://trendpulse.adigunlukman259.workers.dev/download/big-buck-bunny',name:'Big-Buck-Bunny.webm',type:'video/webm'};
+ const records=Array.isArray(window.TP_AUTHORIZED_DOWNLOADS)?window.TP_AUTHORIZED_DOWNLOADS:[];
+ const x=records.find(x=>x&&x.title===t.title&&x.direct_download===true&&x.rights_basis&&x.provider&&safeHttps(x.url));
+ return x?{url:safeHttps(x.url),name:(t.title.replace(/[^a-z0-9_-]/gi,'_')+'.'+(x.file_extension||'mp4')),type:x.content_type||'video/mp4'}:null;
+}
+function card(t,d,compact){
+ const r=region(),country=REGIONS.find(x=>x[0]===r)[1],q=encodeURIComponent(t.title);
+ const watch='https://www.justwatch.com/'+r+'/search?q='+q;
+ const trailer='https://www.youtube.com/results?search_query='+q+'+official+trailer';
+ const file=authorised(t);
+ const text=(d.summary||'Details are not available yet.').slice(0,compact?155:290);
+ return '<article class="tp-film-card">'+(d.image?'<img class="tp-film-poster" loading="lazy" decoding="async" src="'+esc(d.image)+'" alt="Artwork for '+esc(t.title)+'">':'<div class="tp-film-poster tp-film-no-poster" aria-hidden="true">🎬<span>Poster unavailable</span></div>')+'<div class="tp-film-copy"><span class="tp-film-category">'+esc(t.category.replace(/-/g,' '))+'</span><h3>'+esc(t.title)+'</h3><p class="tp-film-release">'+esc(d.year?'Release year: '+d.year:'Release date not confirmed')+'</p><p class="tp-film-summary">'+esc(text)+(d.summary&&d.summary.length>(compact?155:290)?'…':'')+'</p><div class="tp-film-actions"><a href="'+esc(trailer)+'" target="_blank" rel="noopener noreferrer">Official trailer search ↗</a><a href="'+esc(d.article)+'" target="_blank" rel="noopener noreferrer">Title details ↗</a></div><a class="tp-film-watch" href="'+esc(watch)+'" target="_blank" rel="noopener noreferrer">Find legal viewing options · '+esc(country)+' ↗</a>'+(file?'<a class="tp-film-download" href="'+esc(file.url)+'" '+(file.url.includes('trendpulse.adigunlukman259.workers.dev')?'':'target="_blank" rel="noopener noreferrer"')+' download="'+esc(file.name)+'">Download authorised file ↓</a>':'<p class="tp-film-download-note">Direct download is shown only when a verified rights-holder file is configured. Use the official viewing options above for commercial titles.</p>')+'</div></article>';
+}
+async function render(root,list,compact){
+ if(!root)return;
+ if(!list.length){root.innerHTML='<p class="pina-empty">No titles are listed in this category yet.</p>';return}
+ root.innerHTML=list.map(t=>card(t,{summary:'Loading title information…',article:'https://en.wikipedia.org/wiki/'+encodeURIComponent(t.article)},compact)).join('');
+ const result=await Promise.all(list.map(async t=>({t,d:await details(t)})));
+ try{localStorage.setItem(CACHE,JSON.stringify({time:Date.now(),data:cache}))}catch(_){}
+ root.innerHTML=result.map(x=>card(x.t,x.d,compact)).join('');
+}
+function mount(){
+ const root=document.querySelector('[data-media-library]');
+ if(root){const title=root.querySelector('[data-media-title]');if(title)title.textContent=(current==='anime'?'Anime':current.replace(/-/g,' ').replace(/\b\w/g,x=>x.toUpperCase()))+' · discover and watch';render(root.querySelector('[data-media-grid]'),media,false)}
+ const home=document.getElementById('home-movies');if(home)render(home,movies.slice(0,8),true);
+ const selector=document.querySelector('[data-film-region]');
+ if(selector){selector.value=region();selector.addEventListener('change',()=>{localStorage.setItem('tp-film-region',selector.value);if(root)render(root.querySelector('[data-media-grid]'),media,false);if(home)render(home,movies.slice(0,8),true)})}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
