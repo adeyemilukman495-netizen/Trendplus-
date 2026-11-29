@@ -217,7 +217,7 @@ async function draw(){
    $('#empty-create').onclick=()=>dialog.showModal();$('#shorts-retry').onclick=draw;return
   }
   const entries=visible.map(x=>card(x,currentUser?.id));entries.forEach(x=>root.append(x.el));
-  const markViewed=entry=>{if(entry.video.dataset.interestRecorded)return;entry.video.dataset.interestRecorded='1';recordShortInterest(visible.find(x=>x.id===entry.el.dataset.id)||{})};
+  const markViewed=entry=>{if(entry.video.dataset.interestRecorded)return;entry.video.dataset.interestRecorded='1';const viewed=visible.find(x=>x.id===entry.el.dataset.id)||{};recordShortInterest(viewed);window.TPAnalytics?.trackShortView(viewed.id)};
   if('IntersectionObserver' in window){
    const observer=new IntersectionObserver(changes=>changes.forEach(change=>{const entry=entries.find(x=>x.el===change.target),v=change.target.querySelector('video');if(change.isIntersecting&&change.intersectionRatio>.7){v.play().catch(()=>{});if(entry)markViewed(entry)}else v.pause()}),{root,threshold:[.2,.7]});
    entries.forEach(x=>observer.observe(x.el));
