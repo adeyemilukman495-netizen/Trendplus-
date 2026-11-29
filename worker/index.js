@@ -51,7 +51,11 @@ export default {
     const file = FILES[match[1]];
     if (!file) return errorResponse("This authorised download is not configured.", 404, origin);
 
-    const upstreamHeaders = new Headers();
+    const upstreamHeaders = new Headers({
+      "Accept": "video/ogg, application/ogg, */*",
+      "User-Agent": "TrendPulse/1.0 (https://adeyemilukman495-netizen.github.io/Trendplus-/; authorised media download)",
+      "Referer": "https://commons.wikimedia.org/"
+    });
     const range = request.headers.get("Range");
     if (range) upstreamHeaders.set("Range", range);
 
@@ -67,7 +71,8 @@ export default {
     }
 
     if (![200, 206, 416].includes(upstream.status)) {
-      return errorResponse("The publisher did not provide the authorised file.", 502, origin);
+      console.warn("Authorised media upstream returned HTTP", upstream.status);
+      return errorResponse("The publisher could not provide the authorised file right now (upstream HTTP " + upstream.status + ").", 502, origin);
     }
 
     const headers = new Headers(corsHeaders(origin));
