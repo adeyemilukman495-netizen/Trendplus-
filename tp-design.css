@@ -177,7 +177,7 @@ footer,.foot{border-color:var(--tp-line)!important;color:var(--tp-muted)!importa
   .pina-welcome{border-radius:22px;padding:26px 20px;margin-top:12px}
   .pina-welcome:after{width:70%;right:-30%;top:-16%}
   .pina-section,.points-section{padding-block:26px}
-  .points-page,.discover-page,.profile-page{padding-bottom:100px}
+  .points-page,.discover-page,.profile-page,.pina-home{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
   .tp-bottom-nav{position:fixed!important;z-index:80!important;left:10px!important;right:10px!important;bottom:8px!important;width:auto!important;border-radius:18px 18px 14px 14px!important;padding-bottom:env(safe-area-inset-bottom)!important}
   .tp-bottom-nav a{min-height:58px;padding:8px 4px!important;font-size:10px}
   .shorts-topbar{padding-inline:12px}
