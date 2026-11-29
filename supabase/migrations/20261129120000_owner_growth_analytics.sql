@@ -63,15 +63,15 @@ begin
   with
   events30 as (select * from public.site_analytics_events where created_at >= now()-interval '30 days'),
   activity as (
-    select user_id,count(*)::int activity_count,count(distinct created_at::date)::int active_days from events30 where user_id is not null group by user_id
-    union all select author_id,count(*)::int,count(distinct created_at::date)::int from public.posts where created_at >= now()-interval '30 days' group by author_id
-    union all select sender_id,count(*)::int,count(distinct created_at::date)::int from public.group_messages where created_at >= now()-interval '30 days' group by sender_id
-    union all select author_id,count(*)::int,count(distinct created_at::date)::int from public.comments where created_at >= now()-interval '30 days' group by author_id
-    union all select author_id,count(*)::int,count(distinct created_at::date)::int from public.short_comments where created_at >= now()-interval '30 days' group by author_id
-    union all select author_id,count(*)::int,count(distinct created_at::date)::int from public.shorts where created_at >= now()-interval '30 days' group by author_id
+    select user_id,created_at from events30 where user_id is not null
+    union all select author_id,created_at from public.posts where created_at >= now()-interval '30 days'
+    union all select sender_id,created_at from public.group_messages where created_at >= now()-interval '30 days'
+    union all select author_id,created_at from public.comments where created_at >= now()-interval '30 days'
+    union all select author_id,created_at from public.short_comments where created_at >= now()-interval '30 days'
+    union all select author_id,created_at from public.shorts where created_at >= now()-interval '30 days'
   ),
   user_totals as (
-    select user_id,sum(activity_count)::int activity_count,sum(active_days)::int active_days from activity group by user_id
+    select user_id,count(*)::int activity_count,count(distinct created_at::date)::int active_days from activity group by user_id
   ),
   user_shorts as (select author_id,count(*)::int shorts_count from public.shorts where created_at >= now()-interval '30 days' group by author_id),
   user_community as (
