@@ -29,11 +29,11 @@ input,textarea,select{color-scheme:dark}
  <nav class="tp-bottom-nav" aria-label="Main navigation"><a href="./" ><span aria-hidden="true">⌂</span><small>Home</small></a><a href="./discover.html" ><span aria-hidden="true">⌕</span><small>Discover</small></a><a href="./shorts.html" aria-current="page"><span aria-hidden="true">▣</span><small>Shorts</small></a><a href="./community.html" ><span aria-hidden="true">◎</span><small>Community</small></a><a href="./profile.html" ><span aria-hidden="true">◉</span><small>Profile</small></a><a href="./earn.html"><span aria-hidden="true">✦</span><small>Earn</small></a></nav>
  <dialog id="upload-dialog" class="upload-dialog">
   <form id="short-form" class="upload-sheet short-film-upload">
-   <div class="sheet-head"><button type="button" id="close-upload" class="sheet-close" aria-label="Close">×</button><h2>Upload a Short Film</h2><span></span></div>
+   <div class="sheet-head"><button type="button" id="close-upload" class="sheet-close" aria-label="Close">×</button><h2>Upload a Short</h2><span></span></div>
    <div class="short-upload-step" id="short-step-one">
     <p class="muted small">STEP 1 OF 2 · SELECT YOUR FILM</p>
     <p class="muted small" style="padding:10px 12px;border:1px solid #285c56;border-radius:10px;background:#102421;color:#baf7e9">CREATOR BONUS · Earn <b>+10 Pulse Points</b> for your first original public Short each day. Private and followers-only uploads do not qualify. Share something you made or have permission to post.</p>
-    <label class="video-picker" for="short-file"><span class="picker-icon">＋</span><b>Choose a short film</b><small>Select an MP4 or WebM movie from Gallery or Files · Maximum 10 minutes · 50 MB</small></label>
+    <label class="video-picker" for="short-file"><span class="picker-icon">＋</span><b>Choose a video</b><small>Select an MP4 or WebM video from Gallery or Files · Maximum 10 minutes · 50 MB</small></label>
     <input id="short-file" type="file" accept="video/mp4,video/webm,.mp4,.webm" required>
     <video id="short-preview" class="short-upload-preview" controls playsinline hidden></video>
     <p id="short-duration" class="muted small" aria-live="polite">Your film must be 10 minutes or less.</p>
@@ -44,7 +44,7 @@ input,textarea,select{color-scheme:dark}
     <video id="short-preview-details" class="short-upload-preview" controls playsinline hidden></video>
     <label for="short-title">Film title</label><input id="short-title" maxlength="100" required placeholder="Give your short film a title">
     <label for="caption">Film description</label><textarea id="caption" maxlength="280" placeholder="Tell viewers what your film is about…"></textarea>
-    <label for="short-topic">Film genre</label><select id="short-topic"><option>Drama</option><option>Action</option><option>Comedy</option><option>Romance</option><option>Thriller</option><option>Animation</option><option>Science Fiction</option><option>Horror</option><option>Documentary</option><option>Family</option><option>Other</option></select>
+    <label for="short-topic">Content category</label><select id="short-topic" required><option value="Short Films">Short Films</option><option value="Comedy">Comedy &amp; Skits</option><option value="Drama">Drama &amp; Stories</option><option value="Animation">Animation &amp; Cartoons</option><option value="Action">Action &amp; Choreography</option><option value="Movie Edits">Movie Edits &amp; Reviews</option><option value="Gaming">Gaming</option><option value="Music">Music &amp; Performances</option><option value="Entertainment">Entertainment &amp; Talent</option><option value="Behind the Scenes">Behind the Scenes</option><option value="Other">Other</option></select><p class="muted small">Post original work or content you have permission to share. Do not upload full films, episodes or clips you do not have rights to.</p>
     <label for="short-visibility-upload">Who can watch this film?</label><select id="short-visibility-upload"><option value="public">Everyone</option><option value="followers">Followers only</option><option value="private">Only me (private)</option></select>
     <label class="setting-check"><input id="short-allow-comments-upload" type="checkbox" checked> Allow comments</label>
     <label class="setting-check"><input id="short-allow-download-upload" type="checkbox" checked> Allow downloads</label>
