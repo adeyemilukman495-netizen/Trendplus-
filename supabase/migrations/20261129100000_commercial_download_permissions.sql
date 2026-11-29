@@ -6,7 +6,7 @@ create table if not exists public.admin_media_rights (
   category text not null default 'other' check (length(trim(category)) between 1 and 60),
   rights_holder text not null default '',
   contact_email text not null default '',
-  contact_url text not null default '',
+  contact_url text not null default '' check (contact_url = '' or contact_url ~ '^https://'),
   status text not null default 'not_contacted'
     check (status in ('not_contacted','contacted','under_review','approved','rejected','expired')),
   request_sent_at date,
@@ -15,9 +15,9 @@ create table if not exists public.admin_media_rights (
   expires_at date,
   allowed_territories text[] not null default '{}',
   permitted_uses text[] not null default '{}',
-  approved_source_url text not null default '',
-  approved_filename text not null default '',
-  approved_content_type text not null default '',
+  approved_source_url text not null default '' check (approved_source_url = '' or approved_source_url ~ '^https://'),
+  approved_filename text not null default '' check (approved_filename = '' or approved_filename !~ '[/\\\\]'),
+  approved_content_type text not null default '' check (approved_content_type = '' or approved_content_type like 'video/%'),
   required_attribution text not null default '',
   licence_conditions text not null default '',
   internal_notes text not null default '',
@@ -69,7 +69,7 @@ drop policy if exists "TrendPulse admins manage media rights" on public.admin_me
 create policy "TrendPulse admins manage media rights" on public.admin_media_rights
   for all to authenticated
   using (public.is_trendpulse_admin())
-  with check (public.is_trendpulse_admin() and created_by = (select auth.uid()));
+  with check (public.is_trendpulse_admin());
 
 grant select, insert, update, delete on public.admin_media_rights to authenticated;
 
