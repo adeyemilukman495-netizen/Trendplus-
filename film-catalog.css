@@ -23,3 +23,16 @@
 .tp-film-download{background:var(--lime);color:#10150b!important;border:1px solid var(--lime)}
 .tp-film-official-download{background:rgba(168,190,230,.1);color:#e8efff!important;border:1px solid rgba(168,190,230,.3)}
 .tp-film-download:focus-visible,.tp-film-official-download:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* Reliable compact film cards on mobile and home. */
+.tp-film-grid{align-items:stretch}
+.tp-film-card{min-width:0;min-height:190px;align-items:start;background:#191b22;border:1px solid rgba(255,255,255,.13);border-top:2px solid #25f4ee;box-shadow:none}
+.tp-film-copy{display:block;min-width:0;overflow-wrap:anywhere}
+.tp-film-copy h3{color:#f7f7fb}
+.tp-film-summary{color:#c4c6d0}
+.tp-film-poster{background:#242631}
+.tp-film-no-poster{min-height:138px;color:#25f4ee}
+.tp-film-category,.tp-film-actions a{color:#25f4ee}
+.tp-film-watch,.tp-film-download-options{background:rgba(37,244,238,.1);color:#25f4ee!important;border-color:rgba(37,244,238,.35)}
+.tp-film-download{background:#fe2c55;color:#fff!important;border-color:#fe2c55}
+@media(max-width:480px){.tp-film-card{grid-template-columns:82px minmax(0,1fr);gap:.7rem;padding:.7rem}.tp-film-poster{width:82px;height:123px}}
