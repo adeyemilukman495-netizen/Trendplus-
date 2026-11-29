@@ -12,10 +12,10 @@ const end7=new Date(end); end7.setUTCDate(end7.getUTCDate()-6);
 const start7=new Date(end7); start7.setUTCDate(start7.getUTCDate()-7);
 const endPrev=new Date(end7); endPrev.setUTCDate(endPrev.getUTCDate()-1);
 const dateA=ymd(start7),dateB=ymd(end),dateC=ymd(start7),dateD=ymd(endPrev);
-const cacheKey="tp-data-v5";
+const cacheKey="tp-data-v6";
 const imageCacheKey="tp-images-v1";
 let records=[];
-function cacheRead(){try{const x=JSON.parse(localStorage.getItem(cacheKey)||"null");if(x&&Array.isArray(x.data))return {data:x.data,age:Date.now()-Number(x.time||0)};}catch(e){}return null;}
+function cacheRead(){try{const x=JSON.parse(localStorage.getItem(cacheKey)||"null");if(x&&Array.isArray(x.data)&&x.data.some(t=>Number(t.views)>0))return {data:x.data,age:Date.now()-Number(x.time||0)};}catch(e){}return null;}
 async function loadOne(t){
  // Wikimedia's Analytics API expects the agent value "all-agents", not "all".
  // Identify the browser client as recommended by Wikimedia for browser-based requests.
@@ -82,7 +82,7 @@ async function refreshData(){
  }
  const byArticle=new Map(output.map(x=>[x.article,x]));
  records=topics.map(t=>({...byArticle.get(t.article),...t}));
- try{localStorage.setItem(cacheKey,JSON.stringify({time:Date.now(),data:records}));}catch(e){}
+ if(records.some(t=>Number(t.views)>0)){try{localStorage.setItem(cacheKey,JSON.stringify({time:Date.now(),data:records}));}catch(e){}}
  render();
 }
 async function loadData(){
