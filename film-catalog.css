@@ -36,3 +36,9 @@
 .tp-film-watch,.tp-film-download-options{background:rgba(37,244,238,.1);color:#25f4ee!important;border-color:rgba(37,244,238,.35)}
 .tp-film-download{background:#fe2c55;color:#fff!important;border-color:#fe2c55}
 @media(max-width:480px){.tp-film-card{grid-template-columns:82px minmax(0,1fr);gap:.7rem;padding:.7rem}.tp-film-poster{width:82px;height:123px}}
+
+.tp-film-license{margin:.55rem 0 0;padding:.65rem .7rem;border:1px solid rgba(37,244,238,.28);border-radius:10px;background:rgba(37,244,238,.055);font-size:.72rem;line-height:1.45;color:#d9e4ed;overflow-wrap:anywhere}
+.tp-film-license strong{display:block;color:#25f4ee;margin-bottom:.25rem}
+.tp-film-license p{margin:.25rem 0}
+.tp-film-license a{color:#25f4ee;text-decoration:underline}
+.tp-film-license small{display:block;margin-top:.35rem;color:#aab4c4}
