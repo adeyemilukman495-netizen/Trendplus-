@@ -53,7 +53,6 @@ async function refresh(){
  $('#growth-daily').innerHTML=daily.map(x=>{const h=Math.max(2,Math.round((Number(x.views)||0)/dailyMax*100));return '<div class="growth-day" title="'+esc(x.date)+': '+number(x.views)+' views, '+number(x.visitors)+' visitors, '+number(x.active_users)+' active accounts"><i style="height:'+h+'%"></i><small>'+esc(x.date.slice(5))+'</small></div>'}).join('');
  $('#growth-monthly').innerHTML=(growth.monthly_engagement||[]).map(x=>'<tr><td>'+esc(x.month)+'</td><td>'+number(x.views)+'</td><td>'+number(x.visitors)+'</td><td>'+number(x.active_users)+'</td></tr>').join('')||'<tr><td colspan="4">No monthly activity yet.</td></tr>';
  $('#growth-top-users').innerHTML=(growth.top_users||[]).length?(growth.top_users||[]).map(x=>'<tr><td><strong>'+esc(x.display_name||'TrendPulse member')+'</strong><small class="growth-handle">'+(x.username?'@'+esc(x.username):'Account …'+esc(x.account_ref))+' · …'+esc(x.account_ref)+'</small></td><td>'+number(x.activity_count)+'</td><td>'+number(x.active_days)+'</td><td>'+number(x.shorts_count)+'</td><td>'+number(x.community_count)+'</td></tr>').join(''):'<tr><td colspan="5">No signed-in activity has been recorded yet.</td></tr>';
- const number=n=>new Intl.NumberFormat().format(Number(n)||0);
  $('#traffic-today-visitors').textContent=number(analytics.today_visitors);
  $('#traffic-today-views').textContent=number(analytics.today_views);
  $('#traffic-total-visitors').textContent=number(analytics.total_visitors);
