@@ -344,16 +344,6 @@ function setMode(mode){
  };
  const back=$('#show-signin');if(back)back.onclick=()=>{message('');setMode('signin')};
 }
-const profileTabs=[...document.querySelectorAll('[data-profile-tab]')];
-profileTabs.forEach(tab=>tab.addEventListener('click',event=>{
- event.preventDefault();
- const name=tab.dataset.profileTab;
- profileTabs.forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',String(active))});
- const videos=$('#profile-videos'),activity=$('#profile-activity'),saved=$('#profile-saved-videos');
- if(videos)videos.hidden=name!=='videos';
- if(activity)activity.hidden=name!=='activity';
- if(saved)saved.hidden=name!=='saved';
-}));
 async function refresh(){
  if(!backend?.ready){auth.hidden=false;panel.hidden=true;message(backend?.reason||'TrendPulse could not connect to Supabase. Please try again later.','error');return}
  try{
@@ -512,9 +502,9 @@ if(passwordForm){passwordForm.onsubmit=async e=>{
 };}
 setMode('signin');refresh();
 if(backend?.onAuthChange)backend.onAuthChange(()=>refresh());
-const editForm=$('#profile-form'),editHeading=$('#profile-edit-heading'),settings=$('#profile-settings'),profileTabs=[...document.querySelectorAll('[data-profile-tab]')],videos=$('#profile-videos'),activity=$('#profile-activity');
+const editForm=$('#profile-form'),editHeading=$('#profile-edit-heading'),settings=$('#profile-settings'),profileTabs=[...document.querySelectorAll('[data-profile-tab]')],videos=$('#profile-videos'),activity=$('#profile-activity'),savedVideos=$('#profile-saved-videos');
 editForm.hidden=true;editHeading.hidden=true;if(settings)settings.hidden=true;
-function showProfileTab(tab){const isActivity=tab==='activity';videos.hidden=isActivity;activity.hidden=!isActivity;profileTabs.forEach(a=>{const active=a.dataset.profileTab===tab;a.classList.toggle('active',active);a.setAttribute('aria-selected',String(active))});if(isActivity)activity.scrollIntoView({behavior:'smooth',block:'start'})}
+function showProfileTab(tab){const isActivity=tab==='activity',isSaved=tab==='saved';videos.hidden=!(tab==='videos');activity.hidden=!isActivity;if(savedVideos)savedVideos.hidden=!isSaved;profileTabs.forEach(a=>{const active=a.dataset.profileTab===tab;a.classList.toggle('active',active);a.setAttribute('aria-selected',String(active))});const target=isActivity?activity:isSaved?savedVideos:videos;if(target)target.scrollIntoView({behavior:'smooth',block:'start'})}
 profileTabs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showProfileTab(a.dataset.profileTab)}));
 showProfileTab('videos');
 $('#jump-to-edit').onclick=()=>{editForm.hidden=false;editHeading.hidden=false;editHeading.scrollIntoView({behavior:'smooth',block:'start'})};
