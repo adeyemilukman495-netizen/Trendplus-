@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in or Join | TrendPulse</title><meta name="description" content="Your TrendPulse account and creator profile."><link rel="stylesheet" href="./features.css?v=20261126-tiktok-nav2"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in or Join | TrendPulse</title><meta name="description" content="Your TrendPulse account and creator profile."><link rel="stylesheet" href="./features.css?v=20261202-tiktok-settings1"><style>
 .profile-creator-rewards{display:block;margin:18px 0 16px;padding:15px 16px;border:1px solid #30343b;border-radius:16px;background:linear-gradient(115deg,#171a20,#101216);color:#f7f7f7;text-decoration:none;transition:border-color .18s,transform .18s}
 .profile-creator-rewards:hover{border-color:#25f4ee;transform:translateY(-1px)}
 .profile-rewards-heading{display:flex;align-items:center;gap:10px}.profile-rewards-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:rgba(37,244,238,.12);color:#25f4ee;font-size:20px}
@@ -20,8 +20,40 @@ input,textarea,select{color-scheme:dark}
 <style id="smart-profile-refinement">
 body[data-feature="profile"]{background:radial-gradient(ellipse at 50% -10%,#252a39 0,transparent 48%),#101216!important}.profile-page{max-width:900px;padding-top:24px}.tiktok-profile-panel{padding:clamp(16px,3vw,28px);border-radius:22px;background:linear-gradient(155deg,#191c23,#111318);border-color:#30343d;box-shadow:0 18px 60px #0004}.tiktok-profile-top{align-items:center;gap:18px}.tiktok-avatar{width:clamp(76px,16vw,108px);height:clamp(76px,16vw,108px);font-size:2.1rem;border:3px solid #25f4ee;box-shadow:0 0 0 5px #25f4ee18}.tiktok-profile-identity h1{font-size:clamp(1.25rem,3vw,1.75rem);letter-spacing:-.035em}.tiktok-profile-identity>p{font-size:.83rem;color:#aeb4bf}.tiktok-profile-actions{gap:8px}.tiktok-profile-actions button{min-height:36px;padding:7px 12px;font-size:.78rem;border-radius:9px}.tiktok-profile-stats{max-width:440px;margin:20px auto;padding:15px 8px;border-block:1px solid #ffffff12}.tiktok-profile-stats b{font-size:1.12rem}.tiktok-profile-stats span{font-size:.72rem;color:#aeb4bf}.profile-creator-rewards{max-width:none;margin:16px 0;padding:16px 18px;background:linear-gradient(110deg,#18232b,#151820);border-color:#34424b}.tiktok-profile-bio{max-width:620px;margin:14px auto 20px;text-align:center;color:#d0d4dc;font-size:.86rem;line-height:1.65}.tiktok-profile-tabs{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 0;background:#111318f2;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff18}.tiktok-profile-tabs a{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;padding:11px 5px;color:#aeb4bf;text-decoration:none;font-size:.86rem;border-bottom:2px solid transparent}.tiktok-profile-tabs a.active{color:#25f4ee;border-color:#25f4ee}.tiktok-profile-content,.tiktok-profile-activity{min-height:170px;padding:18px 0}.tiktok-profile-empty{max-width:440px;margin:18px auto;padding:28px 18px;border:1px dashed #3b424d;border-radius:16px;text-align:center;background:#ffffff04}.tiktok-profile-empty b{font-size:.95rem}.tiktok-profile-empty p{font-size:.8rem;color:#aeb4bf}.tiktok-profile-empty a{display:inline-flex;margin-top:8px;padding:9px 14px;border-radius:9px;background:#25f4ee;color:#061014;text-decoration:none;font-size:.8rem;font-weight:800}.profile-settings{border:1px solid #30343d;border-radius:18px;overflow:hidden;background:#14171d}.settings-hero{padding:22px;background:linear-gradient(120deg,#1b2630,#151820)}.settings-menu{padding:8px 14px 18px}.settings-menu-group h3{font-size:.67rem;letter-spacing:.14em;color:#25f4ee;margin:18px 8px 8px}.settings-menu-item,.settings-menu-link{border-bottom:1px solid #ffffff10}.settings-menu-item summary,.settings-menu-link{min-height:62px}.profile-upload-management{padding:18px;margin:16px 0;border:1px solid #30343d;border-radius:16px;background:#11151b}.profile-upload-management h3{font-size:1rem}.profile-upload-management .small{font-size:.78rem}@media(max-width:620px){.profile-page{width:calc(100% - 22px);padding-top:12px}.tiktok-profile-panel{padding:14px;border-radius:17px}.tiktok-profile-top{align-items:flex-start}.tiktok-profile-actions{display:flex;flex-wrap:wrap}.tiktok-profile-actions #profile-signout{display:none}.tiktok-profile-stats{margin:16px auto}.tiktok-profile-tabs a{font-size:.78rem}.tiktok-profile-tabs a span{font-size:.7rem}.profile-creator-rewards{padding:13px}.settings-hero{padding:18px}}
 </style>
+
+<style id="tiktok-settings-screen">
+.profile-settings[hidden]{display:none!important}
+body.tp-settings-open{overflow:hidden}
+body.tp-settings-open .tp-bottom-nav{display:none!important}
+body[data-feature="profile"] .profile-settings:not([hidden]){position:fixed;inset:0;z-index:10050;display:block!important;width:100%;height:100dvh;max-width:none;margin:0;padding:0;overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:0;background:#101116;box-shadow:none}
+.profile-settings .settings-hero{position:sticky;top:0;z-index:4;padding:calc(14px + env(safe-area-inset-top)) max(18px,calc((100vw - 760px)/2)) 20px;background:#101116;border-bottom:1px solid #ffffff12}
+.profile-settings .settings-back{display:inline-flex;align-items:center;gap:9px;margin:0 0 20px;padding:8px 0;border:0;background:none;color:#f5f5f5;font-size:.9rem;font-weight:700;cursor:pointer}
+.profile-settings .settings-kicker{margin:0 0 5px;color:#25f4ee;font-size:.65rem;font-weight:900;letter-spacing:.16em}
+.profile-settings .settings-hero h2{margin:0;font-size:clamp(1.45rem,5vw,1.9rem);letter-spacing:-.04em}
+.profile-settings .settings-menu{width:min(100%,760px);margin:0 auto;padding:8px 18px 30px}
+.profile-settings .settings-menu-group h3{margin:23px 3px 9px;color:#8f96a3;font-size:.68rem;letter-spacing:.12em}
+.profile-settings .settings-menu-item,.profile-settings .settings-menu-link{width:100%;min-height:70px;border-bottom:1px solid #ffffff12;color:#f5f5f5;text-decoration:none}
+.profile-settings .settings-menu-item{display:block}
+.profile-settings .settings-menu-item summary{display:flex;align-items:center;gap:13px;min-height:70px;cursor:pointer;list-style:none}
+.profile-settings .settings-menu-item summary::-webkit-details-marker{display:none}
+.profile-settings .settings-menu-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#20232b;color:#25f4ee;font-size:1.05rem}
+.profile-settings .settings-menu-copy{display:grid;gap:4px;min-width:0;flex:1}
+.profile-settings .settings-menu-copy b{font-size:.9rem;font-weight:700}
+.profile-settings .settings-menu-copy small{color:#969daa;font-size:.73rem;line-height:1.35}
+.profile-settings .settings-chevron{margin-left:auto;color:#777f8d;font-size:1.5rem}
+.profile-settings .settings-menu-content{padding:0 4px 18px 53px;color:#b7bdc7;font-size:.82rem}
+.profile-settings .settings-menu-content p{line-height:1.5}
+.profile-settings .settings-menu-link{display:flex;align-items:center;gap:13px}
+.profile-settings .settings-option{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:13px 0;border-bottom:1px solid #ffffff10}
+.profile-settings .settings-option span{display:grid;gap:4px}
+.profile-settings .settings-option small{color:#969daa;font-size:.72rem}
+.profile-settings .settings-option input{accent-color:#25f4ee;width:19px;height:19px}
+.profile-settings .profile-upload-management{width:min(calc(100% - 36px),724px);margin:10px auto 30px}
+.profile-settings .settings-signout{display:block;width:min(calc(100% - 36px),724px);min-height:48px;margin:10px auto 40px;border:1px solid #fe2c5540;border-radius:12px;background:#fe2c5512;color:#ff647e;font-weight:800}
+@media(min-width:700px){.profile-settings .settings-menu{padding-inline:24px}.profile-settings .settings-hero{padding-inline:max(24px,calc((100vw - 712px)/2))}}
+</style>
 <link rel="stylesheet" href="./tp-design.css?v=20261129-unified2">
-<link rel="stylesheet" href="./mobile-repair.css?v=20261202-mobile-pass2">
+<link rel="stylesheet" href="./mobile-repair.css?v=20261202-mobile-pass3">
 </head><body data-feature="profile"><main class="wrap profile-page"><section id="profile-auth" class="auth-screen">
   <a class="auth-brand" href="./" aria-label="TrendPulse home"><span>✦</span> TrendPulse</a>
   <div class="auth-card">
@@ -51,7 +83,7 @@ body[data-feature="profile"]{background:radial-gradient(ellipse at 50% -10%,#252
   </div>
 </section>
 <section id="profile-panel" class="panel tiktok-profile-panel" hidden>
- <div class="tiktok-profile-top"><div class="tiktok-avatar" id="profile-avatar">T</div><div class="tiktok-profile-identity"><h1 id="profile-display-name">TrendPulse member</h1><p id="profile-handle">@member</p><div class="tiktok-profile-actions"><button type="button" class="tiktok-edit-button" id="jump-to-edit">Edit profile</button><button type="button" class="tiktok-share-button" id="profile-share">Share profile</button><button type="button" class="tiktok-settings-button" id="profile-settings-toggle">☰</button><button id="profile-signout" class="secondary" type="button">Sign out</button></div></div></div>
+ <div class="tiktok-profile-top"><div class="tiktok-avatar" id="profile-avatar">T</div><div class="tiktok-profile-identity"><h1 id="profile-display-name">TrendPulse member</h1><p id="profile-handle">@member</p><div class="tiktok-profile-actions"><button type="button" class="tiktok-edit-button" id="jump-to-edit">Edit profile</button><button type="button" class="tiktok-share-button" id="profile-share">Share profile</button><button type="button" class="tiktok-settings-button" id="profile-settings-toggle" aria-label="Settings and privacy" aria-controls="profile-settings" aria-expanded="false" title="Settings and privacy">☰</button><button id="profile-signout" class="secondary" type="button">Sign out</button></div></div></div>
  <div class="tiktok-profile-stats"><div><b id="profile-follower-count">0</b><span>Followers</span></div><div><b id="profile-following-count">0</b><span>Following</span></div><div><b id="profile-likes-count">0</b><span>Likes</span></div></div>
  <a class="profile-creator-rewards" href="./points.html" aria-label="Open Pulse Points and Creator Rewards">
   <div class="profile-rewards-heading"><span class="profile-rewards-icon" aria-hidden="true">✦</span><span><b>Pulse Points</b><small>Your level · Your progress</small></span><span class="profile-rewards-arrow" aria-hidden="true">›</span></div>
