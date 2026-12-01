@@ -198,11 +198,12 @@
       return data;
     },
     getGroupMessages: async roomId => {
+      // Fetch the newest 150 messages, then restore chronological display order.
       const { data, error } = await client.from('group_messages')
         .select('id,room_id,sender_id,body,created_at,profiles!group_messages_sender_id_fkey(display_name,username,avatar_url)')
-        .eq('room_id', roomId).order('created_at', { ascending: true }).limit(150);
+        .eq('room_id', roomId).order('created_at', { ascending: false }).limit(150);
       if (error) throw error;
-      return data || [];
+      return (data || []).reverse();
     },
     sendGroupMessage: async (roomId, body) => {
       const user = await requireUser();
