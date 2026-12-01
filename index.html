@@ -127,6 +127,96 @@ img,video{max-width:100%;height:auto}
 @media(min-width:701px){#home-movies.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 #home-movies *,#home-popular *,#home-latest *,#home-anime *,#home-drama *{animation:none!important}
 </style>
+
+<style id="tp-series-rails-final-20261202">
+/* One authoritative layout for every homepage series rail. */
+@media (max-width: 760px) {
+  #home-popular.pina-poster-row,
+  #home-latest.pina-poster-row,
+  #home-anime.pina-poster-row,
+  #home-drama.pina-poster-row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 8px 2px 18px !important;
+    grid-template-columns: none !important;
+    grid-auto-flow: unset !important;
+    grid-auto-columns: unset !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  #home-popular.pina-poster-row > article.pina-poster-card,
+  #home-latest.pina-poster-row > article.pina-poster-card,
+  #home-anime.pina-poster-row > article.pina-poster-card,
+  #home-drama.pina-poster-row > article.pina-poster-card {
+    display: flex !important;
+    flex: 0 0 154px !important;
+    flex-shrink: 0 !important;
+    flex-direction: column !important;
+    width: 154px !important;
+    min-width: 154px !important;
+    max-width: 154px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    scroll-snap-align: start !important;
+    white-space: normal !important;
+    writing-mode: horizontal-tb !important;
+  }
+  #home-popular .pina-poster-link,
+  #home-latest .pina-poster-link,
+  #home-anime .pina-poster-link,
+  #home-drama .pina-poster-link {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    aspect-ratio: 2 / 3 !important;
+    overflow: hidden !important;
+  }
+  #home-popular .pina-poster-link img,
+  #home-latest .pina-poster-link img,
+  #home-anime .pina-poster-link img,
+  #home-drama .pina-poster-link img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  #home-popular h3, #home-latest h3, #home-anime h3, #home-drama h3,
+  #home-popular h3 a, #home-latest h3 a, #home-anime h3 a, #home-drama h3 a,
+  #home-popular .pina-poster-meta, #home-latest .pina-poster-meta,
+  #home-anime .pina-poster-meta, #home-drama .pina-poster-meta {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    writing-mode: horizontal-tb !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    line-height: 1.35 !important;
+  }
+}
+@media (min-width: 761px) {
+  #home-popular.pina-poster-row,
+  #home-latest.pina-poster-row,
+  #home-anime.pina-poster-row,
+  #home-drama.pina-poster-row {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
+    grid-auto-flow: row !important;
+    overflow: visible !important;
+  }
+}
+</style>
 </head>
 <body data-page="home" data-cat="">
 <a class="skip" href="#main">Skip to content</a>
