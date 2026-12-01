@@ -183,6 +183,7 @@
         .select('id,name,slug,description,category,created_at,updated_at,created_by,group_room_members(count)')
         .eq('id',roomId).single();
       if(roomError)throw roomError;
+      window.TPAnalytics?.capture?.('community_created',{room_id:room.id,category:room.category||category});
       return room;
     },
     getGroupRoomMemberships: async () => {
@@ -195,6 +196,7 @@
     joinGroupRoom: async roomId => {
       const { data, error } = await client.rpc('join_group_room', { room_uuid: roomId });
       if (error) throw error;
+      window.TPAnalytics?.capture?.('community_joined',{room_id:roomId});
       return data;
     },
     getGroupMessages: async roomId => {
@@ -214,6 +216,7 @@
         .select('id,room_id,sender_id,body,created_at,profiles!group_messages_sender_id_fkey(display_name,username,avatar_url)')
         .single();
       if (error) throw error;
+      window.TPAnalytics?.capture?.('community_message_sent',{room_id:roomId,message_length:text.length});
       return data;
     },
     subscribeGroupRoom: async (roomId, handlers = {}) => {
@@ -660,6 +663,7 @@
       }
       const { error } = await client.from('short_likes').insert({ short_id: shortId, user_id: user.id });
       if (error) throw error;
+      window.TPAnalytics?.capture?.('short_liked',{short_id:shortId});
       return true;
     },
     updateShortSettings: async (shortId, visibility, allowComments, allowDownload) => {
@@ -746,6 +750,7 @@
         if (error.code === '23505') throw new Error('That Short could not be saved because of a duplicate record.');
         throw error;
       }
+      window.TPAnalytics?.capture?.('short_uploaded',{short_id:data.id,category:payload.category,visibility:payload.visibility,has_video:!!payload.video_path});
       let creatorPoints = null;
       if (payload.visibility === 'public' && payload.video_path) {
         const reward = await client.rpc('award_short_upload_points', { p_short_id: data.id });
@@ -755,6 +760,7 @@
           creatorPoints = Array.isArray(reward.data) ? reward.data[0] : reward.data;
         }
       }
+      if(creatorPoints)window.TPAnalytics?.capture?.('creator_points_awarded',{short_id:data.id});
       return { ...data, creator_points: creatorPoints };
     },
     getClubs: async () => {
@@ -798,6 +804,7 @@
       const user = await requireUser();
       const { error } = await client.from('follows').insert({ follower_id: user.id, followed_id: followedId });
       if (error && error.code !== '23505') throw error;
+      if(!error)window.TPAnalytics?.capture?.('creator_followed',{creator_id:followedId});
     },
     unfollowUser: async followedId => {
       const user = await requireUser();
