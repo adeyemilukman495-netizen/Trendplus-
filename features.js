@@ -151,17 +151,14 @@ fileInput.addEventListener('change',()=>{
 const cameraPanel=$('#short-camera-panel'),cameraPreview=$('#short-camera-preview'),cameraStatus=$('#short-camera-status');
 const openCamera=$('#open-short-camera'),closeCamera=$('#close-short-camera'),startRecording=$('#start-short-recording'),stopRecording=$('#stop-short-recording'),recordTimer=$('#short-record-timer');
 let cameraStream=null,mediaRecorder=null,recordedChunks=[],recordStartedAt=0,recordClock=null,cameraFacing='environment';
-const phoneCaptureInput=document.createElement('input');
-phoneCaptureInput.type='file';phoneCaptureInput.accept='video/*';phoneCaptureInput.setAttribute('capture','environment');phoneCaptureInput.setAttribute('aria-label','Record a video with your phone camera');
-phoneCaptureInput.style.cssText='position:fixed;left:-10000px;top:0;width:1px;height:1px;opacity:0';
-document.body.appendChild(phoneCaptureInput);
+const phoneCaptureInput=$('#short-camera-capture');
 phoneCaptureInput.addEventListener('change',()=>{
  const captured=phoneCaptureInput.files?.[0];if(!captured)return;
  try{const transfer=new DataTransfer();transfer.items.add(captured);fileInput.files=transfer.files;fileInput.dispatchEvent(new Event('change',{bubbles:true}));cameraStatus.textContent='Camera video selected. Review it below, then tap Next.';cameraPanel.hidden=true}
  catch(err){cameraStatus.textContent='Could not load that camera video. Please choose it from Gallery.'}
  phoneCaptureInput.value='';
 });
-function usePhoneCamera(){cameraStatus.textContent='Opening your phone camera… Record a video, then confirm it to bring it into TrendPulse.';phoneCaptureInput.click()}
+function usePhoneCamera(){cameraStatus.textContent='Use the Record a video option to open your phone camera.'}
 function stopCameraTracks(){if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null}cameraPreview.srcObject=null}
 function closeCameraPanel(){if(mediaRecorder&&mediaRecorder.state==='recording')mediaRecorder.stop();clearInterval(recordClock);recordClock=null;stopCameraTracks();cameraPanel.hidden=true;startRecording.disabled=false;stopRecording.disabled=true;startRecording.textContent='Start recording'}
 async function openCameraStream(){
@@ -178,13 +175,8 @@ async function openCameraStream(){
   stopCameraTracks();
  }
 }
-openCamera.addEventListener('click',async()=>{
- cameraPanel.hidden=false;
- // Trigger the phone's native camera picker directly inside the tap event.
- // This avoids browsers that block a delayed/programmatic file-picker launch.
- if(!navigator.mediaDevices?.getUserMedia||!window.isSecureContext){usePhoneCamera();return}
- await openCameraStream();
-});
+// The visible label is directly associated with the native capture input.
+ // This avoids programmatic file-picker calls, which mobile browsers may block.
 closeCamera.addEventListener('click',closeCameraPanel);
 startRecording.addEventListener('click',()=>{
  try{
