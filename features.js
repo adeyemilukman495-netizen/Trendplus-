@@ -60,14 +60,16 @@ async function openRoom(room,alreadyMember=false){
   activeRoom={...room,id:roomId};showChat();
   title.textContent=room.name;subtitle.textContent=room.description||room.category+' community';
   feed.replaceChildren();$('#community-presence').textContent='Connecting…';$('#community-typing').textContent='';
-  const rows=await backend.getGroupMessages(room.id);rows.forEach(appendMessage);
+  // Subscribe before loading history so messages sent during the initial fetch
+  // are not lost between the history request and realtime subscription.
   const result=await backend.subscribeGroupRoom(room.id,{
-   onMessage:async msg=>{try{const rows=await backend.getGroupMessages(room.id);const latest=rows.find(x=>x.id===msg.id);if(latest)appendMessage(latest);else appendMessage(msg)}catch(e){}},
+   onMessage:async msg=>{try{const rows=await backend.getGroupMessages(room.id);const latest=rows.find(x=>x.id===msg.id);appendMessage(latest||msg)}catch(e){appendMessage(msg)}},
    onPresence:count=>$('#community-presence').textContent=count+' online',
    onTyping:payload=>{if(payload.typing){$('#community-typing').textContent='Someone is typing…';clearTimeout(typingTimer);typingTimer=setTimeout(()=>$('#community-typing').textContent='',2200)}}
   });
   activeChannel=result.channel;
   if(result.status!=='SUBSCRIBED')$('#community-presence').textContent='Live connection unavailable';
+  const rows=await backend.getGroupMessages(room.id);rows.forEach(appendMessage);
   input.focus();
  }catch(e){alert(e.message||'Could not open this community.')}
 }
