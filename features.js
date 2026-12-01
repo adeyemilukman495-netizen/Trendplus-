@@ -409,15 +409,33 @@ $('#profile-signout').onclick=async()=>{
 };
 form.onsubmit=async e=>{
  e.preventDefault();
- const btn=form.querySelector('button[type=submit]');btn.disabled=true;message('Saving your profile…');
+ const btn=form.querySelector('button[type=submit]');
+ const originalLabel=btn.textContent;
+ btn.disabled=true;btn.textContent='Saving…';message('Saving your profile…');
  try{
-  const saved=await backend.saveProfile({display_name:$('#name').value,username:$('#username').value,bio:$('#bio').value});
-  $('#name').value=saved.display_name||'';
-  $('#username').value=saved.username||'';
-  $('#bio').value=saved.bio||'';
-  message('Your profile has been saved successfully.','success');
- }catch(err){message(err.message||'Your profile could not be saved. Please try again.','error')}
- finally{btn.disabled=false}
+  const saved=await backend.saveProfile({
+   display_name:$('#name').value,
+   username:$('#username').value,
+   bio:$('#bio').value
+  });
+  // Reflect the server-confirmed values everywhere on the profile immediately.
+  const displayName=saved.display_name||'TrendPulse member';
+  const username=saved.username||'member';
+  const bio=saved.bio||'';
+  $('#name').value=displayName;
+  $('#username').value=username;
+  $('#bio').value=bio;
+  $('#profile-display-name').textContent=displayName;
+  $('#profile-handle').textContent='@'+username;
+  $('#profile-avatar').textContent=(displayName.trim().charAt(0)||'T').toUpperCase();
+  $('#profile-bio-text').textContent=bio||'Add a bio to introduce yourself.';
+  message('Profile saved. Your changes are now live.','success');
+ }catch(err){
+  console.error('TrendPulse profile save failed:',err);
+  message(err.message||'Your profile could not be saved. Please try again.','error');
+ }finally{
+  btn.disabled=false;btn.textContent=originalLabel;
+ }
 };
 const passwordForm=$('#password-change-form');
 if(passwordForm){passwordForm.onsubmit=async e=>{
