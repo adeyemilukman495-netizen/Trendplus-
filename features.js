@@ -430,6 +430,10 @@ form.onsubmit=async e=>{
   $('#profile-avatar').textContent=(displayName.trim().charAt(0)||'T').toUpperCase();
   $('#profile-bio-text').textContent=bio||'Add a bio to introduce yourself.';
   message('Profile saved. Your changes are now live.','success');
+  // Close the editor after a successful save; it can be reopened from Edit profile.
+  editForm.hidden=true;
+  editHeading.hidden=true;
+  $('#profile-panel').scrollIntoView({behavior:'smooth',block:'start'});
  }catch(err){
   console.error('TrendPulse profile save failed:',err);
   message(err.message||'Your profile could not be saved. Please try again.','error');
