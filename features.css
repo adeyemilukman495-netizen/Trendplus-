@@ -888,3 +888,9 @@ body[data-feature="community"] .wa-sidebar-heading h1{font-size:1.85rem;letter-s
  .wa-room{min-height:84px;padding:13px 16px}
  .wa-room-avatar{width:58px;height:58px}
 }
+
+/* TikTok-style profile saved-video shelf */
+body[data-feature="profile"] .tiktok-profile-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-feature="profile"] #profile-saved-videos{display:block;min-height:150px;text-align:left;padding:12px 0}
+body[data-feature="profile"] #profile-saved-videos[hidden],body[data-feature="profile"] #profile-videos[hidden],body[data-feature="profile"] #profile-activity[hidden]{display:none!important}
+body[data-feature="profile"] .saved-short-tile small{display:block;font-size:11px;color:#b7b7c2;margin-top:5px}
