@@ -151,10 +151,11 @@ fileInput.addEventListener('change',()=>{
 const cameraPanel=$('#short-camera-panel'),cameraPreview=$('#short-camera-preview'),cameraStatus=$('#short-camera-status');
 const openCamera=$('#open-short-camera'),closeCamera=$('#close-short-camera'),startRecording=$('#start-short-recording'),stopRecording=$('#stop-short-recording'),recordTimer=$('#short-record-timer');
 let cameraStream=null,mediaRecorder=null,recordedChunks=[],recordStartedAt=0,recordClock=null,cameraFacing='environment';
+function usePhoneCamera(){cameraStatus.textContent='Opening your phone camera… Record a video, then confirm it to bring it into TrendPulse.';fileInput.setAttribute('accept','video/*');fileInput.setAttribute('capture','environment');fileInput.click();setTimeout(()=>{fileInput.removeAttribute('capture');fileInput.setAttribute('accept','video/mp4,video/webm,.mp4,.webm')},1500)}
 function stopCameraTracks(){if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null}cameraPreview.srcObject=null}
 function closeCameraPanel(){if(mediaRecorder&&mediaRecorder.state==='recording')mediaRecorder.stop();clearInterval(recordClock);recordClock=null;stopCameraTracks();cameraPanel.hidden=true;startRecording.disabled=false;stopRecording.disabled=true;startRecording.textContent='Start recording'}
 async function openCameraStream(){
- if(!navigator.mediaDevices?.getUserMedia){cameraStatus.textContent='Camera recording is not supported by this browser. Choose a video from your gallery instead.';return}
+ if(!navigator.mediaDevices?.getUserMedia){usePhoneCamera();return}
  try{
   stopCameraTracks();
   cameraStatus.textContent='Requesting camera permission…';
@@ -172,10 +173,10 @@ closeCamera.addEventListener('click',closeCameraPanel);
 startRecording.addEventListener('click',()=>{
  try{
   if(!cameraStream)throw new Error('Open the camera first and allow permission.');
-  if(!window.MediaRecorder)throw new Error('Video recording is not supported by this browser. Choose a gallery video instead.');
+  if(!window.MediaRecorder){usePhoneCamera();return}
   const candidates=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'];
-  const mimeType=candidates.find(type=>MediaRecorder.isTypeSupported(type))||'';
-  mediaRecorder=mimeType?new MediaRecorder(cameraStream,{mimeType}):new MediaRecorder(cameraStream);
+  const mimeType=candidates.find(type=>typeof MediaRecorder.isTypeSupported!=='function'||MediaRecorder.isTypeSupported(type))||'';
+  try{mediaRecorder=mimeType?new MediaRecorder(cameraStream,{mimeType}):new MediaRecorder(cameraStream)}catch(recorderError){cameraStatus.textContent='This browser cannot record inside the page. Opening your phone camera instead.';usePhoneCamera();return}
   recordedChunks=[];recordStartedAt=Date.now();
   mediaRecorder.ondataavailable=event=>{if(event.data&&event.data.size)recordedChunks.push(event.data)};
   mediaRecorder.onerror=event=>{cameraStatus.textContent=event.error?.message||'Recording stopped because of a camera error.'};
