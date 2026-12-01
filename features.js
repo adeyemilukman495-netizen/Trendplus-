@@ -50,6 +50,7 @@ function closeChat(){root.classList.remove('chat-open');chat.hidden=true;welcome
 async function stopChannel(){if(activeChannel){await backend.leaveGroupRoom(activeChannel);activeChannel=null}}
 async function openRoom(room,alreadyMember=false){
  try{
+  if(!currentUser){signIn.hidden=false;signIn.scrollIntoView({behavior:'smooth',block:'center'});return}
   const roomId=String(room?.id||'');
   if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(roomId)){
    throw new Error('This community has an invalid room ID. Refresh the page and try again.');
@@ -71,7 +72,10 @@ async function openRoom(room,alreadyMember=false){
  }catch(e){alert(e.message||'Could not open this community.')}
 }
 async function drawRooms(){
- const [rooms,memberships]=await Promise.all([backend.getGroupRooms(),backend.getGroupRoomMemberships()]);
+ roomList.innerHTML='<p class="wa-muted">Loading all communities…</p>';
+ const rooms=await backend.getGroupRooms();
+ let memberships=[];
+ if(currentUser){try{memberships=await backend.getGroupRoomMemberships()}catch(error){console.warn('Could not load community memberships:',error)}}
  roomList.replaceChildren();
  if(!rooms.length){const empty=document.createElement('div');empty.className='wa-empty-communities';empty.innerHTML='<strong>No communities yet</strong><p>Be the first to create one and start a conversation.</p>';roomList.append(empty);return}
  rooms.forEach(room=>{
@@ -97,10 +101,10 @@ back.onclick=closeChat;
  try{
   if(!backend?.ready)throw new Error('Messaging is temporarily unavailable.');
   currentUser=await backend.currentUser();
-  if(!currentUser){signIn.hidden=false;roomList.innerHTML='<p class="wa-muted">Sign in to join conversations.</p>';return}
-  signIn.hidden=true;await drawRooms();
+  signIn.hidden=!!currentUser;
+  await drawRooms();
   const createDialog=$('#community-create-dialog'),createForm=$('#community-create-form'),createOpen=$('#community-create-open');
-  createOpen.onclick=()=>createDialog.showModal();
+  createOpen.onclick=()=>{if(!currentUser){signIn.hidden=false;signIn.scrollIntoView({behavior:'smooth',block:'center'});return}createDialog.showModal()};
   $('#community-create-close').onclick=()=>createDialog.close();
   createDialog.addEventListener('click',event=>{if(event.target===createDialog)createDialog.close()});
   createForm.onsubmit=async event=>{
