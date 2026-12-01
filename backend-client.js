@@ -649,6 +649,26 @@
     isFollowing: async followedId => { const user=await currentUser(); if(!user)return false; const {data,error}=await client.from('follows').select('followed_id').eq('follower_id',user.id).eq('followed_id',followedId).maybeSingle(); if(error)throw error; return !!data; },
     toggleShortWatchlist: async shortId => { const user=await requireUser(); const {data,error:readError}=await client.from('short_watchlist').select('short_id').eq('user_id',user.id).eq('short_id',shortId).maybeSingle(); if(readError)throw readError; if(data){const {error}=await client.from('short_watchlist').delete().eq('user_id',user.id).eq('short_id',shortId);if(error)throw error;return false;} const {error}=await client.from('short_watchlist').insert({user_id:user.id,short_id:shortId});if(error)throw error;return true; },
     getShortWatchlist: async () => { const user=await requireUser(); const {data,error}=await client.from('short_watchlist').select('short_id,created_at,shorts(id,title,caption,category,thumbnail_url,author_id)').eq('user_id',user.id).order('created_at',{ascending:false});if(error)throw error;return data||[]; },
+    getSavedShortVideos: async () => {
+      const user = await requireUser();
+      const { data, error } = await client.from('short_watchlist')
+        .select('short_id,created_at,shorts(*,profiles!shorts_author_id_fkey(display_name,username,avatar_url))')
+        .eq('user_id', user.id).order('created_at', { ascending: false });
+      if (error) throw error;
+      const rows = (data || []).map(row => row.shorts).filter(Boolean);
+      const videos = await Promise.all(rows.map(async short => {
+        let playbackUrl = short.video_url || '';
+        if (short.video_path) {
+          const { data: signed, error: signedError } = await client.storage
+            .from('trendpulse-short-media').createSignedUrl(short.video_path, 3600);
+          if (signedError || !signed?.signedUrl) return null;
+          playbackUrl = signed.signedUrl;
+        }
+        if (!playbackUrl) return null;
+        return { ...short, video_url: playbackUrl };
+      }));
+      return videos.filter(Boolean);
+    },
     getShortComments: async shortId => {
       const { data, error } = await client.from('short_comments')
         .select('*, profiles!short_comments_author_id_fkey(display_name, username, avatar_url)')
