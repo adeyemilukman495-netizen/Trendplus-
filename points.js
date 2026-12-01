@@ -35,6 +35,7 @@ try{
  if(error)throw error;
  const result=Array.isArray(data)?data[0]:data;
  if(!result)throw new Error('No result was returned.');
+ window.TPAnalytics?.capture?.('daily_challenge_answered',{challenge_type:type,correct:!!result.correct,already_answered:!!result.already_answered,points_awarded:Number(result.points_awarded)||0});
  const feedback=$('#quiz-feedback');
  if(result.already_answered){feedback.textContent='You have already answered this challenge today.';serverAnswered.add(type)}
  else{feedback.textContent=(result.correct?'Correct — +'+result.points_awarded+' points. ':'Not quite — no points this time. ')+result.explanation;serverAnswered.add(type)}
