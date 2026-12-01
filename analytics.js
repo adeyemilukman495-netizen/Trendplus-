@@ -18,7 +18,7 @@
  const client=window.TPBackend?.client||window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  // PostHog configuration is stored separately from source code in a read-only
  // public config row. The project token is a browser ingestion key, not a secret.
- let posthogReady=false,identifiedUserId=null;
+ let posthogReady=false,identifiedUserId=null;const pendingPostHogEvents=[];
  const identifyPostHog=user=>{
   if(!posthogReady||!window.posthog)return;
   const id=user?.id||null;
@@ -44,6 +44,7 @@
     mask_all_text:true,disable_session_recording:true
    });
    posthogReady=true;
+   pendingPostHogEvents.splice(0).forEach(item=>{try{window.posthog.capture(item.event,item.properties)}catch(e){}});
    const sessionResult=await client.auth.getSession();
    identifyPostHog(sessionResult.data?.session?.user||null);
    client.auth.onAuthStateChange((_event,session)=>identifyPostHog(session?.user||null));
@@ -51,7 +52,7 @@
  };
  window.TPAnalytics=window.TPAnalytics||{};
  window.TPAnalytics.capture=(event,properties={})=>{
-  try{if(posthogReady&&window.posthog)window.posthog.capture(String(event),properties)}catch(error){console.warn('TrendPulse product event skipped:',error)}
+  try{if(posthogReady&&window.posthog)window.posthog.capture(String(event),properties);else pendingPostHogEvents.push({event:String(event),properties})}catch(error){console.warn('TrendPulse product event skipped:',error)}
  };
  initPostHog();
 
@@ -72,6 +73,7 @@
  window.TPAnalytics.trackShortView=id=>{
   id=String(id||'');if(!/^[0-9a-f-]{36}$/i.test(id))return;
   const marker='tp_short_view_'+id;try{if(sessionStorage.getItem(marker))return;sessionStorage.setItem(marker,'1')}catch(e){}
+  window.TPAnalytics.capture('short_view',{short_id:id});
   sendEvent('short_view','/shorts/'+id).then(ok=>{if(!ok){try{sessionStorage.removeItem(marker)}catch(e){}}});
  };
  // Start tracking immediately. The auth gate waits briefly for this request before
