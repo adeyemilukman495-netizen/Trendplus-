@@ -162,7 +162,43 @@ img,video{max-width:100%;height:auto}
   }
 }
 </style>
-</head>
+<style id="tp-home-layout-lock-20261202">
+/* Hard layout lock: prevent parent grid rules from squeezing homepage catalogue cards. */
+#home-popular,#home-latest,#home-anime,#home-drama{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:flex-start!important;justify-content:flex-start!important;gap:12px!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
+ grid-template-columns:none!important;grid-auto-flow:unset!important;grid-auto-columns:unset!important;
+ padding:8px 4px 20px!important;box-sizing:border-box!important;
+ -webkit-overflow-scrolling:touch!important;scroll-snap-type:x mandatory!important;
+}
+#home-popular>article,#home-latest>article,#home-anime>article,#home-drama>article{
+ display:flex!important;flex:0 0 148px!important;flex-shrink:0!important;
+ flex-direction:column!important;width:148px!important;min-width:148px!important;max-width:148px!important;
+ box-sizing:border-box!important;overflow:hidden!important;writing-mode:horizontal-tb!important;
+ white-space:normal!important;word-break:normal!important;scroll-snap-align:start!important;
+}
+#home-popular>article>a,#home-latest>article>a,#home-anime>article>a,#home-drama>article>a{
+ display:block!important;width:100%!important;height:222px!important;min-width:0!important;flex:none!important;overflow:hidden!important;
+}
+#home-popular>article>a img,#home-latest>article>a img,#home-anime>article>a img,#home-drama>article>a img{
+ display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
+}
+#home-popular>article h3,#home-latest>article h3,#home-anime>article h3,#home-drama>article h3,
+#home-popular>article h3 a,#home-latest>article h3 a,#home-anime>article h3 a,#home-drama>article h3 a,
+#home-popular>article p,#home-latest>article p,#home-anime>article p,#home-drama>article p{
+ display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ writing-mode:horizontal-tb!important;white-space:normal!important;word-break:normal!important;
+ overflow-wrap:break-word!important;line-height:1.35!important;
+}
+#home-movies{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:12px!important}
+#home-movies>.tp-film-card{min-width:0!important;width:100%!important;max-width:100%!important;animation:none!important;transition:none!important}
+@media(max-width:520px){
+ #home-movies{grid-template-columns:minmax(0,1fr)!important}
+ #home-popular>article,#home-latest>article,#home-anime>article,#home-drama>article{flex-basis:148px!important;width:148px!important;min-width:148px!important;max-width:148px!important}
+}
+</style></head>
 <body data-page="home" data-cat="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
