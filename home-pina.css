@@ -70,3 +70,59 @@ body[data-page="home"] .header-profile{border:1px solid #343744;border-radius:99
 @media(max-width:850px){.pina-category-row{grid-template-columns:repeat(4,minmax(0,1fr))}.pina-feature-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pina-welcome{padding-top:1.4rem}.pina-welcome-top{align-items:flex-start;flex-direction:column;gap:.8rem}.pina-welcome h1{font-size:2.35rem}.pina-watchlist-link{padding:.5rem .8rem}.pina-search{gap:.45rem;padding-left:.75rem}.pina-search button{padding:.7rem .9rem}.pina-featured{min-height:260px;grid-template-columns:1fr}.pina-featured-copy{padding:1.35rem;max-width:75%}.pina-featured-art{left:32%;opacity:.75}.pina-featured h2{font-size:2rem}.pina-category-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}.pina-category-row a{min-height:84px;font-size:.72rem}.pina-poster-row{grid-auto-columns:140px;gap:.7rem}.pina-section{padding:1.25rem 0}.pina-section-head{align-items:flex-start}.pina-section-head h2{font-size:1.5rem}.pina-feature-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.pina-category-row a,.pina-poster-link img{transition:none}}
+
+
+/* Stable mobile poster rails: fixed card geometry, native horizontal scrolling. */
+@media (max-width: 760px) {
+  body[data-page="home"] .pina-home .pina-poster-row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 148px;
+    grid-template-columns: none;
+    align-items: start;
+    justify-content: start;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 8px 4px 18px;
+    margin: 0;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  body[data-page="home"] .pina-home .pina-poster-row > .pina-poster-card {
+    display: block;
+    width: 148px;
+    min-width: 148px;
+    max-width: 148px;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    scroll-snap-align: start;
+  }
+  body[data-page="home"] .pina-poster-card .pina-poster-link {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+  }
+  body[data-page="home"] .pina-poster-card .pina-poster-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  body[data-page="home"] .pina-poster-card h3,
+  body[data-page="home"] .pina-poster-card h3 a,
+  body[data-page="home"] .pina-poster-card .pina-poster-meta {
+    max-width: 100%;
+    min-width: 0;
+    writing-mode: horizontal-tb;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+}
