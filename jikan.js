@@ -26,17 +26,22 @@ function render(data,included=[]){
  }).join("");
  status.textContent="Showing "+data.length+" anime. Catalogue data provided by Kitsu.";
 }
+let requestSequence=0;
 async function request(url,loading){
+ const sequence=++requestSequence,controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),9000);
  status.textContent=loading;results.innerHTML="";
  try{
-  const res=await fetch(url,{headers:{Accept:"application/vnd.api+json"}});
+  const res=await fetch(url,{headers:{Accept:"application/vnd.api+json"},signal:controller.signal});
   if(!res.ok)throw new Error("HTTP "+res.status);
   const json=await res.json();
+  if(sequence!==requestSequence)return;
   render(json.data||[],json.included||[]);
  }catch(err){
-  status.textContent="Could not load anime right now. Please check your connection and try again.";
+  if(sequence!==requestSequence)return;
+  status.textContent=err.name==="AbortError"?"The anime catalogue is taking too long to respond. Please try again.":"Could not load anime right now. Please check your connection and try again.";
   results.innerHTML="";
- }
+ }finally{clearTimeout(timer)}
 }
 async function search(q){
  if(!q.trim()){status.textContent="Type an anime title, then press Search Anime.";input.focus();return;}
