@@ -147,6 +147,60 @@ fileInput.addEventListener('change',()=>{
  };
  preview.onerror=()=>{durationNote.textContent='This video could not be previewed. Choose another MP4 or WebM file.';nextButton.disabled=true};
 });
+/* Native camera recording: recorded files use the same validation and upload path as gallery videos. */
+const cameraPanel=$('#short-camera-panel'),cameraPreview=$('#short-camera-preview'),cameraStatus=$('#short-camera-status');
+const openCamera=$('#open-short-camera'),closeCamera=$('#close-short-camera'),startRecording=$('#start-short-recording'),stopRecording=$('#stop-short-recording'),recordTimer=$('#short-record-timer');
+let cameraStream=null,mediaRecorder=null,recordedChunks=[],recordStartedAt=0,recordClock=null,cameraFacing='environment';
+function stopCameraTracks(){if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null}cameraPreview.srcObject=null}
+function closeCameraPanel(){if(mediaRecorder&&mediaRecorder.state==='recording')mediaRecorder.stop();clearInterval(recordClock);recordClock=null;stopCameraTracks();cameraPanel.hidden=true;startRecording.disabled=false;stopRecording.disabled=true;startRecording.textContent='Start recording'}
+async function openCameraStream(){
+ if(!navigator.mediaDevices?.getUserMedia){cameraStatus.textContent='Camera recording is not supported by this browser. Choose a video from your gallery instead.';return}
+ try{
+  stopCameraTracks();
+  cameraStatus.textContent='Requesting camera permission…';
+  cameraStream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:{ideal:cameraFacing},width:{ideal:1080},height:{ideal:1920}}});
+  cameraPreview.srcObject=cameraStream;await cameraPreview.play().catch(()=>{});
+  cameraStatus.textContent='Camera ready. Tap Start recording when you are ready.';
+  startRecording.disabled=false;
+ }catch(err){
+  cameraStatus.textContent=err.name==='NotAllowedError'?'Camera or microphone permission was denied. Allow access in your browser settings, or choose a gallery video.':err.name==='NotFoundError'?'No camera was found on this device. You can choose a gallery video instead.':'Could not open the camera: '+(err.message||'Please try again.');
+  stopCameraTracks();
+ }
+}
+openCamera.addEventListener('click',async()=>{cameraPanel.hidden=false;await openCameraStream()});
+closeCamera.addEventListener('click',closeCameraPanel);
+startRecording.addEventListener('click',()=>{
+ try{
+  if(!cameraStream)throw new Error('Open the camera first and allow permission.');
+  if(!window.MediaRecorder)throw new Error('Video recording is not supported by this browser. Choose a gallery video instead.');
+  const candidates=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'];
+  const mimeType=candidates.find(type=>MediaRecorder.isTypeSupported(type))||'';
+  mediaRecorder=mimeType?new MediaRecorder(cameraStream,{mimeType}):new MediaRecorder(cameraStream);
+  recordedChunks=[];recordStartedAt=Date.now();
+  mediaRecorder.ondataavailable=event=>{if(event.data&&event.data.size)recordedChunks.push(event.data)};
+  mediaRecorder.onerror=event=>{cameraStatus.textContent=event.error?.message||'Recording stopped because of a camera error.'};
+  mediaRecorder.onstop=()=>{
+   clearInterval(recordClock);recordClock=null;
+   const type=mediaRecorder.mimeType||mimeType||'video/webm';
+   const extension=type.includes('mp4')?'mp4':'webm';
+   const blob=new Blob(recordedChunks,{type});
+   if(!blob.size){cameraStatus.textContent='No video was captured. Please try recording again.';return}
+   if(blob.size>50*1024*1024){cameraStatus.textContent='This recording is over 50 MB. Record a shorter video and try again.';recordedChunks=[];return}
+   const videoFile=new File([blob],'trendpulse-recording-'+Date.now()+'.'+extension,{type});
+   try{const transfer=new DataTransfer();transfer.items.add(videoFile);fileInput.files=transfer.files;fileInput.dispatchEvent(new Event('change',{bubbles:true}));cameraStatus.textContent='Recording ready. Review your video below, then tap Next.';cameraPanel.hidden=true;stopCameraTracks()}catch(err){cameraStatus.textContent='Your browser could not attach the recording. Please choose a video from Gallery.'}
+  };
+  mediaRecorder.start(1000);startRecording.disabled=true;stopRecording.disabled=false;cameraStatus.textContent='Recording… Tap Stop when you are finished.';
+  recordClock=setInterval(()=>{
+   const seconds=Math.min(600,Math.floor((Date.now()-recordStartedAt)/1000));
+   recordTimer.textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+   if(seconds>=600&&mediaRecorder?.state==='recording')mediaRecorder.stop();
+  },250);
+ }catch(err){cameraStatus.textContent=err.message||'Could not start recording.'}
+});
+stopRecording.addEventListener('click',()=>{
+ if(mediaRecorder?.state==='recording'){stopRecording.disabled=true;cameraStatus.textContent='Finishing your recording…';mediaRecorder.stop()}
+});
+
 nextButton.addEventListener('click',()=>{
  if(!fileInput.files?.[0]||!selectedDuration||selectedDuration>600)return;
  stepOne.hidden=true;stepTwo.hidden=false;detailPreview.src=preview.src;detailPreview.hidden=false;
