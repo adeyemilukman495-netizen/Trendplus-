@@ -95,6 +95,7 @@ async function openRoom(room,alreadyMember=false){
 }
 async function drawRooms(){
  roomList.innerHTML='<p class="wa-muted">Loading all communities…</p>';
+ try{
  const rooms=await backend.getGroupRooms();
  let memberships=[];
  if(currentUser){try{memberships=await backend.getGroupRoomMemberships()}catch(error){console.warn('Could not load community memberships:',error)}}
@@ -110,6 +111,12 @@ async function drawRooms(){
   item.onclick=()=>openRoom(room,member);roomList.append(item);
  });
  filterRoomRows();
+ }catch(error){
+  roomList.replaceChildren();
+  const message=document.createElement('p');message.className='wa-muted';message.textContent='Communities could not load: '+(error.message||'Please try again.');
+  const retry=document.createElement('button');retry.type='button';retry.className='shorts-retry';retry.textContent='Try again';retry.addEventListener('click',drawRooms);
+  roomList.append(message,retry);
+ }
 }
 form.onsubmit=async e=>{
  e.preventDefault();if(!activeRoom)return;const body=input.value.trim();if(!body)return;
