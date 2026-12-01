@@ -181,8 +181,9 @@ startRecording.addEventListener('click',()=>{
   mediaRecorder.onerror=event=>{cameraStatus.textContent=event.error?.message||'Recording stopped because of a camera error.'};
   mediaRecorder.onstop=()=>{
    clearInterval(recordClock);recordClock=null;
-   const type=mediaRecorder.mimeType||mimeType||'video/webm';
-   const extension=type.includes('mp4')?'mp4':'webm';
+   const recordedType=mediaRecorder.mimeType||mimeType||'video/webm';
+   const extension=recordedType.includes('mp4')?'mp4':'webm';
+   const type=extension==='mp4'?'video/mp4':'video/webm';
    const blob=new Blob(recordedChunks,{type});
    if(!blob.size){cameraStatus.textContent='No video was captured. Please try recording again.';return}
    if(blob.size>50*1024*1024){cameraStatus.textContent='This recording is over 50 MB. Record a shorter video and try again.';recordedChunks=[];return}
