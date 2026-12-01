@@ -49,11 +49,12 @@ function card(t,d,compact){
  return '<article class="tp-film-card">'+(d.image?'<img class="tp-film-poster" loading="lazy" decoding="async" src="'+esc(d.image)+'" alt="Artwork for '+esc(t.title)+'">':'<div class="tp-film-poster tp-film-no-poster" aria-hidden="true">🎬<span>Poster unavailable</span></div>')+'<div class="tp-film-copy"><span class="tp-film-category">'+esc(t.category.replace(/-/g,' '))+'</span><h3>'+esc(t.title)+'</h3><p class="tp-film-release">'+esc(d.year?'Release year: '+d.year:'Release date not confirmed')+'</p><p class="tp-film-summary">'+esc(text)+(d.summary&&d.summary.length>(compact?155:290)?'…':'')+'</p><div class="tp-film-actions"><a href="'+esc(trailer)+'" target="_blank" rel="noopener noreferrer">Official trailer search ↗</a><a href="'+esc(d.article)+'" target="_blank" rel="noopener noreferrer">Title details ↗</a></div><a class="tp-film-watch" href="'+esc(watch)+'" target="_blank" rel="noopener noreferrer">Find legal viewing options · '+esc(country)+' ↗</a>'+downloadMarkup(file)+'</div></article>';
 }
 const renderTokens=new WeakMap();
+let lastHomeSignature='';
 async function render(root,list,compact){
  if(!root)return;
  const token=(renderTokens.get(root)||0)+1;renderTokens.set(root,token);
  if(!list.length){root.innerHTML='<p class="pina-empty">No titles are listed in this category yet.</p>';return}
- root.innerHTML=list.map(t=>card(t,{summary:'Loading title information…',article:'https://en.wikipedia.org/wiki/'+encodeURIComponent(t.article)},compact)).join('');
+ if(!root.children.length) root.innerHTML='<p class="pina-loading">Loading title information…</p>';
  const result=await Promise.all(list.map(async t=>({t,d:await details(t)})));
  if(renderTokens.get(root)!==token)return;
  try{localStorage.setItem(CACHE,JSON.stringify({time:Date.now(),data:cache}))}catch(_){}
@@ -74,7 +75,11 @@ function mount(){
   const rows=Array.isArray(window.TP_TREND_RECORDS)?window.TP_TREND_RECORDS:[];
   const rank=new Map(rows.map(item=>[item.article,Number(item.avg)||0]));
   const ranked=movies.slice().sort((a,b)=>(rank.get(b.article)||0)-(rank.get(a.article)||0));
-  render(home,ranked.slice(0,8),true);
+  const selected=ranked.slice(0,8);
+  const signature=selected.map(t=>t.article+':'+(rank.get(t.article)||0)).join('|');
+  if(signature===lastHomeSignature && home.children.length) return;
+  lastHomeSignature=signature;
+  render(home,selected,true);
  };
  if(home){
   renderTrendingHome();
