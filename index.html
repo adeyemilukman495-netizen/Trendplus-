@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="./tp.css?v=20261127-mobilefix1">
 <link rel="stylesheet" href="./home-pina.css?v=20261127-mobilefix1">
 <link rel="stylesheet" href="./daily-pulse.css?v=20261127-mobilefix1">
-<link rel="stylesheet" href="./film-catalog.css?v=20261127-mobilefix1">
+<link rel="stylesheet" href="./film-catalog.css?v=20261202-homefilm-layout1">
 <link rel="stylesheet" href="./home-engagement.css?v=20261127-retention1">
 <style id="trendpulse-theme-fallback">
 /* Critical mobile-safe layout: keeps the homepage usable if a CSS request fails. */
@@ -108,7 +108,26 @@ img,video{max-width:100%;height:auto}
 #home-popular h3,#home-latest h3,#home-anime h3,#home-drama h3,#home-popular h3 a,#home-latest h3 a,#home-anime h3 a,#home-drama h3 a,#home-popular .pina-poster-meta,#home-latest .pina-poster-meta,#home-anime .pina-poster-meta,#home-drama .pina-poster-meta{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;white-space:normal!important;writing-mode:horizontal-tb!important;word-break:normal!important;overflow-wrap:anywhere!important;line-height:1.35!important}
 #home-popular .pina-poster-card:hover,#home-latest .pina-poster-card:hover,#home-anime .pina-poster-card:hover,#home-drama .pina-poster-card:hover{transform:none!important;animation:none!important}
 @media(min-width:760px){#home-popular>article.pina-poster-card,#home-latest>article.pina-poster-card,#home-anime>article.pina-poster-card,#home-drama>article.pina-poster-card{flex-basis:190px!important;width:190px!important;min-width:190px!important;max-width:190px!important}}
-</style></head>
+</style><style id="home-mobile-cards-final-fix">
+/* Explicit, stable layouts for every catalogue row and the Films Trending section. */
+@media(max-width:700px){
+  #home-movies.grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;gap:16px!important;width:100%!important;max-width:100%!important;overflow:visible!important}
+  #home-movies>.tp-film-card{display:grid!important;grid-template-columns:clamp(88px,27vw,112px) minmax(0,1fr)!important;grid-auto-flow:row!important;gap:12px!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;align-items:start!important;position:relative!important;float:none!important;transform:none!important;animation:none!important;overflow:hidden!important}
+  #home-movies>.tp-film-card>.tp-film-poster{display:block!important;width:100%!important;height:auto!important;aspect-ratio:2/3!important;min-width:0!important;object-fit:cover!important;grid-column:1!important;grid-row:1!important}
+  #home-movies>.tp-film-card>.tp-film-copy{display:block!important;grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important;max-width:100%!important;overflow-wrap:anywhere!important}
+  #home-movies .tp-film-copy h3,#home-movies .tp-film-copy p{white-space:normal!important;writing-mode:horizontal-tb!important;word-break:normal!important;overflow-wrap:anywhere!important;max-width:100%!important}
+  #home-movies .tp-film-actions{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+  #home-movies .tp-film-watch{white-space:normal!important;max-width:100%!important}
+  #home-popular.pina-poster-row,#home-latest.pina-poster-row,#home-anime.pina-poster-row,#home-drama.pina-poster-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:unset!important;gap:12px!important;width:100%!important;max-width:100%!important;overflow:visible!important;overflow-x:clip!important;padding:8px 0 18px!important}
+  #home-popular.pina-poster-row>*,#home-latest.pina-poster-row>*,#home-anime.pina-poster-row>*,#home-drama.pina-poster-row>*{display:flex!important;flex-direction:column!important;position:relative!important;float:none!important;flex:none!important;width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;transform:none!important;animation:none!important;overflow:hidden!important;white-space:normal!important}
+  #home-popular .pina-poster-link,#home-latest .pina-poster-link,#home-anime .pina-poster-link,#home-drama .pina-poster-link{display:block!important;width:100%!important;min-width:0!important;aspect-ratio:2/3!important;overflow:hidden!important}
+  #home-popular .pina-poster-link img,#home-latest .pina-poster-link img,#home-anime .pina-poster-link img,#home-drama .pina-poster-link img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+  #home-popular h3,#home-latest h3,#home-anime h3,#home-drama h3,#home-popular p,#home-latest p,#home-anime p,#home-drama p{white-space:normal!important;writing-mode:horizontal-tb!important;word-break:normal!important;overflow-wrap:anywhere!important;max-width:100%!important}
+}
+@media(min-width:701px){#home-movies.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+#home-movies *,#home-popular *,#home-latest *,#home-anime *,#home-drama *{animation:none!important}
+</style>
+</head>
 <body data-page="home" data-cat="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
@@ -195,6 +214,6 @@ img,video{max-width:100%;height:auto}
 <script src="./smart-discovery.js?v=20261201-for-you1"></script>
 <script src="./topics.js?v=20261129-directfiles2"></script>
 <script src="./film-catalog.js?v=20261129-directfiles2"></script><script src="./tp.js?v=20261129-no-empty-skeletons"></script>
-<script src="./tvmaze.js?v=20261123"></script><script src="./home-catalog.js?v=20261129-cachefix1"></script>
+<script src="./tvmaze.js?v=20261123"></script><script src="./home-catalog.js?v=20261202-homefilm-layout1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./auth-gate.js?v=20261201-analytics-gate1"></script><script src="./analytics.js?v=20261201-reliable1"></script><script src="./pulse-assistant.js?v=20261127-faq10"></script><script src="./daily-pulse.js?v=20261126-daily1"></script><script src="./home-engagement.js?v=20261127-retention1"></script></body>
 </html>
