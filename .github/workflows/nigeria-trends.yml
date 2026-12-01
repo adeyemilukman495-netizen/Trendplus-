@@ -1,0 +1,45 @@
+name: Refresh Nigeria Google Trends
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and parse Nigeria trends RSS
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const https = require('https');
+          const url = 'https://trends.google.com/trending/rss?geo=NG';
+          https.get(url, {headers:{'User-Agent':'TrendPulse/1.0 (public trend feed reader)'}}, res => {
+            if (res.statusCode !== 200) { console.error('Google Trends returned', res.statusCode); process.exit(1); }
+            let xml = '';
+            res.setEncoding('utf8');
+            res.on('data', chunk => xml += chunk);
+            res.on('end', () => {
+              const decode = s => s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'");
+              const items = [...xml.matchAll(/<item>([\\s\\S]*?)<\\/item>/g)].map(m => {
+                const block = m[1];
+                const get = tag => { const hit = block.match(new RegExp('<'+tag+'(?:\\s[^>]*)?>([\\s\\S]*?)<\\/'+tag+'\\s*>')); return hit ? decode(hit[1].replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g,'$1').trim()) : ''; };
+                const title = get('title');
+                const traffic = get('ht:approx_traffic');
+                return title ? {title, traffic: traffic || 'Trending', url:'https://trends.google.com/trends/explore?geo=NG&q='+encodeURIComponent(title)} : null;
+              }).filter(Boolean).slice(0,10);
+              if (!items.length) { console.error('No RSS trend items found'); process.exit(1); }
+              fs.mkdirSync('data',{recursive:true});
+              fs.writeFileSync('data/nigeria-trends.json', JSON.stringify({source:'Google Trends RSS · Nigeria',updated_at:new Date().toISOString(),items},null,2)+'\\n');
+            });
+          }).on('error', e => { console.error(e); process.exit(1); });
+          NODE
+      - name: Commit refreshed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/nigeria-trends.json
+          git diff --cached --quiet || git commit -m "Refresh Nigeria search trends"
+          git push
