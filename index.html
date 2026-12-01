@@ -23,9 +23,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./tp.css?v=20261127-mobilefix1">
-<link rel="stylesheet" href="./home-pina.css?v=20261202-layoutlock2">
+<link rel="stylesheet" href="./home-pina.css?v=20261202-mobile-system1">
 <link rel="stylesheet" href="./daily-pulse.css?v=20261127-mobilefix1">
-<link rel="stylesheet" href="./film-catalog.css?v=20261202-layoutlock2">
+<link rel="stylesheet" href="./film-catalog.css?v=20261202-stable-cards1">
 <link rel="stylesheet" href="./home-engagement.css?v=20261127-retention1">
 <style id="trendpulse-theme-fallback">
 /* Critical mobile-safe layout: keeps the homepage usable if a CSS request fails. */
@@ -86,119 +86,7 @@ img,video{max-width:100%;height:auto}
 </script>
 
 <link rel="stylesheet" href="./tp-design.css?v=20261201-mobilefix1">\n<style id="tp-home-tiktok-final">\n:root{color-scheme:dark!important;--bg:#000!important;--background:#000!important;--surface:#121212!important;--panel:#121212!important;--card:#121212!important;--line:#292929!important;--border:#292929!important;--text:#f5f5f5!important;--muted:#a1a1aa!important;--accent:#fe2c55!important;--primary:#fe2c55!important;--pina-cyan:#25f4ee!important;--pina-pink:#fe2c55!important}\nhtml,body{background:#000!important;color:#f5f5f5!important}\nheader.top,footer,.tp-bottom-nav,.return-panel,.return-card,.pina-feature-links>a,.card,.panel{background-color:#121212!important;border-color:#292929!important}\n.logo span,.pina-eyebrow,.return-kicker,.pulse-tile .pulse-tag{color:#25f4ee!important}\nbutton,.btn,.pina-search button,.return-profile-link,.tp-bottom-nav a[aria-current=page],nav a[aria-current=page]{background:#fe2c55!important;color:#fff!important;border-color:#fe2c55!important}\na:hover,.pina-section-head>a:hover{color:#25f4ee!important}\n.pulse-tile.battles .pulse-tag{color:#fe2c55!important}\n.pulse-tile.challenges .pulse-tag{color:#25f4ee!important}\n.pina-welcome,.pina-section,.return-hub{background-color:#000!important}\n</style>
-<style id="tp-home-series-layout-authoritative">
-/* Homepage catalogue: consistent swipeable poster cards on phones. */
-@media screen and (max-width: 760px) {
-  body[data-page="home"] .pina-home .pina-section .pina-poster-row#home-popular,
-  body[data-page="home"] .pina-home .pina-section .pina-poster-row#home-latest,
-  body[data-page="home"] .pina-home .pina-section .pina-poster-row#home-anime,
-  body[data-page="home"] .pina-home .pina-section .pina-poster-row#home-drama {
-    display: flex !important;
-    flex-flow: row nowrap !important;
-    align-items: flex-start !important;
-    justify-content: flex-start !important;
-    gap: 12px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    padding: 8px 4px 20px !important;
-    margin: 0 !important;
-    grid-template-columns: none !important;
-    grid-auto-columns: unset !important;
-    grid-auto-flow: unset !important;
-    scroll-snap-type: x mandatory !important;
-    -webkit-overflow-scrolling: touch !important;
-  }
-  body[data-page="home"] .pina-home .pina-poster-row > article.pina-poster-card {
-    display: flex !important;
-    flex: 0 0 148px !important;
-    width: 148px !important;
-    min-width: 148px !important;
-    max-width: 148px !important;
-    flex-direction: column !important;
-    align-self: flex-start !important;
-    box-sizing: border-box !important;
-    overflow: hidden !important;
-    white-space: normal !important;
-    word-break: normal !important;
-    writing-mode: horizontal-tb !important;
-    scroll-snap-align: start !important;
-  }
-  body[data-page="home"] .pina-home .pina-poster-row > article.pina-poster-card > a.pina-poster-link {
-    display: block !important;
-    width: 148px !important;
-    min-width: 148px !important;
-    height: 222px !important;
-    flex: 0 0 222px !important;
-    aspect-ratio: auto !important;
-    overflow: hidden !important;
-    position: relative !important;
-  }
-  body[data-page="home"] .pina-home .pina-poster-row > article.pina-poster-card > a.pina-poster-link img {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    object-fit: cover !important;
-    font-size: 0 !important;
-  }
-  body[data-page="home"] .pina-home .pina-poster-row > article.pina-poster-card h3,
-  body[data-page="home"] .pina-home .pina-poster-row > article.pina-poster-card h3 a,
-  body[data-page="home"] .pina-home .pina-poster-row > article.pina-poster-card p {
-    display: -webkit-box !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    white-space: normal !important;
-    writing-mode: horizontal-tb !important;
-    word-break: normal !important;
-    overflow-wrap: break-word !important;
-    overflow: hidden !important;
-    -webkit-box-orient: vertical !important;
-    -webkit-line-clamp: 2 !important;
-    line-height: 1.35 !important;
-  }
-}
-</style>
-<style id="tp-home-layout-lock-20261202">
-/* Hard layout lock: prevent parent grid rules from squeezing homepage catalogue cards. */
-#home-popular,#home-latest,#home-anime,#home-drama{
- display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
- align-items:flex-start!important;justify-content:flex-start!important;gap:12px!important;
- width:100%!important;min-width:0!important;max-width:100%!important;
- overflow-x:auto!important;overflow-y:hidden!important;
- grid-template-columns:none!important;grid-auto-flow:unset!important;grid-auto-columns:unset!important;
- padding:8px 4px 20px!important;box-sizing:border-box!important;
- -webkit-overflow-scrolling:touch!important;scroll-snap-type:x mandatory!important;
-}
-#home-popular>article,#home-latest>article,#home-anime>article,#home-drama>article{
- display:flex!important;flex:0 0 148px!important;flex-shrink:0!important;
- flex-direction:column!important;width:148px!important;min-width:148px!important;max-width:148px!important;
- box-sizing:border-box!important;overflow:hidden!important;writing-mode:horizontal-tb!important;
- white-space:normal!important;word-break:normal!important;scroll-snap-align:start!important;
-}
-#home-popular>article>a,#home-latest>article>a,#home-anime>article>a,#home-drama>article>a{
- display:block!important;width:100%!important;height:222px!important;min-width:0!important;flex:none!important;overflow:hidden!important;
-}
-#home-popular>article>a img,#home-latest>article>a img,#home-anime>article>a img,#home-drama>article>a img{
- display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
-}
-#home-popular>article h3,#home-latest>article h3,#home-anime>article h3,#home-drama>article h3,
-#home-popular>article h3 a,#home-latest>article h3 a,#home-anime>article h3 a,#home-drama>article h3 a,
-#home-popular>article p,#home-latest>article p,#home-anime>article p,#home-drama>article p{
- display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
- writing-mode:horizontal-tb!important;white-space:normal!important;word-break:normal!important;
- overflow-wrap:break-word!important;line-height:1.35!important;
-}
-#home-movies{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:12px!important}
-#home-movies>.tp-film-card{min-width:0!important;width:100%!important;max-width:100%!important;animation:none!important;transition:none!important}
-@media(max-width:520px){
- #home-movies{grid-template-columns:minmax(0,1fr)!important}
- #home-popular>article,#home-latest>article,#home-anime>article,#home-drama>article{flex-basis:148px!important;width:148px!important;min-width:148px!important;max-width:148px!important}
-}
-</style></head>
+</head>
 <body data-page="home" data-cat="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
