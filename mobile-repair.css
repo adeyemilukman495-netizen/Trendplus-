@@ -1,0 +1,66 @@
+/* TrendPulse mobile repair layer — shared, page-scoped and loaded last. */
+:root { --tp-mobile-nav-space: calc(78px + env(safe-area-inset-bottom)); }
+html, body { max-width:100%; }
+@media (max-width:760px) {
+ html,body{overflow-x:clip} body{padding-bottom:0} main,#main{min-width:0}
+ body:has(.tp-bottom-nav) main,body:has(.tp-bottom-nav) #main{padding-bottom:var(--tp-mobile-nav-space)!important}
+ .tp-bottom-nav{height:auto!important;min-height:66px;padding-bottom:calc(7px + env(safe-area-inset-bottom))!important}
+ .tp-bottom-nav>a{min-width:0!important;min-height:48px!important;padding:5px 2px!important;gap:3px!important}
+ .tp-bottom-nav>a>span{font-size:19px!important;line-height:1.1}
+ .tp-bottom-nav>a>small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px!important}
+ .wrap{width:calc(100% - 24px);max-width:100%}
+ img,video,canvas,iframe{max-width:100%}input,select,textarea,button{max-width:100%}
+ .panel,.card,.points-card,.battle-form,.grid,.points-grid{min-width:0}
+ body[data-page="discover"] .discover-search,body[data-page="discover"] .discover-results-section,body[data-page="discover"] .discover-browse{min-width:0}
+ body[data-page="discover"] .discover-search-form{grid-template-columns:minmax(0,1fr)!important}
+ body[data-page="discover"] .discover-search-form>*{min-width:0;width:100%;grid-column:1!important}
+ body[data-page="discover"] .discover-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body[data-page="discover"] .discover-results>*{min-width:0}
+ body[data-page="trending"] .chips{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;padding:4px 0 10px}
+ body[data-page="trending"] #out{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:12px}
+ body[data-page="trending"] #out>*{min-width:0;width:100%}
+ body[data-feature="battles"] .battle-tools,body[data-feature="battles"] #battle-create{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:9px}
+ body[data-feature="battles"] #live-battles,body[data-feature="battles"] #live-battles>*{min-width:0;overflow-wrap:anywhere}
+ body[data-feature="community"] .wa-app{height:100dvh;min-height:0;overflow:hidden}
+ body[data-feature="community"] .community-studio-hero{padding:10px 14px 12px}
+ body[data-feature="community"] .community-studio-hero h1{font-size:1.45rem!important;line-height:1.12;margin:4px 0}
+ body[data-feature="community"] .community-studio-hero p,body[data-feature="community"] .community-value-row{display:none}
+ body[data-feature="community"] .community-hero-links{gap:12px;flex-wrap:wrap}
+ body[data-feature="community"] .wa-layout{height:calc(100dvh - 170px - var(--tp-mobile-nav-space));min-height:240px}
+ body[data-feature="community"] .wa-sidebar{min-height:0;overflow:hidden}
+ body[data-feature="community"] .wa-room-list{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ body[data-feature="community"] .wa-chat-panel{inset:0 0 var(--tp-mobile-nav-space)}
+ body[data-feature="community"] .wa-chat-wallpaper{min-height:0}
+ body[data-feature="community"] .wa-compose{padding-bottom:calc(9px + env(safe-area-inset-bottom))}
+ body[data-feature="community"] .wa-compose textarea{min-width:0}
+ body[data-feature="shorts"] .shorts-app{height:100dvh;padding-bottom:var(--tp-mobile-nav-space)}
+ body[data-feature="shorts"] .shorts-feed{bottom:var(--tp-mobile-nav-space)}
+ body[data-feature="shorts"] .short-slide{height:100%;min-height:100%}
+ body[data-feature="shorts"] .short-overlay{bottom:18px}
+ body[data-feature="shorts"] .short-actions{bottom:20px}
+ body[data-feature="shorts"] .short-upload-step{min-width:0}
+ body[data-feature="shorts"] .upload-sheet{padding-left:16px;padding-right:16px}
+ body[data-feature="shorts"] .short-upload-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+ body[data-feature="profile"] .profile-page,body[data-page="points"] .points-page{width:calc(100% - 24px);max-width:100%;padding-bottom:var(--tp-mobile-nav-space)!important}
+ body[data-feature="profile"] .profile-settings{width:100%;max-width:100vw;padding-left:16px;padding-right:16px}
+ body[data-feature="profile"] .profile-settings .settings-hero{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+ body[data-feature="profile"] .profile-upload-row{align-items:flex-start}
+ body[data-page="points"] .points-grid{grid-template-columns:minmax(0,1fr)}
+ body[data-page="points"] .xp-level-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-feature="messages"] main.wrap{padding-top:22px;padding-bottom:28px}
+ body[data-feature="messages"] .panel{padding:15px;border-radius:16px}
+ body[data-feature="messages"] #member-results>*{min-width:0;overflow-wrap:anywhere}
+ body[data-feature="messages"] #chat-messages{max-height:48dvh;overflow-y:auto;overscroll-behavior:contain}
+ body[data-feature="messages"] #message-form{position:sticky;bottom:0;padding-top:10px;background:linear-gradient(transparent,var(--bg) 18%)}
+ body[data-feature="messages"] textarea{min-height:84px}
+ footer{overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+ .tp-bottom-nav>a>small{font-size:8px!important}
+ body[data-page="discover"] .discover-results{grid-template-columns:minmax(0,1fr)}
+ body[data-feature="profile"] .tiktok-profile-actions{flex-wrap:wrap}
+ body[data-feature="profile"] .tiktok-profile-stats{gap:10px}
+ body[data-feature="profile"] .tiktok-profile-stats div{min-width:0}
+ body[data-feature="community"] .wa-layout{height:calc(100dvh - 150px - var(--tp-mobile-nav-space))}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
