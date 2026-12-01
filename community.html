@@ -14,7 +14,68 @@ input,textarea,select{color-scheme:dark}
 <link rel="stylesheet" href="./tp-design.css?v=20261201-community-studio"><style id="community-studio-refresh">
 body[data-feature="community"]{background:radial-gradient(ellipse at 82% 0%,rgba(254,44,85,.12),transparent 38%),#211f1c!important;padding-bottom:100px}.wa-app{width:min(1240px,100%);margin:auto;padding:0 20px 30px}.wa-topbar{height:68px;border:0;border-bottom:1px solid rgba(255,255,255,.1);padding:0 2px}.community-studio-hero{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;padding:clamp(24px,5vw,48px) 0 26px}.community-eyebrow{color:#25f4ee;font-size:.68rem;font-weight:900;letter-spacing:.19em}.community-studio-hero h1{font-size:clamp(2.35rem,6vw,4.5rem);line-height:.98;margin:10px 0}.community-studio-hero h1 em{font-style:normal;color:#fe2c55}.community-studio-hero p{color:#c4b9ad;max-width:570px;margin:0;font-size:.93rem}.community-hero-links{display:grid;gap:10px;min-width:190px}.community-hero-links a{padding:12px 16px;text-align:center;text-decoration:none;border-radius:999px;background:#fe2c55;color:white;font-weight:900;font-size:.8rem}.community-hero-links a+ a{background:#ffffff0c;border:1px solid #ffffff25;color:#f7f2e9}.community-value-row{grid-column:1/-1;display:flex;gap:9px;flex-wrap:wrap;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}.community-value-row span{padding:7px 11px;border:1px solid rgba(255,255,255,.12);border-radius:999px;color:#cfc4b8;font-size:.72rem;font-weight:700}.wa-layout{min-height:610px;border:1px solid rgba(255,255,255,.13)!important;border-radius:24px;overflow:hidden;box-shadow:0 22px 60px #0004}.wa-sidebar{padding:20px!important}.wa-sidebar-heading h1{font-size:1.65rem!important}.wa-room{border-radius:15px!important;margin:5px 0}.wa-room:hover{background:#ffffff0b!important}.wa-chat-panel,.wa-welcome{min-height:610px}.wa-welcome{border:0!important;border-radius:0!important}.wa-bottom-nav,.tp-bottom-nav{backdrop-filter:blur(16px)}@media(max-width:700px){.wa-app{padding:0 12px 24px}.community-studio-hero{grid-template-columns:1fr;padding:28px 4px 20px;gap:16px}.community-hero-links{grid-template-columns:1fr 1fr;min-width:0}.community-hero-links a{padding:10px 8px;font-size:.72rem}.community-value-row{gap:6px}.community-value-row span{font-size:.65rem}.wa-layout{min-height:calc(100dvh - 300px);border-radius:18px}.wa-sidebar{padding:14px!important}}
 </style>
-</head>
+<style id="community-layout-rebuild">
+/* Community desktop structure */
+body[data-feature="community"]{min-height:100vh;overflow-x:hidden;background:#101114!important}
+body[data-feature="community"] .wa-app{width:min(1240px,100%);min-height:100vh;height:auto;margin:0 auto;padding:0 20px 100px;box-sizing:border-box}
+body[data-feature="community"] .community-studio-hero{width:100%;min-width:0}
+body[data-feature="community"] .wa-layout{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);grid-template-rows:minmax(560px,70vh);width:100%;min-width:0;height:auto;min-height:560px;margin:0;overflow:hidden;border:1px solid rgba(255,255,255,.12)!important;border-radius:22px!important;box-sizing:border-box}
+body[data-feature="community"] .wa-sidebar{grid-column:1;grid-row:1;display:flex;flex-direction:column;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden}
+body[data-feature="community"] .wa-room-list{flex:1;min-height:120px;min-width:0;overflow-y:auto;overflow-x:hidden}
+body[data-feature="community"] .wa-room{width:100%;min-width:0;box-sizing:border-box}
+body[data-feature="community"] .wa-room-copy{min-width:0;overflow:hidden}
+body[data-feature="community"] .wa-chat-panel,body[data-feature="community"] .wa-welcome{grid-column:2;grid-row:1;min-width:0;min-height:0;width:100%;height:100%}
+body[data-feature="community"] .wa-welcome{display:flex!important;align-items:center;justify-content:center}
+body[data-feature="community"] .wa-chat-panel[hidden],body[data-feature="community"] .wa-welcome[hidden]{display:none!important}
+body[data-feature="community"] .wa-chat-wallpaper{min-width:0}
+body[data-feature="community"] .wa-compose{min-width:0}
+body[data-feature="community"] .wa-compose textarea{min-width:0;width:100%}
+@media(max-width:700px){
+ body[data-feature="community"] .wa-app{height:auto!important;min-height:100dvh!important;padding:0 12px calc(86px + env(safe-area-inset-bottom))!important;overflow:visible!important}
+ body[data-feature="community"] .wa-topbar{height:62px!important;min-height:62px!important;padding:0 10px!important}
+ body[data-feature="community"] .community-studio-hero{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:24px 4px 18px!important}
+ body[data-feature="community"] .community-studio-hero h1{font-size:clamp(2rem,9vw,3rem)!important;line-height:1.02!important;overflow-wrap:normal!important}
+ body[data-feature="community"] .community-studio-hero p{font-size:.88rem!important;line-height:1.55!important}
+ body[data-feature="community"] .community-hero-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important;min-width:0!important}
+ body[data-feature="community"] .community-hero-links a{min-width:0!important;padding:11px 8px!important;font-size:.72rem!important;white-space:normal!important}
+ body[data-feature="community"] .community-value-row{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+ body[data-feature="community"] .wa-layout{display:block!important;position:relative!important;width:100%!important;height:auto!important;min-height:0!important;margin:0!important;overflow:visible!important;border-radius:18px!important}
+ body[data-feature="community"] .wa-sidebar{display:flex!important;position:relative!important;width:100%!important;height:auto!important;min-height:0!important;padding:0 0 14px!important;overflow:visible!important;border:0!important}
+ body[data-feature="community"] .wa-sidebar-heading{padding:16px 14px 8px!important}
+ body[data-feature="community"] .wa-search{width:auto!important;max-width:none!important;margin:10px 12px 14px!important}
+ body[data-feature="community"] .wa-filter-chips{max-width:100%!important}
+ body[data-feature="community"] .wa-community-actions{position:static!important;width:auto!important;padding:0 12px 12px!important}
+ body[data-feature="community"] .wa-community-actions .wa-create-button{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:46px!important;padding:10px 16px!important;border-radius:999px!important;font-size:.86rem!important;box-shadow:none!important}
+ body[data-feature="community"] .wa-community-actions .wa-create-button:before{content:none!important}
+ body[data-feature="community"] .wa-room-list{display:block!important;width:100%!important;max-height:none!important;height:auto!important;min-height:0!important;overflow:visible!important}
+ body[data-feature="community"] .wa-room{display:flex!important;width:100%!important;min-height:76px!important;padding:12px 14px!important}
+ body[data-feature="community"] .wa-room-avatar{width:48px!important;height:48px!important;flex:0 0 48px!important}
+ body[data-feature="community"] .wa-room-copy{flex:1 1 auto!important;width:auto!important;min-width:0!important}
+ body[data-feature="community"] .wa-room-copy b{white-space:normal!important;overflow-wrap:anywhere!important}
+ body[data-feature="community"] .wa-room-copy small{display:block!important;max-width:100%!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ body[data-feature="community"] .wa-room-count{flex:0 0 auto!important}
+ body[data-feature="community"] .wa-welcome{display:none!important}
+ body[data-feature="community"] .wa-chat-panel{display:none!important}
+ body[data-feature="community"] .wa-chat-panel[hidden]{display:none!important}
+ /* When a room opens, switch to a full-screen chat without squeezing the list and hero. */
+ body[data-feature="community"] .wa-app.chat-open{height:100dvh!important;min-height:100dvh!important;overflow:hidden!important;padding:0!important}
+ body[data-feature="community"] .wa-app.chat-open .community-studio-hero{display:none!important}
+ body[data-feature="community"] .wa-app.chat-open .wa-layout{display:block!important;position:fixed!important;z-index:60!important;inset:62px 0 calc(66px + env(safe-area-inset-bottom))!important;width:100vw!important;height:auto!important;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;overflow:hidden!important}
+ body[data-feature="community"] .wa-app.chat-open .wa-sidebar{display:none!important}
+ body[data-feature="community"] .wa-app.chat-open .wa-chat-panel{display:flex!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;z-index:2!important}
+ body[data-feature="community"] .wa-app.chat-open .wa-chat-panel[hidden]{display:none!important}
+ body[data-feature="community"] .wa-chat-head{height:64px!important;min-height:64px!important;padding:0 10px!important;gap:8px!important}
+ body[data-feature="community"] .wa-chat-title{min-width:0!important}
+ body[data-feature="community"] .wa-chat-title h2{overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+ body[data-feature="community"] .wa-presence{font-size:.65rem!important}
+ body[data-feature="community"] .wa-chat-messages{width:100%!important;max-width:100%!important;padding:14px 10px!important;box-sizing:border-box!important}
+ body[data-feature="community"] .wa-message{max-width:88%!important;min-width:0!important}
+ body[data-feature="community"] .wa-compose{padding:8px 10px!important;padding-bottom:calc(8px + env(safe-area-inset-bottom))!important;gap:8px!important}
+ body[data-feature="community"] .wa-compose textarea{min-width:0!important;max-height:110px!important}
+ body[data-feature="community"] .wa-compose button{flex:0 0 44px!important;width:44px!important;height:44px!important}
+ body[data-feature="community"] .tp-bottom-nav{z-index:70!important}
+}
+</style></head>
 <body data-feature="community">
 <main class="wa-app" id="community-root">
 <header class="wa-topbar"><a class="brand" href="./">TrendPulse</a><div class="wa-top-actions"><a href="./messages.html" aria-label="Private messages">✉</a><a href="./profile.html" aria-label="Profile">⋮</a></div></header>
@@ -36,5 +97,5 @@ body[data-feature="community"]{background:radial-gradient(ellipse at 82% 0%,rgba
 </section>
 <nav class="tp-bottom-nav" aria-label="Main navigation"><a href="./" ><span aria-hidden="true">⌂</span><small>Home</small></a><a href="./discover.html" ><span aria-hidden="true">⌕</span><small>Discover</small></a><a href="./shorts.html" ><span aria-hidden="true">▣</span><small>Shorts</small></a><a href="./community.html" aria-current="page"><span aria-hidden="true">◎</span><small>Community</small></a><a href="./profile.html" ><span aria-hidden="true">◉</span><small>Profile</small></a><a href="./earn.html"><span aria-hidden="true">✦</span><small>Earn</small></a></nav>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./auth-gate.js?v=20261129-all-pages"></script><script src="./backend-client.js"></script><script src="./features.js?v=20261201-community-studio1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./auth-gate.js?v=20261129-all-pages"></script><script src="./backend-client.js"></script><script src="./features.js?v=20261202-community-layout2"></script>
 <script src="./analytics.js?v=20261201-reliable1"></script><script src="./pulse-assistant.js?v=20261127-faq10"></script><script src="./notifications.js?v=20261126-notify1"></script></body></html>
