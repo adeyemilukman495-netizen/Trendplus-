@@ -147,7 +147,7 @@ function render(){
  }
  }
  renderGlobalBuzz();
- const note=$("#home-note");if(note&&all.length)note.textContent="Ranked by average daily Wikipedia page views for the latest complete 7-day period.";
+ const note=$("#home-note");if(note){note.textContent=all.length?"Worldwide signal · English Wikipedia page views · latest complete 7-day period through "+end.toLocaleDateString()+" · compared with the previous 7 days. This measures article attention, not streaming or box-office popularity.":"Worldwide English Wikipedia page-view data is temporarily unavailable."; }
 }
 function init(){
  const siteNav=document.querySelector('header.top nav');if(siteNav&&!document.querySelector('.site-menu-toggle')){const toggle=document.createElement('button');toggle.type='button';toggle.className='site-menu-toggle';toggle.setAttribute('aria-label','Open navigation');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='<span></span><span></span><span></span>';siteNav.parentElement.insertBefore(toggle,siteNav);toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');siteNav.classList.toggle('is-open',open)});siteNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{toggle.setAttribute('aria-expanded','false');siteNav.classList.remove('is-open')}));}
