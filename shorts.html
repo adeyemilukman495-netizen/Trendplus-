@@ -14,7 +14,7 @@ input,textarea,select{color-scheme:dark}
 <style id="short-camera-styles">
 .short-source-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .short-source-actions .video-picker{width:100%;margin:0;text-align:center;padding:14px}
-.short-record-choice{font:inherit;color:inherit}
+.short-record-choice{font:inherit;color:inherit;cursor:pointer}.short-camera-capture{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 .short-camera-panel{padding:14px;border:1px solid #3a3a46;border-radius:18px;background:#101116}
 .short-camera-top,.short-camera-controls{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
 #short-record-timer{font-variant-numeric:tabular-nums;font-weight:800;color:#fe2c55}
@@ -46,7 +46,7 @@ input,textarea,select{color-scheme:dark}
     <p class="muted small" style="padding:10px 12px;border:1px solid #285c56;border-radius:10px;background:#102421;color:#baf7e9">CREATOR BONUS · Earn <b>+10 Pulse Points</b> for your first original public Short each day. Private and followers-only uploads do not qualify. Share something you made or have permission to post.</p>
     <div class="short-source-actions">
      <label class="video-picker" for="short-file"><span class="picker-icon">▧</span><b>Choose from gallery</b><small>Select an existing video from your phone or computer.</small></label>
-     <button type="button" id="open-short-camera" class="video-picker short-record-choice"><span class="picker-icon">●</span><b>Record a video</b><small>Use your camera to record a new Short.</small></button>
+     <label for="short-camera-capture" id="open-short-camera" class="video-picker short-record-choice"><span class="picker-icon">●</span><b>Record a video</b><small>Open your phone camera and record a new Short.</small></label><input id="short-camera-capture" class="short-camera-capture" type="file" accept="video/*" capture="environment" aria-label="Record a video with your phone camera">
     </div>
     <input id="short-file" type="file" accept="video/mp4,video/webm,.mp4,.webm" required>
     <section id="short-camera-panel" class="short-camera-panel" hidden aria-label="Record a Short">
