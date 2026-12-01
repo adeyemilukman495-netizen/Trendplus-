@@ -39,10 +39,8 @@ input,textarea,select{color-scheme:dark}
     <p class="muted small" style="padding:10px 12px;border:1px solid #285c56;border-radius:10px;background:#102421;color:#baf7e9">CREATOR BONUS · Earn <b>+10 Pulse Points</b> for your first original public Short each day. Private and followers-only uploads do not qualify. Share something you made or have permission to post.</p>
     <div class="short-source-actions">
      <label class="video-picker" for="short-file"><span class="picker-icon">▧</span><b>Choose from gallery</b><small>Select an existing video from your phone or computer.</small></label>
-     <label for="short-camera-capture" id="open-short-camera" class="video-picker short-record-choice"><span class="picker-icon">●</span><b>Record a video</b><small>Open your phone camera and record a new Short.</small></label><input id="short-camera-capture" class="short-camera-capture" type="file" accept="video/*" capture="environment" aria-label="Record a video with your phone camera">
     </div>
     <input id="short-file" type="file" accept="video/mp4,video/webm,.mp4,.webm" required>
-    <section id="short-camera-panel" class="short-camera-panel" hidden aria-label="Record a Short">
      <div class="short-camera-top"><b>Record your Short</b><span id="short-record-timer">00:00</span></div>
      <video id="short-camera-preview" class="short-camera-preview" autoplay muted playsinline></video>
      <p id="short-camera-status" class="muted small" role="status">Allow camera access when your browser asks.</p>
