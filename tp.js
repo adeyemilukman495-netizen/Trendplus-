@@ -115,6 +115,8 @@ function renderList(target,list){if(!target)return;target.innerHTML=list.length?
 function render(){
  const page=document.body.dataset.page||"";
  const all=records.filter(t=>t.views>0);
+ window.TP_TREND_RECORDS=records.slice();
+ window.dispatchEvent(new CustomEvent('trendpulse:trend-data-updated',{detail:{count:all.length}}));
  const trend=[...all].sort((a,b)=>b.avg-a.avg);
  const rise=[...all].filter(t=>t.previous>=cfg.minimumViews).sort((a,b)=>b.growth-a.growth);
  renderList($("#home-trend"),trend.slice(0,6));
