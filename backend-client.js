@@ -235,11 +235,26 @@
         if (payload.payload?.user_id !== user.id && handlers.onTyping) handlers.onTyping(payload.payload);
       });
       const status = await new Promise(resolve => {
+        let settled = false;
+        const finish = value => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          resolve(value);
+        };
+        const timer = setTimeout(() => finish('TIMED_OUT'), 10000);
         channel.subscribe(async state => {
           if (state === 'SUBSCRIBED') {
-            await channel.track({ user_id: user.id, online_at: new Date().toISOString() });
-            resolve(state);
-          } else if (state === 'CHANNEL_ERROR' || state === 'TIMED_OUT') resolve(state);
+            try {
+              await channel.track({ user_id: user.id, online_at: new Date().toISOString() });
+              finish(state);
+            } catch (error) {
+              console.warn('Community presence could not be published:', error);
+              finish('CHANNEL_ERROR');
+            }
+          } else if (state === 'CHANNEL_ERROR' || state === 'TIMED_OUT') {
+            finish(state);
+          }
         });
       });
       return { channel, status };
