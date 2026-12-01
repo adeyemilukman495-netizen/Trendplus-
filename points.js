@@ -22,7 +22,7 @@ function renderXpProgress(total){
  document.querySelectorAll('.xp-level-item').forEach((el,i)=>{el.classList.toggle('active',i===index);el.classList.toggle('unlocked',i<=index)});
  document.querySelectorAll('#xp-reward-grid .xp-reward-item').forEach((el,i)=>{const thresholds=[100,300,700,1500];el.classList.toggle('locked',points<thresholds[i])});
 }
-function renderServerStats(stats){renderTotal(stats.total_points);renderXpProgress(stats.total_points);$('#streak-count').textContent=stats.current_streak||0;$('#streak-best').textContent=stats.best_streak||0;$('#streak-message').textContent='Your daily check-in is saved to your TrendPulse account.'}
+function renderStreakMilestones(streak){const box=$('#streak-milestones');if(!box)return;const marks=[3,7,14,30];box.innerHTML=marks.map(n=>'<div class="streak-milestone '+(streak>=n?'reached':'')+'"><b>'+(streak>=n?'✓':'🔥')+' '+n+' days</b><small>'+(streak>=n?'Milestone reached':Math.max(0,n-streak)+' more '+(n-streak===1?'day':'days'))+'</small></div>').join('')}\nfunction renderServerStats(stats){renderTotal(stats.total_points);renderXpProgress(stats.total_points);const streak=Number(stats.current_streak)||0;$('#streak-count').textContent=streak;$('#streak-best').textContent=stats.best_streak||0;$('#streak-message').textContent='Your daily check-in is saved to your TrendPulse account.';renderStreakMilestones(streak)}
 function notice(mode,text){$('#points-mode-notice').innerHTML='<b>'+mode+'</b> '+text}
 function start(type){if(!serverMode)return;const q=serverChallenges.find(x=>x.category===type);if(!q)return;const panel=$('#quiz-panel');const card=document.querySelector('[data-start="'+type+'"]')?.closest('.points-card');if(card&&panel.parentElement!==card)card.appendChild(panel);panel.hidden=false;panel.dataset.type=type;panel.dataset.challengeId=q.challenge_id||'';const options=q.options||q.a;panel.innerHTML='<span class="tag">QUESTION · '+Number(q.points??q.p)+' POINTS</span><h3>'+esc(q.question||q.q)+'</h3><div class="points-options">'+options.map((v,i)=>'<button type="button" data-answer="'+i+'">'+esc(v)+'</button>').join('')+'</div><p class="points-feedback" id="quiz-feedback" role="status"></p>';panel.querySelectorAll('[data-answer]').forEach(btn=>btn.addEventListener('click',()=>answer(type,q,+btn.dataset.answer)))}
 async function refreshServer(){const [statsResult,historyResult]=await Promise.all([backend.client.rpc('get_my_pulse_points'),backend.client.rpc('get_my_pulse_history')]);if(statsResult.error)throw statsResult.error;if(historyResult.error)throw historyResult.error;const stats=Array.isArray(statsResult.data)?statsResult.data[0]:statsResult.data;renderServerStats(stats||{});renderHistory(historyResult.data||[])}
@@ -38,7 +38,7 @@ try{
  window.TPAnalytics?.capture?.('daily_challenge_answered',{challenge_type:type,correct:!!result.correct,already_answered:!!result.already_answered,points_awarded:Number(result.points_awarded)||0});
  const feedback=$('#quiz-feedback');
  if(result.already_answered){feedback.textContent='You have already answered this challenge today.';serverAnswered.add(type)}
- else{feedback.textContent=(result.correct?'Correct — +'+result.points_awarded+' points. ':'Not quite — no points this time. ')+result.explanation;serverAnswered.add(type)}
+ else{feedback.textContent=(result.correct?'Correct — +'+result.points_awarded+' points. ':'Not quite — no points this time. ')+'💡 Good to know: '+(result.explanation||'Keep exploring and try another question tomorrow.');serverAnswered.add(type)}
  await refreshServer();
  document.querySelectorAll('[data-start]').forEach(btn=>{if(serverAnswered.has(btn.dataset.start)){btn.disabled=true;btn.textContent='Completed today'}});
 }catch(e){$('#quiz-feedback').textContent=e.message||'Your answer could not be saved. Please try again.';buttons.forEach(btn=>btn.disabled=false)}
@@ -56,7 +56,7 @@ async function init(){
    if(!user){
      notice('Sign in required:','Your Pulse Points belong to your TrendPulse account. <a href="./profile.html" style="color:#25f4ee;text-decoration:underline">Sign in or create an account</a> to take challenges and save points.');
      document.querySelectorAll('[data-start]').forEach(btn=>{btn.disabled=true;btn.textContent='Sign in to play'});
-     $('#streak-message').textContent='Sign in to build your account streak.';
+     $('#streak-message').textContent='Sign in to build your account streak.';renderStreakMilestones(0);
      renderTotal(0);renderXpProgress(0);
      return;
    }
