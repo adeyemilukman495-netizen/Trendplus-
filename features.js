@@ -467,14 +467,14 @@ profileTabs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPro
 showProfileTab('videos');
 $('#jump-to-edit').onclick=()=>{editForm.hidden=false;editHeading.hidden=false;editHeading.scrollIntoView({behavior:'smooth',block:'start'})};
 $('#collapse-profile-edit').onclick=()=>{editForm.hidden=true;editHeading.hidden=true;$('#profile-panel').scrollIntoView({behavior:'smooth',block:'start'})};
-$('#profile-settings-toggle').onclick=()=>{if(!settings)return;settings.hidden=!settings.hidden;if(!settings.hidden)settings.scrollIntoView({behavior:'smooth',block:'start'})};
-$('#settings-edit-profile').onclick=()=>{settings.hidden=true;editForm.hidden=false;editHeading.hidden=false;editHeading.scrollIntoView({behavior:'smooth',block:'start'})};
+$('#profile-settings-toggle').onclick=()=>{if(!settings)return;const opening=settings.hidden;settings.hidden=!opening;document.body.classList.toggle('tp-settings-open',opening);$('#profile-settings-toggle').setAttribute('aria-expanded',String(opening));if(opening)settings.scrollTop=0};
+$('#settings-edit-profile').onclick=()=>{settings.hidden=true;document.body.classList.remove('tp-settings-open');$('#profile-settings-toggle').setAttribute('aria-expanded','false');editForm.hidden=false;editHeading.hidden=false;editHeading.scrollIntoView({behavior:'smooth',block:'start'})};
 const preferenceIds=['pref-reduce-motion','pref-compact-layout','pref-autoplay-shorts'];
 preferenceIds.forEach(id=>{const input=$('#'+id);if(!input)return;const key='tp-setting-'+id;const saved=localStorage.getItem(key);if(saved!==null)input.checked=saved==='true';input.addEventListener('change',()=>{localStorage.setItem(key,String(input.checked));$('#preferences-status').textContent='Preference saved on this device.';if(id==='pref-reduce-motion')document.documentElement.classList.toggle('tp-reduce-motion',input.checked);if(id==='pref-compact-layout')document.documentElement.classList.toggle('tp-compact-layout',input.checked)})});
 document.documentElement.classList.toggle('tp-reduce-motion',$('#pref-reduce-motion')?.checked===true);
 document.documentElement.classList.toggle('tp-compact-layout',$('#pref-compact-layout')?.checked===true);
 $('#settings-signout').onclick=()=>$('#profile-signout').click();
-$('#settings-back-to-profile')?.addEventListener('click',()=>{settings.hidden=true;$('#profile-panel').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#settings-back-to-profile')?.addEventListener('click',()=>{settings.hidden=true;document.body.classList.remove('tp-settings-open');$('#profile-settings-toggle').setAttribute('aria-expanded','false');$('#profile-panel').scrollIntoView({behavior:'smooth',block:'start'});$('#profile-settings-toggle').focus({preventScroll:true})});
 $('#profile-share').onclick=async()=>{const url=location.href.split('?')[0];try{if(navigator.share)await navigator.share({title:'TrendPulse profile',url});else{await navigator.clipboard.writeText(url);message('Profile link copied.','success')}}catch(e){}};
 }
 async function catalog(){
