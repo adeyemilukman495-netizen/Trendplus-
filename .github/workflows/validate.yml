@@ -24,23 +24,10 @@ jobs:
       - name: Validate application scripts
         run: |
           set -eu
-          for file in \
-            analytics.js \
-            topics.js \
-            backend-client.js \
-            challenge-game.js \
-            daily-pulse.js \
-            film-catalog.js \
-            home-catalog.js \
-            members.js \
-            points.js \
-            pulse-assistant.js \
-            tp.js \
-            tvmaze.js
-          do
-            test -f "$file"
-            node --check "$file"
-          done
+          find . -maxdepth 1 -type f -name '*.js' -print0 |
+            while IFS= read -r -d '' file; do
+              node --check "$file"
+            done
 
   worker-module-syntax:
     name: Check Cloudflare Worker module syntax
