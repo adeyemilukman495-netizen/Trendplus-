@@ -41,16 +41,6 @@ input,textarea,select{color-scheme:dark}
      <label class="video-picker" for="short-file"><span class="picker-icon">▧</span><b>Choose from gallery</b><small>Select an existing video from your phone or computer.</small></label>
     </div>
     <input id="short-file" type="file" accept="video/mp4,video/webm,.mp4,.webm" required>
-     <div class="short-camera-top"><b>Record your Short</b><span id="short-record-timer">00:00</span></div>
-     <video id="short-camera-preview" class="short-camera-preview" autoplay muted playsinline></video>
-     <p id="short-camera-status" class="muted small" role="status">Allow camera access when your browser asks.</p>
-     <div class="short-camera-controls">
-      <button type="button" id="start-short-recording" class="publish-short">Start recording</button>
-      <button type="button" id="stop-short-recording" class="short-upload-back" disabled>Stop</button>
-      <button type="button" id="close-short-camera" class="short-upload-back">Close camera</button>
-     </div>
-     <p class="muted small">Maximum 10 minutes and 50 MB. Keep this page open while recording.</p>
-    </section>
     <video id="short-preview" class="short-upload-preview" controls playsinline hidden></video>
     <p id="short-duration" class="muted small" aria-live="polite">Your film must be 10 minutes or less.</p>
     <button class="publish-short" id="short-next" type="button" disabled>Next</button>
