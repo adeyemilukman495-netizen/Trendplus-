@@ -37,7 +37,7 @@ async function load(){
   if(cachedShows.length&&Date.now()-Number(cached.time||0)<cacheAge)shows=cachedShows;
  }catch(e){}
  if(!shows.length){
-  const pages=await Promise.allSettled([fetchPage(0)]);
+  const pages=await Promise.allSettled([fetchPage(0),fetchPage(1)]);
   shows=pages.filter(x=>x.status==='fulfilled').flatMap(x=>x.value);
   if(shows.length){
    shows=[...new Map(shows.map(s=>[s.id||s.url,s])).values()];
