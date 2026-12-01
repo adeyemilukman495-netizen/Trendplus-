@@ -59,9 +59,20 @@ async function render(root,list,compact){
 function mount(){
  const root=document.querySelector('[data-media-library]');
  if(root){const title=root.querySelector('[data-media-title]');if(title)title.textContent=(current==='anime'?'Anime':current.replace(/-/g,' ').replace(/\b\w/g,x=>x.toUpperCase()))+' · discover and watch';render(root.querySelector('[data-media-grid]'),media,false)}
- const home=document.getElementById('home-movies');if(home)render(home,movies.slice(0,8),true);
+ const home=document.getElementById('home-movies');
+ const renderTrendingHome=()=>{
+  if(!home)return;
+  const rows=Array.isArray(window.TP_TREND_RECORDS)?window.TP_TREND_RECORDS:[];
+  const rank=new Map(rows.map(item=>[item.article,Number(item.avg)||0]));
+  const ranked=movies.slice().sort((a,b)=>(rank.get(b.article)||0)-(rank.get(a.article)||0));
+  render(home,ranked.slice(0,8),true);
+ };
+ if(home){
+  renderTrendingHome();
+  window.addEventListener('trendpulse:trend-data-updated',renderTrendingHome);
+ }
  const selector=document.querySelector('[data-film-region]');
- if(selector){selector.value=region();selector.addEventListener('change',()=>{localStorage.setItem('tp-film-region',selector.value);if(root)render(root.querySelector('[data-media-grid]'),media,false);if(home)render(home,movies.slice(0,8),true)})}
+ if(selector){selector.value=region();selector.addEventListener('change',()=>{localStorage.setItem('tp-film-region',selector.value);if(root)render(root.querySelector('[data-media-grid]'),media,false);renderTrendingHome()})}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
