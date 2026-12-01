@@ -42,3 +42,18 @@
 .tp-film-license p{margin:.25rem 0}
 .tp-film-license a{color:#25f4ee;text-decoration:underline}
 .tp-film-license small{display:block;margin-top:.35rem;color:#aab4c4}
+
+
+/* Stable film cards: reserve geometry and prevent narrow-screen grid collapse. */
+#home-movies { min-width: 0; align-items: stretch; }
+#home-movies > .tp-film-card { min-width: 0; width: 100%; max-width: 100%; align-self: stretch; }
+.tp-film-card { grid-template-columns: 92px minmax(0, 1fr); }
+.tp-film-poster { width: 92px; height: 138px; aspect-ratio: 2 / 3; }
+.tp-film-copy { min-width: 0; overflow-wrap: break-word; }
+@media (min-width: 560px) {
+  body[data-page="home"] #home-movies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 359px) {
+  .tp-film-card { grid-template-columns: 76px minmax(0, 1fr); gap: .6rem; padding: .65rem; }
+  .tp-film-poster { width: 76px; height: 114px; }
+}
