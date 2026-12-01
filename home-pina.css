@@ -126,3 +126,20 @@ body[data-page="home"] .header-profile{border:1px solid #343744;border-radius:99
     word-break: normal;
   }
 }
+
+/* Homepage discovery hierarchy: featured content first, then personalised and trending shelves. */
+body[data-page="home"] .pina-featured-section{padding:1.1rem 0 1.4rem}
+body[data-page="home"] .pina-featured{min-height:330px;box-shadow:0 18px 55px rgba(0,0,0,.28)}
+body[data-page="home"] .pina-featured-copy{max-width:650px}
+body[data-page="home"] .pina-featured h2{max-width:12ch}
+body[data-page="home"] .return-head .return-profile-link{display:none}
+body[data-page="home"] .return-hub>.wrap>.return-lower-grid:first-of-type{display:none}
+body[data-page="home"] .return-hub{padding-top:1.2rem}
+body[data-page="home"] .daily-pulse{padding-block:1.5rem}
+body[data-page="home"] .pina-section-head>a{flex-shrink:0}
+@media(max-width:600px){
+ body[data-page="home"] .pina-featured{min-height:290px}
+ body[data-page="home"] .pina-featured-copy{max-width:88%}
+ body[data-page="home"] .pina-featured-art{left:18%;opacity:.62}
+ body[data-page="home"] .pina-featured h2{font-size:1.9rem}
+}
