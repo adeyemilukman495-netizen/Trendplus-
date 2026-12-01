@@ -201,7 +201,7 @@ function card(x,currentUserId){
  const video=document.createElement('video');video.className='short-video';video.src=x.video_url;video.playsInline=true;video.loop=true;video.muted=true;video.preload='metadata';
  const tap=document.createElement('button');tap.className='video-tap';tap.type='button';tap.setAttribute('aria-label','Play video and turn sound on');tap.onclick=async()=>{if(video.muted){video.muted=false;try{await video.play();tap.setAttribute('aria-label','Pause video')}catch(e){video.muted=true;tap.setAttribute('aria-label','Play video')}}else if(video.paused){try{await video.play();tap.setAttribute('aria-label','Pause video')}catch(e){tap.setAttribute('aria-label','Play video')}}else{video.pause();tap.setAttribute('aria-label','Play video')}syncSound()};
  const creator=document.createElement('div');creator.className='short-creator-actions';const creatorLink=document.createElement('a');creatorLink.href='./profile.html?user='+encodeURIComponent(x.author_id);creatorLink.textContent='@'+(x.profiles?.username||x.profiles?.display_name||'member');creator.append(creatorLink);
- const follow=document.createElement('button');follow.className='short-follow';follow.type='button';follow.textContent='＋ Follow';follow.onclick=async()=>{try{const user=await backend.currentUser();if(!user)throw Error('Sign in from Profile to follow creators.');if(user.id===x.author_id)throw Error("You can't follow your own account.");const following=await backend.isFollowing(x.author_id);if(following){await backend.unfollowUser(x.author_id);follow.textContent='＋ Follow'}else{await backend.followUser(x.author_id);follow.textContent='✓ Following'}}catch(e){alert(e.message)}};creator.append(follow);creatorLink.addEventListener('click',e=>{e.preventDefault();showCreator(x)});
+ const follow=document.createElement('button');follow.className='short-follow';follow.type='button';follow.textContent='＋ Follow';(async()=>{try{const me=await backend.currentUser();if(me?.id===x.author_id){follow.textContent='Your profile';follow.disabled=true}else if(me&&await backend.isFollowing(x.author_id)){follow.textContent='✓ Following'}}catch(e){console.warn('Follow state unavailable',e)}})();follow.onclick=async()=>{try{const user=await backend.currentUser();if(!user)throw Error('Sign in from Profile to follow creators.');if(user.id===x.author_id)throw Error("You can't follow your own account.");const following=await backend.isFollowing(x.author_id);if(following){await backend.unfollowUser(x.author_id);follow.textContent='＋ Follow'}else{await backend.followUser(x.author_id);follow.textContent='✓ Following'}}catch(e){alert(e.message)}};creator.append(follow);creatorLink.addEventListener('click',e=>{e.preventDefault();showCreator(x)});
  const actions=document.createElement('div');actions.className='short-actions';
  const like=document.createElement('button');like.className='short-action';like.type='button';const initialLikes=x.like_count||0;like.dataset.count=String(initialLikes);like.innerHTML=(x.liked_by_me?'♥':'♡')+'<small>'+initialLikes+' Likes</small>';if(x.liked_by_me)like.classList.add('is-liked');like.setAttribute('aria-label',(x.liked_by_me?'Unlike':'Like')+' this Short');like.onclick=async()=>{if(like.disabled)return;like.disabled=true;try{const liked=await backend.toggleShortLike(x.id);const count=Math.max(0,Number(like.dataset.count||0)+(liked?1:-1));like.dataset.count=String(count);like.classList.toggle('is-liked',liked);like.innerHTML=(liked?'♥':'♡')+'<small>'+count+' Likes</small>';like.setAttribute('aria-label',(liked?'Unlike':'Like')+' this Short')}catch(e){alert(e.message)}finally{like.disabled=false}};
  const saveShort=document.createElement('button');saveShort.className='short-action short-save-action';saveShort.type='button';saveShort.innerHTML=(x.saved_by_me?'✓':'▣')+'<small>'+(x.saved_by_me?'Saved':'Save')+'</small>';saveShort.classList.toggle('is-saved',!!x.saved_by_me);saveShort.setAttribute('aria-label','Save Short to watchlist');saveShort.onclick=async()=>{saveShort.disabled=true;try{const saved=await backend.toggleShortWatchlist(x.id);saveShort.innerHTML=(saved?'✓':'▣')+'<small>'+(saved?'Saved':'Save')+'</small>';saveShort.classList.toggle('is-saved',saved)}catch(e){alert(e.message)}finally{saveShort.disabled=false}};
@@ -339,6 +339,16 @@ function setMode(mode){
  };
  const back=$('#show-signin');if(back)back.onclick=()=>{message('');setMode('signin')};
 }
+const profileTabs=[...document.querySelectorAll('[data-profile-tab]')];
+profileTabs.forEach(tab=>tab.addEventListener('click',event=>{
+ event.preventDefault();
+ const name=tab.dataset.profileTab;
+ profileTabs.forEach(item=>{const active=item===tab;item.classList.toggle('active',active);item.setAttribute('aria-selected',String(active))});
+ const videos=$('#profile-videos'),activity=$('#profile-activity'),saved=$('#profile-saved-videos');
+ if(videos)videos.hidden=name!=='videos';
+ if(activity)activity.hidden=name!=='activity';
+ if(saved)saved.hidden=name!=='saved';
+}));
 async function refresh(){
  if(!backend?.ready){auth.hidden=false;panel.hidden=true;message(backend?.reason||'TrendPulse could not connect to Supabase. Please try again later.','error');return}
  try{
@@ -376,6 +386,13 @@ async function refresh(){
    if(activityFeed)activityFeed.innerHTML=activityItems.length?activityItems.map(x=>'<article class="activity-item"><span class="activity-dot"></span><div><b>'+esc(x.kind)+'</b><h3>'+esc(x.title)+'</h3><p>'+esc(x.detail).slice(0,180)+'</p><time>'+new Date(x.date).toLocaleString()+'</time></div></article>').join(''):'<div class="empty">Your activity will appear here as you post, review, publish Shorts and save titles.</div>';
    const videoGrid=$('#profile-videos');
    if(videoGrid)videoGrid.innerHTML=myShorts.length?'<div class="tiktok-video-grid">'+myShorts.map(x=>'<a class="tiktok-video-tile" href="./shorts.html#'+encodeURIComponent(x.id)+'"><span class="tiktok-video-play">▶</span><b>'+esc(x.title||'Short film')+'</b></a>').join('')+'</div>':'<div class="tiktok-profile-empty"><b>Your videos will appear here</b><p>Share a Short Film and it will be part of your creator profile.</p><a href="./shorts.html">Go to Shorts</a></div>';
+   const savedGrid=$('#profile-saved-videos');
+   if(savedGrid){
+    try{
+     const savedVideos=await backend.getSavedShortVideos();
+     savedGrid.innerHTML=savedVideos.length?'<div class="tiktok-video-grid">'+savedVideos.map(x=>'<a class="tiktok-video-tile saved-short-tile" href="./shorts.html#'+encodeURIComponent(x.id)+'" aria-label="Open saved Short: '+esc(x.title||'Short film')+'"><span class="tiktok-video-play">▶</span><b>'+esc(x.title||'Short film')+'</b><small>By '+esc(x.profiles?.display_name||x.profiles?.username||'TrendPulse creator')+'</small></a>').join('')+'</div>':'<div class="tiktok-profile-empty"><b>No saved videos yet</b><p>When you save a Short, it will appear here.</p><a href="./shorts.html">Discover Shorts</a></div>';
+    }catch(savedError){savedGrid.innerHTML='<div class="empty">Saved videos could not load. '+esc(savedError.message||'Please try again.')+'</div>'}
+   }
    const uploadList=$('#profile-upload-list');
    if(uploadList){
     uploadList.replaceChildren();
