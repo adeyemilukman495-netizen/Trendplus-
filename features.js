@@ -31,9 +31,29 @@ draw();
 function posts(){
 const root=$('#community-root'),roomList=$('#community-room-list'),chat=$('#community-chat'),welcome=$('#community-welcome');
 const signIn=$('#community-signin'),title=$('#community-room-title'),subtitle=$('#community-room-subtitle'),feed=$('#community-chat-messages'),form=$('#community-message-form'),input=$('#community-message-input'),send=$('#community-send'),back=$('#community-back');
-const searchBox=$('#community-search'),filterButtons=[...document.querySelectorAll('[data-room-filter]')];
-function filterRoomRows(){const q=(searchBox?.value||'').trim().toLowerCase();roomList.querySelectorAll('.wa-room').forEach(row=>{const matchesText=!q||row.dataset.roomName.includes(q)||row.dataset.roomCategory.includes(q);row.hidden=!matchesText;});}
-searchBox?.addEventListener('input',filterRoomRows);filterButtons.forEach(button=>button.addEventListener('click',()=>{filterButtons.forEach(x=>x.classList.toggle('active',x===button));filterRoomRows()}));
+const searchBox=$('#community-search');
+let activeRoomFilter='all';
+function filterRoomRows(){
+ const q=(searchBox?.value||'').trim().toLowerCase();
+ roomList.querySelectorAll('.wa-room').forEach(row=>{
+  const matchesText=!q||row.dataset.roomName.includes(q)||row.dataset.roomCategory.includes(q);
+  const matchesFilter=activeRoomFilter==='all'||(activeRoomFilter==='joined'?row.dataset.member==='true':row.dataset.roomCategory===activeRoomFilter);
+  row.hidden=!(matchesText&&matchesFilter);
+ });
+}
+function renderRoomFilters(rooms){
+ const host=document.querySelector('.wa-filter-chips');if(!host)return;
+ const categories=[...new Set(rooms.map(r=>String(r.category||'General').trim().toLowerCase()).filter(Boolean))].sort();
+ const filters=[['all','All communities'],['joined','Joined'],...categories.map(x=>[x,x.replace(/\b\w/g,ch=>ch.toUpperCase())])];
+ host.replaceChildren();
+ filters.forEach(([value,label])=>{
+  const button=document.createElement('button');button.type='button';button.className='wa-filter-chip'+(activeRoomFilter===value?' active':'');
+  button.dataset.roomFilter=value;button.textContent=label;button.setAttribute('aria-pressed',String(activeRoomFilter===value));
+  button.addEventListener('click',()=>{activeRoomFilter=value;host.querySelectorAll('[data-room-filter]').forEach(x=>{const selected=x.dataset.roomFilter===value;x.classList.toggle('active',selected);x.setAttribute('aria-pressed',String(selected))});filterRoomRows()});
+  host.append(button);
+ });
+}
+searchBox?.addEventListener('input',filterRoomRows);
 let currentUser=null,activeRoom=null,activeChannel=null,typingTimer=null;
 const stamp=value=>new Date(value).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
 function appendMessage(item){
@@ -63,7 +83,7 @@ async function openRoom(room,alreadyMember=false){
   // Subscribe before loading history so messages sent during the initial fetch
   // are not lost between the history request and realtime subscription.
   const result=await backend.subscribeGroupRoom(room.id,{
-   onMessage:async msg=>{try{const rows=await backend.getGroupMessages(room.id);const latest=rows.find(x=>x.id===msg.id);appendMessage(latest||msg)}catch(e){appendMessage(msg)}},
+   onMessage:msg=>{if(activeRoom?.id===roomId)appendMessage(msg)},
    onPresence:count=>$('#community-presence').textContent=count+' online',
    onTyping:payload=>{if(payload.typing){$('#community-typing').textContent='Someone is typing…';clearTimeout(typingTimer);typingTimer=setTimeout(()=>$('#community-typing').textContent='',2200)}}
   });
@@ -78,7 +98,7 @@ async function drawRooms(){
  const rooms=await backend.getGroupRooms();
  let memberships=[];
  if(currentUser){try{memberships=await backend.getGroupRoomMemberships()}catch(error){console.warn('Could not load community memberships:',error)}}
- roomList.replaceChildren();
+ roomList.replaceChildren();renderRoomFilters(rooms);
  if(!rooms.length){const empty=document.createElement('div');empty.className='wa-empty-communities';empty.innerHTML='<strong>No communities yet</strong><p>Be the first to create one and start a conversation.</p>';roomList.append(empty);return}
  rooms.forEach(room=>{
   const member=memberships.includes(room.id),item=document.createElement('button');
@@ -89,6 +109,7 @@ async function drawRooms(){
   item.querySelector('.wa-room-count').textContent=member?((room.group_room_members?.[0]?.count||0)+' members'):'Join';
   item.onclick=()=>openRoom(room,member);roomList.append(item);
  });
+ filterRoomRows();
 }
 form.onsubmit=async e=>{
  e.preventDefault();if(!activeRoom)return;const body=input.value.trim();if(!body)return;
