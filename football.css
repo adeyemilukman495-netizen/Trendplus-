@@ -6,8 +6,3 @@
 .gender-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:4px;background:#0b0e14;border:1px solid var(--line);border-radius:13px}
 .gender-tab{border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .gender-tab.active{background:#25303b;color:#fff;box-shadow:inset 0 0 0 1px #25f4ee55}
-.broadcast-card{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(280px,1.2fr);gap:20px;align-items:center;margin:18px 0 24px;padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#151923,#10131a)}
-.broadcast-card h2{margin:0 0 8px;font-size:23px}.broadcast-card p:not(.eyebrow){color:var(--muted);font-size:13px;margin:0;max-width:460px}
-.broadcast-screen{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;padding:18px;border:1px dashed #3a4654;border-radius:13px;background:radial-gradient(ellipse at center,#1c2932,#090b10 75%)}
-.broadcast-screen>span{font-size:32px}.broadcast-screen strong{font-size:14px}.broadcast-screen small{max-width:340px;color:var(--muted);font-size:11px}
-@media(max-width:760px){.gender-tabs{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.gender-tab{padding:9px 5px;font-size:12px}.broadcast-card{grid-template-columns:1fr;gap:14px}.broadcast-screen{min-height:130px}}
