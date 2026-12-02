@@ -20,14 +20,15 @@ async function boot(){
 }
 async function refresh(){
  const db=client();
- const [{data:entries,error:e1},{data:services,error:e2},{data:analytics,error:e3},{data:growth,error:e5},{data:rights,error:e4}]=await Promise.all([
+ const [{data:entries,error:e1},{data:services,error:e2},{data:analytics,error:e3},{data:growth,error:e5},{data:rights,error:e4},{data:engagement,error:e6}]=await Promise.all([
   db.from('admin_finance_entries').select('*').order('entry_date',{ascending:false}).limit(300),
   db.from('admin_services').select('*').order('updated_at',{ascending:false}),
   db.rpc('get_trendpulse_analytics'),
   db.rpc('get_trendpulse_growth_analytics'),
-  db.from('admin_media_rights').select('*').order('updated_at',{ascending:false}).limit(200)
+  db.from('admin_media_rights').select('*').order('updated_at',{ascending:false}).limit(200),
+  db.rpc('get_trendpulse_engagement_analytics')
  ]);
- if(e1)throw e1;if(e2)throw e2;if(e3)throw e3;if(e5)throw e5;
+ if(e1)throw e1;if(e2)throw e2;if(e3)throw e3;if(e5)throw e5;if(e6)throw e6;
  const totals={income:0,expense:0,ads:0,tools:0,points:0};
  for(const x of entries){const amount=Number(x.amount)||0;if(x.entry_type==='income'){totals.income+=amount;if(x.source in totals)totals[x.source]+=amount}else totals.expense+=amount}
  // Totals are separated by currency; show a total only when the ledger uses one currency.
@@ -52,6 +53,9 @@ async function refresh(){
  $('#growth-community-posts').textContent=number(growth.community_posts_30d);
  $('#growth-community-messages').textContent=number(growth.community_messages_30d);
  $('#growth-community-comments').textContent=number(growth.community_comments_30d);
+ const eventLabels={short_view:'Shorts watched',short_like:'Shorts liked',short_comment:'Shorts comments',community_create:'Communities created',community_post:'Community posts',community_comment:'Community comments',community_message:'Community messages',message_sent:'Private messages sent',battle_vote:'Trend Battle votes',challenge_answer:'Daily Challenge answers',challenge_complete:'Daily Challenges completed'};
+ const recentEvents=engagement?.last_30_days||{},allEvents=engagement?.all_time||{};
+ $('#growth-event-actions').innerHTML=Object.entries(eventLabels).map(([key,label])=>'<tr><td>'+label+'</td><td>'+number(recentEvents[key])+'</td><td>'+number(allEvents[key])+'</td></tr>').join('');
  $('#growth-updated').textContent='Updated '+new Date().toLocaleTimeString();
  const daily=growth.daily_engagement||[], dailyMax=Math.max(1,...daily.map(x=>Number(x.views)||0));
  $('#growth-daily').innerHTML=daily.map(x=>{const h=Math.max(2,Math.round((Number(x.views)||0)/dailyMax*100));return '<div class="growth-day" title="'+esc(x.date)+': '+number(x.views)+' views, '+number(x.visitors)+' visitors, '+number(x.active_users)+' active accounts"><i style="height:'+h+'%"></i><small>'+esc(x.date.slice(5))+'</small></div>'}).join('');
