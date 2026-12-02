@@ -743,21 +743,31 @@
       const authorIds = [...new Set(rows.map(x => x.author_id).filter(Boolean))];
       let liked = new Set(), saved = new Set(), following = new Set();
       if (user && shortIds.length) {
-        const { data: mine, error: likeError } = await client.from('short_likes')
-          .select('short_id').eq('user_id', user.id).in('short_id', shortIds);
-        if (likeError) throw likeError;
-        liked = new Set((mine || []).map(x => x.short_id));
-
-        const { data: mineSaved, error: savedError } = await client.from('short_watchlist')
-          .select('short_id').eq('user_id', user.id).in('short_id', shortIds);
-        if (savedError) throw savedError;
-        saved = new Set((mineSaved || []).map(x => x.short_id));
-
+        try {
+          const { data: mine, error: likeError } = await client.from('short_likes')
+            .select('short_id').eq('user_id', user.id).in('short_id', shortIds);
+          if (likeError) throw likeError;
+          liked = new Set((mine || []).map(x => x.short_id));
+        } catch (likeError) {
+          console.warn('Personal Short likes could not be loaded:', likeError);
+        }
+        try {
+          const { data: mineSaved, error: savedError } = await client.from('short_watchlist')
+            .select('short_id').eq('user_id', user.id).in('short_id', shortIds);
+          if (savedError) throw savedError;
+          saved = new Set((mineSaved || []).map(x => x.short_id));
+        } catch (savedError) {
+          console.warn('Saved Shorts state could not be loaded:', savedError);
+        }
         if (authorIds.length) {
-          const { data: followedRows, error: followError } = await client.from('follows')
-            .select('followed_id').eq('follower_id', user.id).in('followed_id', authorIds);
-          if (followError) throw followError;
-          following = new Set((followedRows || []).map(x => x.followed_id));
+          try {
+            const { data: followedRows, error: followError } = await client.from('follows')
+              .select('followed_id').eq('follower_id', user.id).in('followed_id', authorIds);
+            if (followError) throw followError;
+            following = new Set((followedRows || []).map(x => x.followed_id));
+          } catch (followError) {
+            console.warn('Shorts following state could not be loaded:', followError);
+          }
         }
       }
       const playable = await Promise.all(rows.map(async x => {
