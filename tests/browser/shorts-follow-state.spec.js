@@ -52,18 +52,20 @@ test('Shorts feed batches follow state and uses it without per-card auth lookups
   expect(initialCalls.currentUser).toBe(1);
   expect(initialCalls.followsReads).toBe(1);
 
-  await page.locator('[data-short-feed="following"]').click();
-  await expect(page.locator('.short-slide')).toHaveCount(1);
-  await expect(page.locator('.short-slide').first()).toContainText('New creator clip');
-  await page.locator('[data-short-feed="foryou"]').click();
-  await expect(page.locator('.short-slide')).toHaveCount(2);
-
   const firstCard = page.locator('.short-slide').nth(0);
+  await firstCard.scrollIntoViewIfNeeded();
   await firstCard.locator('.short-follow').click();
   await expect(firstCard.locator('.short-follow')).toHaveText('✓ Following');
   const afterFollow = await page.evaluate(() => window.__shortCalls);
   expect(afterFollow.followsWrites).toHaveLength(1);
   expect(afterFollow.followsWrites[0].followed_id).toBe('creator-2');
+
+  await page.locator('[data-short-feed="following"]').click();
+  await expect(page.locator('.short-slide')).toHaveCount(1);
+  await expect(page.locator('.short-slide').first()).toContainText('New creator clip');
+  await page.locator('[data-short-feed="foryou"]').click();
+  await expect(page.locator('.short-slide')).toHaveCount(2);
+  await firstCard.scrollIntoViewIfNeeded();
 
   await firstCard.locator('.short-action').first().click();
   await expect(firstCard.locator('.short-action').first()).toContainText('5 Likes');
