@@ -5,7 +5,7 @@ const file=(location.pathname.split('/').pop()||'index.html').toLowerCase();
 const page=file.replace(/\.html?$/,'');
 const active={
  'index':'home','':'home','discover':'discover','shorts':'shorts','community':'community',
- 'messages':'community','members':'community','earn':'earn','points':'earn','challenge':'earn','leaderboard':'earn',
+ 'messages':'community','members':'community','football':'football','earn':'profile','points':'profile','challenge':'profile','leaderboard':'profile',
  'profile':'profile','watchlist':'profile','reviews':'profile',
  'trending':'discover','rising':'discover','battles':'discover','history':'discover','catalog':'discover',
  'movies':'discover','tv-series':'discover','anime':'discover','k-drama':'discover','c-drama':'discover','j-drama':'discover',
@@ -17,8 +17,8 @@ const items=[
  ['discover','⌕','Discover','./discover.html'],
  ['shorts','▣','Shorts','./shorts.html'],
  ['community','◎','Community','./community.html'],
- ['earn','✦','Earn','./earn.html'],
- ['profile','◉','Profile','./profile.html']
+ ['profile','◉','Profile','./profile.html'],
+ ['football','⚽','Football','./football.html']
 ];
 const nav=document.createElement('nav');
 nav.className='tp-bottom-nav';
@@ -68,7 +68,7 @@ function addMore(nav,asList){
   ['./trending.html','Trending'],['./rising.html','Rising'],['./battles.html','Battles'],
   ['./challenge.html','Daily Duel'],['./history.html','Trend History'],['./catalog.html','Explore catalogue'],
   ['./watchlist.html','Watchlist'],['./reviews.html','Reviews'],['./messages.html','Messages'],
-  ['./members.html','Members'],['./earn.html','Earn'],['./profile.html','Profile']
+  ['./members.html','Members'],['./football.html','Football'],['./profile.html','Profile']
  ];
  extras.forEach(([href,label])=>menu.append(makeLink(href,label)));
  more.append(menu);
