@@ -67,6 +67,7 @@ test('Shorts feed batches follow state and uses it without per-card auth lookups
   expect(afterFollow.followsWrites[0].followed_id).toBe('creator-3');
 
   const firstCard = page.locator('.short-slide').nth(0);
+  await firstCard.scrollIntoViewIfNeeded();
   await firstCard.locator('.short-action').first().click();
   await expect(firstCard.locator('.short-action').first()).toContainText('5 Likes');
   await firstCard.locator('.short-save-action').click();
