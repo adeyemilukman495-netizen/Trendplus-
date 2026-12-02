@@ -17,8 +17,8 @@ const items=[
  ['discover','🔍','Discover','./discover.html'],
  ['shorts','▶️','Shorts','./shorts.html'],
  ['community','👥','Community','./community.html'],
- ['profile','👤','Profile','./profile.html'],
- ['football','⚽','Football','./football.html']
+ ['football','⚽','Football','./football.html'],
+ ['profile','👤','Profile','./profile.html']
 ];
 const nav=document.createElement('nav');
 nav.className='tp-bottom-nav';
@@ -78,7 +78,7 @@ function addMore(nav,asList){
 const legacyNav=document.querySelector('header.top nav');
 if(legacyNav&&!legacyNav.querySelector('.nav-more')&&legacyNav.querySelector('ul')){
  const ul=legacyNav.querySelector('ul');ul.replaceChildren();
- const entries=[['./','Home'],['./discover.html','Discover'],['./trending.html','Trending'],['./community.html','Community']];
+ const entries=[['./','Home'],['./discover.html','Discover'],['./shorts.html','Shorts'],['./community.html','Community']];
  entries.forEach(([href,label])=>{const li=document.createElement('li');li.append(makeLink(href,label));ul.append(li);});
  addMore(legacyNav,true);
 }
