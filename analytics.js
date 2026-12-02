@@ -16,6 +16,25 @@
  try{const last=Number(sessionStorage.getItem(dedupe)||0);if(Date.now()-last<30000)shouldSendPageView=false}catch(e){}
  const referrer=(()=>{try{return document.referrer?new URL(document.referrer).hostname.slice(0,255):null}catch(e){return null}})();
  const client=window.TPBackend?.client||window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ // Record one privacy-safe landing touch per browser session for campaign/referral attribution.
+ // Only allowlisted UTM values and the referral code are stored; no full query string or IP.
+ try{
+  const params=new URLSearchParams(location.search);
+  const clean=value=>{const v=String(value||'').trim().toLowerCase();return /^[a-z0-9_.-]{1,100}$/.test(v)?v:null};
+  const referral=String(params.get('ref')||'').trim().toUpperCase();
+  const refCode=/^[A-Z0-9]{6,12}$/.test(referral)?referral:null;
+  const device=/iPad|Tablet/i.test(navigator.userAgent)?'tablet':/Mobi|Android/i.test(navigator.userAgent)?'mobile':/Windows|Macintosh|Linux/i.test(navigator.userAgent)?'desktop':'unknown';
+  const landingPath=(location.pathname||'/').slice(0,300);
+  if(params.has('utm_source')||params.has('utm_campaign')||refCode||document.referrer){
+   client.rpc('record_growth_landing_touch',{
+    p_visitor_id:visitor,p_session_id:session,p_landing_path:landingPath,
+    p_referrer_host:referrer,p_utm_source:clean(params.get('utm_source')),
+    p_utm_medium:clean(params.get('utm_medium')),p_utm_campaign:clean(params.get('utm_campaign')),
+    p_referral_code:refCode,p_device_type:device
+   }).then(({error})=>{if(error)console.warn('Growth attribution not recorded:',error.message)});
+  }
+ }catch(error){console.warn('Growth attribution skipped:',error?.message||error)}
+
  // PostHog configuration is stored separately from source code in a read-only
  // public config row. The project token is a browser ingestion key, not a secret.
  let posthogReady=false,identifiedUserId=null;const pendingPostHogEvents=[];
