@@ -522,8 +522,22 @@ $('#profile-share').onclick=async()=>{const url=location.href.split('?')[0];try{
 async function catalog(){
  const form=$('#search-form'),root=$('#content'),status=$('#status');
  if(!form||!root||!status)return;
+ const quickPicks=document.querySelectorAll('[data-discover-query]');
+ quickPicks.forEach(button=>button.addEventListener('click',()=>{
+  const query=$('#query'),kind=$('#kind');
+  if(!query||!kind)return;
+  query.value=button.dataset.discoverQuery||'';
+  const wanted=button.dataset.discoverKind||'';
+  const option=Array.from(kind.options).find(item=>item.value===wanted||item.text===wanted);
+  if(option)kind.value=option.value;
+  form.requestSubmit();
+ }));
+ const params=new URLSearchParams(location.search);
+ const presetQuery=params.get('q');
+ if(presetQuery&&$('#query'))$('#query').value=presetQuery;
  const selectedKind=new URLSearchParams(location.search).get('kind');
  if(selectedKind&&$('#kind')&&Array.from($('#kind').options).some(option=>option.value===selectedKind||option.text===selectedKind))$('#kind').value=selectedKind;
+ if(presetQuery&&$('#query'))setTimeout(()=>form.requestSubmit(),0);
  const filmKinds=['Movies','Hollywood Movies','Bollywood Movies','International Movies','Nollywood','Animation'];
  const dramaFilters={
   'K-Drama':{languages:['Korean'],countries:['KR']},
