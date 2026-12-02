@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TrendPulse homepage feed test</title></head>
+<body>
+  <div id="tp-daily-drop"></div>
+  <div id="tp-nigeria-trends"></div>
+  <div id="tp-nigeria-entertainment"></div>
+  <div id="tp-home-shorts-list"></div>
+  <div id="tp-creator-spotlight"></div>
+  <div id="tp-weekly-battle"></div>
+  <div id="tp-weekly-missions"></div>
+  <div id="tp-badges"></div>
+  <script>
+    window.TRENDPULSE_SUPABASE_URL = 'https://example.supabase.co';
+    window.TRENDPULSE_SUPABASE_PUBLISHABLE_KEY = 'test-publishable-key';
+    window.__tpCalls = [];
+    const sample = [
+      {id:'short-1',title:'First short',caption:'',thumbnail_url:'',author_id:'creator-1',created_at:'2026-12-02T00:00:00Z',profiles:{display_name:'Creator One',username:'creator1'},short_likes:[{count:8}]},
+      {id:'short-2',title:'Second short',caption:'',thumbnail_url:'',author_id:'creator-2',created_at:'2026-12-01T00:00:00Z',profiles:{display_name:'Creator Two',username:'creator2'},short_likes:[{count:3}]}
+    ];
+    window.supabase = {
+      createClient: () => ({
+        auth: { getUser: async () => window.__tpAuthFails
+          ? {data:{user:null},error:new Error('Temporary auth lookup failure')}
+          : {data:{user:null},error:null} },
+        from: table => {
+          const query = { selection:'', select(columns){this.selection=columns;window.__tpCalls.push({table,selection:columns});return this;},
+            eq(){return this;}, order(){return this;},
+            limit(){return Promise.resolve({data:table==='shorts'&&this.selection.includes('short_likes(count)')?sample:[],error:null});},
+            maybeSingle(){return Promise.resolve({data:null,error:null});}
+          };
+          return query;
+        },
+        rpc: async () => ({data:null,error:new Error('No authenticated weekly battle')})
+      })
+    };
+    window.__tpAuthFails = new URLSearchParams(location.search).has('auth-fails');
+  </script>
+  <script src="/home-engagement.js"></script>
+</body>
+</html>
