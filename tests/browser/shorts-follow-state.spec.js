@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 test.use({ viewport: { width: 390, height: 844 } });
 
 test('Shorts feed batches follow state and uses it without per-card auth lookups', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.route('**/supabase-js@2*', route => route.fulfill({
     contentType: 'application/javascript',
     body: `
@@ -61,6 +62,9 @@ test('Shorts feed batches follow state and uses it without per-card auth lookups
   await firstCard.locator('.short-follow').click();
   await expect(firstCard.locator('.short-follow')).toHaveText('✓ Following');
 
+  const layoutDebug = await page.evaluate(() => { const rect = el => {const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {x:r.x,y:r.y,width:r.width,height:r.height,display:s.display,visibility:s.visibility,zIndex:s.zIndex,bottom:s.bottom}};return {viewport:{w:innerWidth,h:innerHeight},app:rect(document.querySelector('.shorts-app')),feed:rect(document.querySelector('#content')),slide:rect(document.querySelector('.short-slide')),actions:rect(document.querySelector('.short-actions')),like:rect(document.querySelector('.short-action')),topbar:rect(document.querySelector('.shorts-topbar')),switch:rect(document.querySelector('.shorts-feed-switch')),dock:rect(document.querySelector('.shorts-bottom'))}; });
+  console.log('SHORTS LAYOUT DEBUG', JSON.stringify(layoutDebug));
+  await expect(firstCard.locator('.short-action').first()).toBeVisible();
   await firstCard.locator('.short-action').first().click();
   await expect(firstCard.locator('.short-action').first()).toContainText('5 Likes');
   await firstCard.locator('.short-save-action').click();
