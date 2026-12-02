@@ -1,5 +1,56 @@
 {
   "source": "Google Trends RSS · Nigeria",
-  "updated_at": null,
-  "items": []
+  "updated_at": "2026-12-02T02:38:20.597Z",
+  "items": [
+    {
+      "title": "fordham rams vs boston university terriers",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=fordham%20rams%20vs%20boston%20university%20terriers"
+    },
+    {
+      "title": "warren buffett",
+      "traffic": "5000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=warren%20buffett"
+    },
+    {
+      "title": "theodosia okoh",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=theodosia%20okoh"
+    },
+    {
+      "title": "chelsea fc news",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=chelsea%20fc%20news"
+    },
+    {
+      "title": "borussia mönchengladbach",
+      "traffic": "500+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=borussia%20m%C3%B6nchengladbach"
+    },
+    {
+      "title": "noah codjo-evora",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=noah%20codjo-evora"
+    },
+    {
+      "title": "europa vs rayo",
+      "traffic": "2000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=europa%20vs%20rayo"
+    },
+    {
+      "title": "fc cartagena vs elche",
+      "traffic": "1000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=fc%20cartagena%20vs%20elche"
+    },
+    {
+      "title": "numancia vs athletic",
+      "traffic": "1000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=numancia%20vs%20athletic"
+    },
+    {
+      "title": "extremadura vs betis",
+      "traffic": "5000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=extremadura%20vs%20betis"
+    }
+  ]
 }
