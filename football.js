@@ -15,9 +15,17 @@
    return body.response||[];
  }
  const safe = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function isWomensMatch(m) {
+  const league=String(m.league?.name||"");
+  return /women|womens|female|femen[ií]|feminin|ladies|girls|\\bwsl\\b|\\bnwsl\\b|liga f|serie a fem|bundesliga women|uwcl/i.test(league);
+ }
+ function visibleMatches() {
+  return matches.filter(m=>gender==="all"||(gender==="women"?isWomensMatch(m):!isWomensMatch(m)));
+ }
  function renderFixtures() {
-  $("match-count").textContent=matches.length+" matches";
-  $("fixtures").innerHTML=matches.length?matches.map(m=>{const f=m.fixture||{},t=m.teams||{},g=m.goals||{},league=m.league||{};const live=["1H","HT","2H","ET","P","LIVE"].includes(f.status?.short);return '<button class="fixture '+(selected===f.id?'selected':'')+'" data-id="'+f.id+'"><div class="fixture-top"><span>'+safe(league.name)+' · '+safe(league.country)+'</span><span>'+(live?'● LIVE · ':'')+safe(f.status?.long||f.status?.short||"Scheduled")+' '+safe(f.status?.elapsed?f.status.elapsed+"'":"")+'</span></div><div class="teams"><span class="team"><img src="'+safe(t.home?.logo)+'" alt=""><span class="team-name">'+safe(t.home?.name)+'</span></span><span class="score">'+(g.home??"-")+' : '+(g.away??"-")+'</span><span class="team away"><span class="team-name">'+safe(t.away?.name)+'</span><img src="'+safe(t.away?.logo)+'" alt=""></span></div></button>'}).join(""):'<div class="empty">No matches found for this selection.</div>';
+  const shown=visibleMatches();
+  $("match-count").textContent=shown.length+" matches";
+  $("fixtures").innerHTML=shown.length?shown.map(m=>{const f=m.fixture||{},t=m.teams||{},g=m.goals||{},league=m.league||{};const live=["1H","HT","2H","ET","P","LIVE"].includes(f.status?.short);return '<button class="fixture '+(selected===f.id?'selected':'')+'" data-id="'+f.id+'"><div class="fixture-top"><span>'+safe(league.name)+' · '+safe(league.country)+'</span><span>'+(live?'● LIVE · ':'')+safe(f.status?.long||f.status?.short||"Scheduled")+' '+safe(f.status?.elapsed?f.status.elapsed+"'":"")+'</span></div><div class="teams"><span class="team"><img src="'+safe(t.home?.logo)+'" alt=""><span class="team-name">'+safe(t.home?.name)+'</span></span><span class="score">'+(g.home??"-")+' : '+(g.away??"-")+'</span><span class="team away"><span class="team-name">'+safe(t.away?.name)+'</span><img src="'+safe(t.away?.logo)+'" alt=""></span></div></button>'}).join(""):'<div class="empty">No matches found for this selection.</div>';
   document.querySelectorAll(".fixture").forEach(b=>b.addEventListener("click",()=>loadEvents(Number(b.dataset.id))));
  }
  async function loadEvents(id) {
@@ -32,7 +40,8 @@
   try {const data=view==="live"?await api("fixtures",{live:"all"}):await api("fixtures",{date:$("match-date").value,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone});matches=data;renderFixtures();status("Updated just now · Match data provided by API-Football.");}
   catch(err){matches=[];renderFixtures();status(err.message+" Check that API_FOOTBALL_KEY is configured in Supabase.",true);}
  }
- document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));view=b.dataset.view;if(view==="date"&&!$("match-date").value)$("match-date").value=localDate;load()}));\n document.querySelectorAll(".gender-tab").forEach(b=>b.addEventListener("click",()=>{gender=b.dataset.gender;document.querySelectorAll(".gender-tab").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});renderFixtures();}));
+ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));view=b.dataset.view;if(view==="date"&&!$("match-date").value)$("match-date").value=localDate;load()}));
+ document.querySelectorAll(".gender-tab").forEach(b=>b.addEventListener("click",()=>{gender=b.dataset.gender;document.querySelectorAll(".gender-tab").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});renderFixtures();}));
  $("match-date").addEventListener("change",()=>{if(view!=="live"){view="date";document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.view==="date"));load()}});
  $("refresh").addEventListener("click",load);
  load();
