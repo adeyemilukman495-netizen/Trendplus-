@@ -183,7 +183,7 @@
         .select('id,name,slug,description,category,created_at,updated_at,created_by,group_room_members(count)')
         .eq('id',roomId).single();
       if(roomError)throw roomError;
-      window.TPAnalytics?.capture?.('community_created',{room_id:room.id,category:room.category||category});
+      window.TPAnalytics?.trackAction?.('community_create');
       return room;
     },
     getGroupRoomMemberships: async () => {
@@ -283,6 +283,7 @@
         media_url: values.media_url || null,
       }).select().single();
       if (error) throw error;
+      window.TPAnalytics?.trackAction?.('community_post');
       return data;
     },
     getComments: async postId => {
@@ -302,6 +303,7 @@
         content: String(content || '').trim().slice(0, 1000),
       }).select().single();
       if (error) throw error;
+      window.TPAnalytics?.trackAction?.('community_comment');
       return data;
     },
     toggleLike: async postId => {
@@ -533,6 +535,7 @@
       }).select().single();
       if (error) throw error;
       await client.from('conversations').update({ updated_at: new Date().toISOString() }).eq('id', conversationId);
+      window.TPAnalytics?.trackAction?.('message_sent');
       return data;
     },
     markMessageRead: async messageId => {
@@ -683,6 +686,7 @@
       const { data, error } = await client.from('short_comments')
         .insert({ short_id: shortId, author_id: user.id, content: body }).select().single();
       if (error) throw error;
+      window.TPAnalytics?.trackAction?.('short_comment');
       return data;
     },
     toggleShortLike: async shortId => {
@@ -698,7 +702,7 @@
       }
       const { error } = await client.from('short_likes').insert({ short_id: shortId, user_id: user.id });
       if (error) throw error;
-      window.TPAnalytics?.capture?.('short_liked',{short_id:shortId});
+      window.TPAnalytics?.trackAction?.('short_like');
       return true;
     },
     updateShortSettings: async (shortId, visibility, allowComments, allowDownload) => {
@@ -849,6 +853,7 @@
       const user = await requireUser();
       const { error } = await client.from('battle_votes').insert({ battle_id: battleId, user_id: user.id, choice });
       if (error) throw error;
+      window.TPAnalytics?.trackAction?.('battle_vote');
     },
     reportContent: async values => {
       const user = await requireUser();
