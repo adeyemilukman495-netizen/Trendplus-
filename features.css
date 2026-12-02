@@ -894,3 +894,17 @@ body[data-feature="profile"] .tiktok-profile-tabs{grid-template-columns:repeat(4
 body[data-feature="profile"] #profile-saved-videos{display:block;min-height:150px;text-align:left;padding:12px 0}
 body[data-feature="profile"] #profile-saved-videos[hidden],body[data-feature="profile"] #profile-videos[hidden],body[data-feature="profile"] #profile-activity[hidden]{display:none!important}
 body[data-feature="profile"] .saved-short-tile small{display:block;font-size:11px;color:#b7b7c2;margin-top:5px}
+
+
+/* Keep Shorts feed controls above the full-screen scrolling video layer. */
+body[data-feature="shorts"] .shorts-feed-switch{
+ position:absolute!important;top:64px!important;left:0!important;right:0!important;
+ z-index:30!important;display:flex!important;visibility:visible!important;opacity:1!important;
+ pointer-events:auto!important;
+}
+body[data-feature="shorts"] .shorts-feed-hint{
+ position:absolute!important;top:108px!important;left:0!important;right:0!important;
+ z-index:29!important;display:block!important;visibility:visible!important;opacity:1!important;
+ pointer-events:none!important;
+}
+body[data-feature="shorts"] .shorts-create{top:148px!important}
