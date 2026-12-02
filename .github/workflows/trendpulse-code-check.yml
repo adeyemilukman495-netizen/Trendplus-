@@ -28,10 +28,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check JavaScript syntax
+      - name: Check all first-party JavaScript syntax
         run: |
           set -euo pipefail
-          node --check features.js
-          node --check backend-client.js
-          node --check members.js
-          echo "JavaScript syntax checks passed."
+          mapfile -d '' scripts < <(find . -type f -name '*.js' -not -path './.git/*' -not -path './node_modules/*' -not -path './.github/*' -print0)
+          if [ ${#scripts[@]} -eq 0 ]; then
+            echo "No JavaScript files found" >&2
+            exit 1
+          fi
+          for script in "${scripts[@]}"; do
+            echo "Checking ${script}"
+            node --check "$script"
+          done
+          echo "Checked ${#scripts[@]} JavaScript files successfully."
