@@ -18,13 +18,13 @@ let records=[];
 function cacheRead(){try{const x=JSON.parse(localStorage.getItem(cacheKey)||"null");if(x&&Array.isArray(x.data)&&x.data.some(t=>Number(t.views)>0))return {data:x.data,age:Date.now()-Number(x.time||0)};}catch(e){}return null;}
 async function loadOne(t){
  // Wikimedia's Analytics API expects the agent value "all-agents", not "all".
- // Identify the browser client as recommended by Wikimedia for browser-based requests.
+ // Use only CORS-safelisted request headers so browsers do not send a failing preflight request.
  const url=cfg.api+"/en.wikipedia/all-access/all-agents/"+encodeURIComponent(t.article)+"/daily/"+dateA+"/"+dateB;
  let res;
  for(let attempt=0;attempt<4;attempt++){
    const controller=new AbortController();
    const timer=setTimeout(()=>controller.abort(),12000);
-   try{res=await fetch(url,{headers:{Accept:"application/json","Api-User-Agent":"TrendPulse/1.0 (https://adeyemilukman495-netizen.github.io/Trendplus-/)"},signal:controller.signal});}
+   try{res=await fetch(url,{headers:{Accept:"application/json"},signal:controller.signal});}
    finally{clearTimeout(timer)}
    if(res.status===404)return {...t,views:0,previous:0,avg:0,growth:0,series:[],noData:true};
    if(res.status!==429&&res.status!==503)break;
