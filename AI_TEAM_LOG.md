@@ -109,3 +109,18 @@ Review was static only. No live database, browser, upload, or workflow execution
 - **Static tests:** backend-client.js and features.js parse successfully with JavaScript syntax checks; static assertions confirmed private upload, signed playback, persisted settings, migration policy, and PR workflow triggers.
 - **Not tested:** Live Supabase SQL execution, Storage policy behaviour, email signup/confirmation, Google OAuth callback, password reset, profile save against the live database, and real device video playback. Do not mark these as passed until run.
 - **No production changes:** No migration was executed, no Supabase secrets/settings were accessed, no production files were modified, and no user data was changed.
+
+## Reliability, homepage performance, and database policy hardening — 2026-12-02
+
+- **Status:** Implemented on `fix/home-engagement-resilience-dec-2026`; PR #138 is awaiting final CI and merge.
+- **Homepage reliability:** Public Shorts, creator spotlight, and battle loading now starts independently of the signed-in account lookup. A temporary Auth lookup failure no longer prevents public discovery modules from loading.
+- **Homepage performance:** Popular Shorts now retrieve nested `short_likes(count)` in the Shorts query instead of issuing one additional count request per Short.
+- **Database policy cleanup:** Applied and recorded migrations `20261202002508` and `20261202002528`. Reviews and Shorts retain their existing row ownership and visibility rules, but overlapping permissive SELECT policies were removed by splitting write policies from public read policies. Supabase's multiple-permissive-policy warning is now clear.
+- **Growth attribution hardening:** Applied and recorded migration `20261202002636`. The current public landing-attribution RPC now uses an empty search path, validates input, respects DNT and Global Privacy Control signals, and caps writes at 20 per pseudonymous visitor per day. The unused legacy RPC is no longer executable by browser roles.
+- **Database verification:** Confirmed RLS is enabled on every public table. Verified the new attribution RPC rejects a DNT request and an invalid path. Re-ran Supabase issues after the migrations.
+- **Remaining Supabase findings:** Leaked-password protection is still disabled and must be enabled in Supabase Auth settings by an authorised project owner. The remaining SECURITY DEFINER findings are retained only for RPCs that require privileged reads/writes; their grants and function bodies require individual review rather than blanket revocation. Forty-one unused-index notices are informational and were not dropped.
+- **Migration safety:** The current production migration ledger does not fully match the historical migration filenames in the repository. This is documented in `supabase/README.md`; do not run `supabase db push` until the full history is reconciled.
+- **CI:** Expanded JavaScript syntax checking to all first-party JS files, added Playwright browser regression coverage, and pinned the browser-test job to Ubuntu 24.04 because Playwright 1.56.1 does not support the newer Ubuntu 26.04 runner.
+- **Browser tests:** Daily Duel account/guest flows and homepage feed regression tests passed on the PR branch. A 390px homepage viewport test is being added and must pass before merge.
+- **External deployment status:** The Cloudflare Workers GitHub App continues to report a failed build for its separate `trendpulse` Worker integration. The changed files do not include Worker source/config; Worker module syntax checks pass. This is not counted as a successful Cloudflare deployment.
+- **No destructive data operations:** No tables, user rows, or media were deleted. No schema reset or storage migration was run.
