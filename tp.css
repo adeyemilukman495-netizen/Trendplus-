@@ -610,3 +610,7 @@ body .pulse-tile h3{font-size:1.05rem!important}
 @media(max-width:760px){
  body .btn,body .btn.small,body .chip{min-height:44px}
 }
+
+/* Trending-page rank and week-over-week movement */
+body[data-page="trending"] .tp-rank-movement{display:inline-flex;align-items:center;margin:0 0 .65rem;padding:.3rem .55rem;border:1px solid #343a45;border-radius:999px;background:#171b22;color:#b9f23d;font-size:.76rem;font-weight:800;letter-spacing:.01em}
+body[data-page="trending"] .card .badge{display:inline-flex;margin-top:.35rem}
