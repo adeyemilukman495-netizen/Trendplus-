@@ -63,7 +63,7 @@ function refreshContent(){
  document.querySelectorAll('[data-tp-smarttext]').forEach(node=>{
   if(!node.dataset.tpSmartOriginal)node.dataset.tpSmartOriginal=node.textContent||'';
   const rewritten=rewrite(node.dataset.tpSmartOriginal);
-  if(rewritten)node.textContent=rewritten;
+  if(rewritten&&node.textContent!==rewritten)node.textContent=rewritten;
  });
 }
 function init(){
