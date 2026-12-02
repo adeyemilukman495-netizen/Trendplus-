@@ -4,7 +4,7 @@ test('Shorts feed batches follow state and uses it without per-card auth lookups
   await page.route('**/supabase-js@2*', route => route.fulfill({
     contentType: 'application/javascript',
     body: `
-      window.__shortCalls = { currentUser: 0, followsReads: 0, followsWrites: [] };
+      window.__shortCalls = { currentUser: 0, followsReads: 0, followsWrites: [], writes: [] };
       const sample = [
         {id:'short-1',title:'Following creator clip',caption:'',category:'Anime',author_id:'creator-2',created_at:'2026-12-02T00:00:00Z',video_url:'https://example.test/one.mp4',visibility:'public',allow_comments:true,allow_download:true,profiles:{display_name:'Creator Two',username:'creator2',bio:'Anime fan'},short_likes:[{count:4}]},
         {id:'short-2',title:'New creator clip',caption:'',category:'Movies',author_id:'creator-3',created_at:'2026-12-01T00:00:00Z',video_url:'https://example.test/two.mp4',visibility:'public',allow_comments:true,allow_download:true,profiles:{display_name:'Creator Three',username:'creator3',bio:'Film fan'},short_likes:[{count:1}]}
@@ -21,7 +21,7 @@ test('Shorts feed batches follow state and uses it without per-card auth lookups
           eq(){return this;}, in(){return this;}, order(){return this;},
           limit(){return Promise.resolve(result(table,this.selection));},
           maybeSingle(){return Promise.resolve({data:null,error:null});},
-          insert(payload){if(table==='follows')window.__shortCalls.followsWrites.push(payload);return Promise.resolve({error:null});},
+          insert(payload){window.__shortCalls.writes.push({table,payload});if(table==='follows')window.__shortCalls.followsWrites.push(payload);return Promise.resolve({error:null});},
           delete(){return this;}, update(){return this;},
           then(resolve,reject){return Promise.resolve(result(table,this.selection)).then(resolve,reject);}
         };
@@ -57,4 +57,13 @@ test('Shorts feed batches follow state and uses it without per-card auth lookups
   const afterFollow = await page.evaluate(() => window.__shortCalls);
   expect(afterFollow.followsWrites).toHaveLength(1);
   expect(afterFollow.followsWrites[0].followed_id).toBe('creator-3');
+
+  const firstCard = page.locator('.short-slide').nth(0);
+  await firstCard.locator('.short-action').first().click();
+  await expect(firstCard.locator('.short-action').first()).toContainText('5 Likes');
+  await firstCard.locator('.short-save-action').click();
+  await expect(firstCard.locator('.short-save-action')).toContainText('Saved');
+  const writes = await page.evaluate(() => window.__shortCalls.writes);
+  expect(writes.some(write => write.table === 'short_likes')).toBeTruthy();
+  expect(writes.some(write => write.table === 'short_watchlist')).toBeTruthy();
 });
