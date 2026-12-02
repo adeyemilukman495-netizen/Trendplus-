@@ -5,8 +5,8 @@ const tabs = [
   { label: 'Discover', href: './discover.html', path: '/Trendplus-/discover.html' },
   { label: 'Shorts', href: './shorts.html', path: '/Trendplus-/shorts.html' },
   { label: 'Community', href: './community.html', path: '/Trendplus-/community.html' },
-  { label: 'Football', href: './football.html', path: '/Trendplus-/football.html' },
-  { label: 'Profile', href: './profile.html', path: '/Trendplus-/profile.html' }
+  { label: 'Profile', href: './profile.html', path: '/Trendplus-/profile.html' },
+  { label: 'Football', href: './football.html', path: '/Trendplus-/football.html' }
 ];
 
 const pages = [

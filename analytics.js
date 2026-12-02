@@ -93,7 +93,7 @@
    if(!response.ok){const detail=await response.text().catch(()=> '');throw new Error('HTTP '+response.status+' '+detail.slice(0,300))}
    if(type==='page_view'){try{sessionStorage.setItem(dedupe,String(Date.now()))}catch(e){}}
    return true;
-  }catch(error){console.error('TrendPulse analytics event was not saved:',error);return false}
+  }catch(error){if(error instanceof TypeError&&/Failed to fetch|NetworkError/i.test(error.message||'')){console.debug('TrendPulse analytics event deferred because the network is unavailable.')}else{console.error('TrendPulse analytics event was not saved:',error)}return false}
  };
  window.TPAnalytics=window.TPAnalytics||{};
  window.TPAnalytics.trackShortView=id=>{
