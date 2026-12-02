@@ -85,6 +85,51 @@ async function refreshData(){
  if(records.some(t=>Number(t.views)>0)){try{localStorage.setItem(cacheKey,JSON.stringify({time:Date.now(),data:records}));}catch(e){}}
  render();
 }
+async function loadGlobalDiscoveries(){
+ const root=document.getElementById("tp-global-discoveries");
+ const note=document.getElementById("tp-global-discoveries-note");
+ if(!root)return;
+ const key="tp-global-discoveries-v1",maxAge=8*60*60*1000;
+ const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const render=items=>{
+   if(!items.length){root.innerHTML='<p class="tp-global-empty">No clearly identified entertainment discoveries were found in the current global top list. Check again after the next daily update.</p>';return;}
+   root.innerHTML=items.slice(0,8).map((item,i)=>'<article class="tp-global-discovery-card">'+(item.thumbnail?'<img src="'+esc(item.thumbnail)+'" alt="" loading="lazy" decoding="async">':'<div class="tp-global-discovery-art" aria-hidden="true">✦</div>')+'<div class="tp-global-discovery-copy"><span class="tp-global-discovery-rank">GLOBAL PAGE-VIEW SIGNAL · '+(i+1)+'</span><h3><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.title)+'</a></h3><p>'+esc(item.description||"A topic appearing in the worldwide daily page-view list.")+'</p><small>'+new Intl.NumberFormat().format(item.views||0)+' Wikipedia views</small></div></article>').join("");
+ };
+ try{
+   let cached=null;try{cached=JSON.parse(localStorage.getItem(key)||"null");}catch(e){}
+   if(cached&&Array.isArray(cached.items)&&Date.now()-cached.time<maxAge){render(cached.items);if(note)note.textContent="Cached discovery snapshot · refreshed at least every 8 hours when available. Page views are not streaming or box-office figures.";return;}
+   const end=new Date();end.setUTCDate(end.getUTCDate()-2);
+   const y=end.getUTCFullYear(),m=String(end.getUTCMonth()+1).padStart(2,"0"),d=String(end.getUTCDate()).padStart(2,"0");
+   const response=await fetch("https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/"+y+"/"+m+"/"+d,{headers:{Accept:"application/json"}});
+   if(!response.ok)throw new Error("Global top feed unavailable");
+   const payload=await response.json();
+   const candidates=(payload.items?.[0]?.articles||[]).filter(x=>x.article&&!/^(Main_Page|Special:|Wikipedia:|File:|Portal:|User:)/i.test(x.article)).slice(0,45);
+   const isEntertainment=/\b(film|movie|actor|actress|television|tv series|web series|anime|manga|singer|rapper|musician|music group|band|album|song|video game|game franchise|comedian|director|screenwriter|voice actor|k-pop|afrobeats|animation|fictional character)\b/i;
+   const results=[];
+   for(let i=0;i<candidates.length;i+=6){
+     const batch=await Promise.all(candidates.slice(i,i+6).map(async item=>{
+       try{
+         const r=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(item.article),{headers:{Accept:"application/json"}});
+         if(!r.ok)return null;
+         const p=await r.json(),desc=p.description||"";
+         if(!isEntertainment.test((p.title||"")+" "+desc))return null;
+         const url=p.content_urls?.desktop?.page;
+         if(!url||!url.startsWith("https://en.wikipedia.org/wiki/"))return null;
+         return {title:p.title||item.article.replace(/_/g," "),description:desc,views:Number(item.views)||0,url,thumbnail:p.thumbnail?.source||null};
+       }catch(e){return null;}
+     }));
+     results.push(...batch.filter(Boolean));
+     if(results.length>=8)break;
+   }
+   results.sort((a,b)=>b.views-a.views);
+   render(results);
+   try{localStorage.setItem(key,JSON.stringify({time:Date.now(),items:results}));}catch(e){}
+   if(note)note.textContent="Source: Wikimedia’s worldwide English Wikipedia daily top-page-view list, enriched with article descriptions. Snapshot date: "+end.toLocaleDateString()+". This is a discovery feed, not a full entertainment ranking.";
+ }catch(error){
+   if(cached&&Array.isArray(cached.items)){render(cached.items);if(note)note.textContent="Showing the last saved worldwide discovery snapshot because the latest feed could not be reached.";}
+   else root.innerHTML='<p class="tp-global-empty">Worldwide discoveries are temporarily unavailable. The tracked trend shelves remain separate.</p>';
+ }
+}
 async function loadData(){
  const cached=cacheRead();
  if(cached){
@@ -150,6 +195,7 @@ function render(){
  const note=$("#home-note");if(note){note.textContent=all.length?"Worldwide signal · English Wikipedia page views · latest complete 7-day period through "+end.toLocaleDateString()+" · compared with the previous 7 days. This measures article attention, not streaming or box-office popularity.":"Worldwide English Wikipedia page-view data is temporarily unavailable."; }
 }
 function init(){
+ loadGlobalDiscoveries();
  const siteNav=document.querySelector('header.top nav');if(siteNav&&!document.querySelector('.site-menu-toggle')){const toggle=document.createElement('button');toggle.type='button';toggle.className='site-menu-toggle';toggle.setAttribute('aria-label','Open navigation');toggle.setAttribute('aria-expanded','false');toggle.innerHTML='<span></span><span></span><span></span>';siteNav.parentElement.insertBefore(toggle,siteNav);toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');siteNav.classList.toggle('is-open',open)});siteNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{toggle.setAttribute('aria-expanded','false');siteNav.classList.remove('is-open')}));}
  // Do not inject decorative skeleton cards into empty grids; keep unavailable sections genuinely empty.
  loadData().then(render).catch(()=>{ $$(".grid").forEach(el=>el.innerHTML='<p class="demo">Live trend data is temporarily unavailable. Please refresh in a little while.</p>');});
