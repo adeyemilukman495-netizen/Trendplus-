@@ -13,12 +13,12 @@ const active={
  'technology':'discover','sports':'discover','internet-culture':'discover'
 }[page]||'';
 const items=[
- ['home','⌂','Home','./'],
- ['discover','⌕','Discover','./discover.html'],
- ['shorts','▣','Shorts','./shorts.html'],
- ['community','◎','Community','./community.html'],
- ['profile','◉','Profile','./profile.html'],
- ['football','⚽','Football','./football.html']
+ ['home','🏠','Home','./'],
+ ['discover','🔍','Discover','./discover.html'],
+ ['shorts','▶️','Shorts','./shorts.html'],
+ ['community','👥','Community','./community.html'],
+ ['football','⚽','Football','./football.html'],
+ ['profile','👤','Profile','./profile.html']
 ];
 const nav=document.createElement('nav');
 nav.className='tp-bottom-nav';
@@ -46,7 +46,6 @@ style.textContent=`
  body{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
 }
 @media(prefers-reduced-motion:reduce){.tp-bottom-nav,.tp-bottom-nav *{animation:none!important;transition:none!important}}
-/* Compact secondary navigation: the six app destinations stay in the persistent bar. */
 .nav-more{position:relative}
 .nav-more>summary{cursor:pointer;list-style:none;white-space:nowrap;padding:.45rem .7rem;border-radius:10px}
 .nav-more>summary::-webkit-details-marker{display:none}
@@ -87,11 +86,9 @@ if(legacyNav){
  const bar=legacyNav.closest('.bar');
  if(bar&&!bar.querySelector('.site-menu-toggle')){
   const toggle=document.createElement('button');
-  toggle.type='button';
-  toggle.className='site-menu-toggle';
+  toggle.type='button';toggle.className='site-menu-toggle';
   toggle.setAttribute('aria-label','Open navigation menu');
-  toggle.setAttribute('aria-expanded','false');
-  toggle.setAttribute('aria-controls',legacyNav.id);
+  toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',legacyNav.id);
   toggle.innerHTML='<span></span><span></span><span></span>';
   toggle.addEventListener('click',()=>{
    const open=legacyNav.classList.toggle('is-open');
@@ -111,10 +108,8 @@ document.querySelectorAll('header.top nav a,header nav.feature-nav a').forEach(a
  a.addEventListener('click',()=>{const details=a.closest('details');if(details)details.open=false;const n=a.closest('nav');n?.classList.remove('is-open');const toggle=n?.closest('.bar')?.querySelector('.site-menu-toggle');if(toggle){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation menu');}});
 });
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&legacyNav?.classList.contains('is-open')){legacyNav.classList.remove('is-open');const toggle=legacyNav.closest('.bar')?.querySelector('.site-menu-toggle');toggle?.setAttribute('aria-expanded','false');toggle?.setAttribute('aria-label','Open navigation menu');toggle?.focus();}});
- // Load SmartText preferences on every page so visitor choices are available site-wide.
- const smartTextScript=document.createElement('script');
- smartTextScript.src='./smart-text.js?v=20261202-smarttext1';
- smartTextScript.defer=true;
- document.head.append(smartTextScript);
-
+const smartTextScript=document.createElement('script');
+smartTextScript.src='./smart-text.js?v=20261202-smarttext1';
+smartTextScript.defer=true;
+document.head.append(smartTextScript);
 })();
