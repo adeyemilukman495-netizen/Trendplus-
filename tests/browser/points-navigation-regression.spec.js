@@ -51,3 +51,12 @@ test('successful Pulse Points answers and completion have dedicated analytics ev
   expect(points).toContain("trackAction?.('daily_challenge_answer')");
   expect(points).toContain("trackAction?.('daily_challenge_complete')");
 });
+
+test('leaderboard routes points actions to Earn & Points and keeps the Football tab', async ({ request }) => {
+  const html = await (await request.get('/leaderboard.html')).text();
+  expect(html).not.toContain('href="./points.html"');
+  expect(html).toContain('href="./earn.html"');
+  expect(html).toContain('href="./football.html"');
+  expect(html).not.toContain('<small>Earn</small>');
+  expect((html.match(/class="leader-tabs"/g) || []).length).toBe(1);
+});
