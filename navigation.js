@@ -82,6 +82,25 @@ if(legacyNav&&!legacyNav.querySelector('.nav-more')&&legacyNav.querySelector('ul
  entries.forEach(([href,label])=>{const li=document.createElement('li');li.append(makeLink(href,label));ul.append(li);});
  addMore(legacyNav,true);
 }
+if(legacyNav){
+ legacyNav.id=legacyNav.id||'tp-main-navigation';
+ const bar=legacyNav.closest('.bar');
+ if(bar&&!bar.querySelector('.site-menu-toggle')){
+  const toggle=document.createElement('button');
+  toggle.type='button';
+  toggle.className='site-menu-toggle';
+  toggle.setAttribute('aria-label','Open navigation menu');
+  toggle.setAttribute('aria-expanded','false');
+  toggle.setAttribute('aria-controls',legacyNav.id);
+  toggle.innerHTML='<span></span><span></span><span></span>';
+  toggle.addEventListener('click',()=>{
+   const open=legacyNav.classList.toggle('is-open');
+   toggle.setAttribute('aria-expanded',String(open));
+   toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+  });
+  bar.insertBefore(toggle,legacyNav);
+ }
+}
 const featureNav=document.querySelector('header nav.feature-nav');
 if(featureNav&&!featureNav.querySelector('.nav-more')){
  featureNav.replaceChildren();
@@ -89,6 +108,7 @@ if(featureNav&&!featureNav.querySelector('.nav-more')){
  addMore(featureNav,false);
 }
 document.querySelectorAll('header.top nav a,header nav.feature-nav a').forEach(a=>{
- a.addEventListener('click',()=>{const details=a.closest('details');if(details)details.open=false;const n=a.closest('nav');n?.classList.remove('is-open');});
+ a.addEventListener('click',()=>{const details=a.closest('details');if(details)details.open=false;const n=a.closest('nav');n?.classList.remove('is-open');const toggle=n?.closest('.bar')?.querySelector('.site-menu-toggle');if(toggle){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation menu');}});
 });
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&legacyNav?.classList.contains('is-open')){legacyNav.classList.remove('is-open');const toggle=legacyNav.closest('.bar')?.querySelector('.site-menu-toggle');toggle?.setAttribute('aria-expanded','false');toggle?.setAttribute('aria-label','Open navigation menu');toggle?.focus();}});
 })();
