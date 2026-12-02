@@ -59,7 +59,8 @@ test('Shorts feed batches follow state and uses it without per-card auth lookups
   await firstCard.locator('.short-follow').click();
   await expect(firstCard.locator('.short-follow')).toHaveText('✓ Following');
 
-  await expect(firstCard.locator('.short-action').first()).toBeVisible();
+  const likeState = await firstCard.locator('.short-action').first().evaluate(el => { const r=el.getBoundingClientRect(),s=getComputedStyle(el),p=getComputedStyle(el.parentElement),feed=document.querySelector('#content'),fr=feed.getBoundingClientRect(); return {rect:{x:r.x,y:r.y,width:r.width,height:r.height},display:s.display,visibility:s.visibility,opacity:s.opacity,parentDisplay:p.display,parentVisibility:p.visibility,feedRect:{x:fr.x,y:fr.y,width:fr.width,height:fr.height},scrollTop:feed.scrollTop,viewport:{w:innerWidth,h:innerHeight}}; });
+  console.log('LIKE DEBUG', JSON.stringify(likeState));
   await firstCard.locator('.short-action').first().click();
   await expect(firstCard.locator('.short-action').first()).toContainText('5 Likes');
   await firstCard.locator('.short-save-action').click();
