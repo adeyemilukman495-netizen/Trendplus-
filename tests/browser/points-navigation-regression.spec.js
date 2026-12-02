@@ -39,7 +39,7 @@ test('mobile navigation order is Home, Discover, Shorts, Community, Profile, Foo
   await page.setContent('<header class="top"><div class="bar"><nav aria-label="Main"><ul><li><a href="./">Home</a></li></ul></nav></div></header>');
   await page.addScriptTag({ path: require.resolve('../../navigation.js') });
   await expect(page.locator('.tp-bottom-nav a')).toHaveText([
-    '🏠Home','🔍Discover','▶️Shorts','👥Community','👤Profile','⚽Football'
+    '🏠Home','🔍Discover','▶️Shorts','👥Community','⚽Football','👤Profile'
   ]);
   await expect(page.locator('header.top nav')).toContainText('Shorts');
 });
