@@ -216,7 +216,7 @@
         .select('id,room_id,sender_id,body,created_at,profiles!group_messages_sender_id_fkey(display_name,username,avatar_url)')
         .single();
       if (error) throw error;
-      window.TPAnalytics?.capture?.('community_message_sent',{room_id:roomId,message_length:text.length});
+      window.TPAnalytics?.trackAction?.('community_message');
       return data;
     },
     subscribeGroupRoom: async (roomId, handlers = {}) => {
