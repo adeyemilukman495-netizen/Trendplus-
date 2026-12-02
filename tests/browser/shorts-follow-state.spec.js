@@ -1,0 +1,60 @@
+const { test, expect } = require('@playwright/test');
+
+test('Shorts feed batches follow state and uses it without per-card auth lookups', async ({ page }) => {
+  await page.route('**/supabase-js@2*', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `
+      window.__shortCalls = { currentUser: 0, followsReads: 0, followsWrites: [] };
+      const sample = [
+        {id:'short-1',title:'Following creator clip',caption:'',category:'Anime',author_id:'creator-2',created_at:'2026-12-02T00:00:00Z',video_url:'https://example.test/one.mp4',visibility:'public',allow_comments:true,allow_download:true,profiles:{display_name:'Creator Two',username:'creator2',bio:'Anime fan'},short_likes:[{count:4}]},
+        {id:'short-2',title:'New creator clip',caption:'',category:'Movies',author_id:'creator-3',created_at:'2026-12-01T00:00:00Z',video_url:'https://example.test/two.mp4',visibility:'public',allow_comments:true,allow_download:true,profiles:{display_name:'Creator Three',username:'creator3',bio:'Film fan'},short_likes:[{count:1}]}
+      ];
+      function result(table, selection) {
+        if (table === 'shorts') return {data:sample,error:null};
+        if (table === 'follows') return {data:[{followed_id:'creator-2'}],error:null};
+        return {data:[],error:null};
+      }
+      function query(table) {
+        const q = {
+          selection:'',
+          select(columns){this.selection=columns;if(table==='follows')window.__shortCalls.followsReads++;return this;},
+          eq(){return this;}, in(){return this;}, order(){return this;},
+          limit(){return Promise.resolve(result(table,this.selection));},
+          maybeSingle(){return Promise.resolve({data:null,error:null});},
+          insert(payload){if(table==='follows')window.__shortCalls.followsWrites.push(payload);return Promise.resolve({error:null});},
+          delete(){return this;}, update(){return this;},
+          then(resolve,reject){return Promise.resolve(result(table,this.selection)).then(resolve,reject);}
+        };
+        return q;
+      }
+      window.supabase = {createClient:()=>({
+        auth:{getUser:async()=>{window.__shortCalls.currentUser++;return {data:{user:{id:'viewer-1'}},error:null}}},
+        from:query,
+        storage:{from:()=>({createSignedUrl:async()=>({data:{signedUrl:'https://example.test/signed.mp4'},error:null})})}
+      })};
+    `
+  }));
+  await page.route('**/supabase-config.js*', route => route.fulfill({
+    contentType:'application/javascript',
+    body:"window.TRENDPULSE_SUPABASE_URL='https://example.supabase.co';window.TRENDPULSE_SUPABASE_PUBLISHABLE_KEY='test-key';"
+  }));
+  for (const file of ['auth-gate.js','analytics.js','pulse-assistant.js','notifications.js']) {
+    await page.route('**/' + file + '*', route => route.fulfill({contentType:'application/javascript',body:''}));
+  }
+  await page.route('https://example.test/*.mp4', route => route.fulfill({status:204,body:''}));
+  await page.goto('/shorts.html', {waitUntil:'domcontentloaded'});
+
+  await expect(page.locator('.short-slide')).toHaveCount(2);
+  await expect(page.locator('.short-slide').nth(0).locator('.short-follow')).toHaveText('✓ Following');
+  await expect(page.locator('.short-slide').nth(1).locator('.short-follow')).toHaveText('＋ Follow');
+
+  const initialCalls = await page.evaluate(() => window.__shortCalls);
+  expect(initialCalls.currentUser).toBe(1);
+  expect(initialCalls.followsReads).toBe(1);
+
+  await page.locator('.short-slide').nth(1).locator('.short-follow').click();
+  await expect(page.locator('.short-slide').nth(1).locator('.short-follow')).toHaveText('✓ Following');
+  const afterFollow = await page.evaluate(() => window.__shortCalls);
+  expect(afterFollow.followsWrites).toHaveLength(1);
+  expect(afterFollow.followsWrites[0].followed_id).toBe('creator-3');
+});
