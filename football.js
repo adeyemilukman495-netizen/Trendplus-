@@ -1,0 +1,39 @@
+(() => {
+ const FN = "https://ndldroodunoxlitifymo.supabase.co/functions/v1/football-api";
+ const API_KEY = "sb_publishable_SVfXK8tYaYhRHp3tgQL3Mw_tg2F2DKl";
+ const $ = id => document.getElementById(id);
+ const today = new Date(); const localDate = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ $("match-date").value = localDate;
+ let view="live", selected=null, matches=[];
+ const status = (message,error=false) => { $("status").textContent=message; $("status").className="status"+(error?" error":""); };
+ async function api(route,params={}) {
+   const url=new URL(FN); url.searchParams.set("route",route); Object.entries(params).forEach(([k,v])=>{if(v!==undefined&&v!==null&&v!=="")url.searchParams.set(k,v)});
+   const res=await fetch(url,{headers:{apikey:API_KEY}});
+   const body=await res.json().catch(()=>({}));
+   if(!res.ok) throw new Error(body.error||body.message||"Football service request failed ("+res.status+")");
+   if(body.errors&&Object.keys(body.errors).length) throw new Error(JSON.stringify(body.errors));
+   return body.response||[];
+ }
+ const safe = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function renderFixtures() {
+  $("match-count").textContent=matches.length+" matches";
+  $("fixtures").innerHTML=matches.length?matches.map(m=>{const f=m.fixture||{},t=m.teams||{},g=m.goals||{},league=m.league||{};const live=["1H","HT","2H","ET","P","LIVE"].includes(f.status?.short);return '<button class="fixture '+(selected===f.id?'selected':'')+'" data-id="'+f.id+'"><div class="fixture-top"><span>'+safe(league.name)+' · '+safe(league.country)+'</span><span>'+(live?'● LIVE · ':'')+safe(f.status?.long||f.status?.short||"Scheduled")+' '+safe(f.status?.elapsed?f.status.elapsed+"'":"")+'</span></div><div class="teams"><span class="team"><img src="'+safe(t.home?.logo)+'" alt=""><span class="team-name">'+safe(t.home?.name)+'</span></span><span class="score">'+(g.home??"-")+' : '+(g.away??"-")+'</span><span class="team away"><span class="team-name">'+safe(t.away?.name)+'</span><img src="'+safe(t.away?.logo)+'" alt=""></span></div></button>'}).join(""):'<div class="empty">No matches found for this selection.</div>';
+  document.querySelectorAll(".fixture").forEach(b=>b.addEventListener("click",()=>loadEvents(Number(b.dataset.id))));
+ }
+ async function loadEvents(id) {
+  selected=id;renderFixtures();$("events-title").textContent="Match timeline";$("events-hint").textContent="Loading match events…";$("events").innerHTML='<p class="empty">Loading events…</p>';
+  try {const list=await api("fixtures/events",{fixture:id});$("events-hint").textContent=list.length?list.length+" recorded events":"No events have been recorded for this match yet."; $("events").innerHTML=list.length?list.map(e=>'<div class="event"><span class="minute">'+safe(e.time?.elapsed??"—")+(e.time?.extra?"+"+safe(e.time.extra):"")+'’</span><div><strong>'+safe(e.type)+" · "+safe(e.detail)+'</strong><small>'+safe(e.team?.name||"")+(e.player?.name?" · "+safe(e.player.name):"")+(e.assist?.name?" · Assist: "+safe(e.assist.name):"")+'</small></div></div>').join(""):'<p class="empty">No goals, cards or substitutions recorded yet.</p>'}
+  catch(err){$("events-hint").textContent="";$("events").innerHTML='<p class="empty">'+safe(err.message)+'</p>'}
+ }
+ async function load() {
+  selected=null;$("events-title").textContent="Select a match";$("events-hint").textContent="Choose any fixture to view goals, cards and substitutions.";$("events").innerHTML='<p class="empty">No match selected.</p>';
+  $("fixture-title").textContent=view==="live"?"Live matches":view==="today"?"Today's fixtures":"Fixtures on "+$("match-date").value;
+  $("fixtures").innerHTML='<div class="empty">Loading matches…</div>';status("Loading football data…");
+  try {const data=view==="live"?await api("fixtures",{live:"all"}):await api("fixtures",{date:$("match-date").value,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone});matches=data;renderFixtures();status("Updated just now · Match data provided by API-Football.");}
+  catch(err){matches=[];renderFixtures();status(err.message+" Check that API_FOOTBALL_KEY is configured in Supabase.",true);}
+ }
+ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));view=b.dataset.view;if(view==="date"&&!$("match-date").value)$("match-date").value=localDate;load()}));
+ $("match-date").addEventListener("change",()=>{if(view!=="live"){view="date";document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.view==="date"));load()}});
+ $("refresh").addEventListener("click",load);
+ load();
+})();
