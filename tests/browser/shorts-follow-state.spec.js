@@ -54,27 +54,26 @@ test('Shorts feed batches follow state and uses it without per-card auth lookups
   expect(initialCalls.followsReads).toBe(1);
 
   const firstCard = page.locator('.short-slide').nth(0);
-  await page.locator('#content').evaluate(el => { el.scrollTop = 0; });
   await firstCard.scrollIntoViewIfNeeded();
   await expect(firstCard.locator('.short-follow')).toBeVisible();
   await firstCard.locator('.short-follow').click();
   await expect(firstCard.locator('.short-follow')).toHaveText('✓ Following');
-  const afterFollow = await page.evaluate(() => window.__shortCalls);
-  expect(afterFollow.followsWrites).toHaveLength(1);
-  expect(afterFollow.followsWrites[0].followed_id).toBe('creator-2');
+
+  await expect(firstCard.locator('.short-action').first()).toBeVisible();
+  await firstCard.locator('.short-action').first().click();
+  await expect(firstCard.locator('.short-action').first()).toContainText('5 Likes');
+  await firstCard.locator('.short-save-action').click();
+  await expect(firstCard.locator('.short-save-action')).toContainText('Saved');
+
+  const afterActions = await page.evaluate(() => window.__shortCalls);
+  expect(afterActions.followsWrites).toHaveLength(1);
+  expect(afterActions.followsWrites[0].followed_id).toBe('creator-2');
+  expect(afterActions.writes.some(write => write.table === 'short_likes')).toBeTruthy();
+  expect(afterActions.writes.some(write => write.table === 'short_watchlist')).toBeTruthy();
 
   await page.locator('[data-short-feed="following"]').click();
   await expect(page.locator('.short-slide')).toHaveCount(1);
   await expect(page.locator('.short-slide').first()).toContainText('New creator clip');
   await page.locator('[data-short-feed="foryou"]').click();
   await expect(page.locator('.short-slide')).toHaveCount(2);
-  await firstCard.scrollIntoViewIfNeeded();
-
-  await firstCard.locator('.short-action').first().click();
-  await expect(firstCard.locator('.short-action').first()).toContainText('5 Likes');
-  await firstCard.locator('.short-save-action').click();
-  await expect(firstCard.locator('.short-save-action')).toContainText('Saved');
-  const writes = await page.evaluate(() => window.__shortCalls.writes);
-  expect(writes.some(write => write.table === 'short_likes')).toBeTruthy();
-  expect(writes.some(write => write.table === 'short_watchlist')).toBeTruthy();
 });
