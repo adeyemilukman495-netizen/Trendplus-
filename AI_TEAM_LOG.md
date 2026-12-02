@@ -124,3 +124,14 @@ Review was static only. No live database, browser, upload, or workflow execution
 - **Browser tests:** Daily Duel account/guest flows, homepage feed regression tests, and a real 390px Playwright viewport test passed on the PR branch. The mobile test exposed that the header navigation was hidden at phone widths without a menu button; `navigation.js` now injects an accessible hamburger toggle, updates `aria-expanded`, closes on navigation, and supports Escape-to-close.
 - **External deployment status:** The Cloudflare Workers GitHub App continues to report a failed build for its separate `trendpulse` Worker integration. The changed files do not include Worker source/config; Worker module syntax checks pass. This is not counted as a successful Cloudflare deployment.
 - **No destructive data operations:** No tables, user rows, or media were deleted. No schema reset or storage migration was run.
+
+
+## Community resilience, mobile navigation, and privacy copy — 2026-12-02
+
+- **Community resilience:** The Community page now continues loading public community rooms if the current-account lookup temporarily fails. It shows a clear sign-in/retry explanation while preserving public room discovery. A Playwright fixture covers the auth-failure case.
+- **Community state review:** The live database has one active user-created community; four old seeded rooms are archived. They were not silently reactivated because archived demo rooms should not be exposed without owner intent.
+- **Mobile navigation:** Added a real accessible menu toggle to the existing mobile header pattern. It updates `aria-expanded`, closes after a navigation choice, and supports Escape-to-close. Updated cache-busting versions in the pages that dynamically load `navigation.js`.
+- **Homepage cache:** Bumped the homepage engagement script version so the public Shorts query and auth-resilience fix are not hidden behind an old cached script.
+- **Privacy copy:** Updated the privacy page to distinguish the private `trendpulse-short-media` bucket and time-limited signed links from legacy/public media storage. It also clarifies that in-app download settings cannot prevent screen recording or copying.
+- **Browser verification:** The Daily Duel, homepage feed, mobile navigation, and Community auth-failure Playwright tests passed on the PR branch before the final privacy-copy-only edit. The final head's checks are being rerun.
+- **Outstanding owner setting:** Supabase's leaked-password protection remains disabled. This cannot be changed through the available project/database connector; an authorised owner must enable it in Supabase Auth password-security settings.
