@@ -1,0 +1,3 @@
+do $$ begin alter publication supabase_realtime add table public.global_pulse_topics; exception when duplicate_object then null; end $$;
+do $$ begin alter publication supabase_realtime add table public.pulse_tournament_votes; exception when duplicate_object then null; end $$;
+do $$ begin alter publication supabase_realtime add table public.pulse_tournament_matches; exception when duplicate_object then null; end $$;
