@@ -633,3 +633,13 @@ body[data-page="history"] .field{display:grid;grid-template-columns:repeat(2,min
 body[data-page="history"] .field input{min-width:0}
 body[data-page="history"] [data-r][aria-pressed="true"]{background:#b9f23d;color:#10130b;border-color:#b9f23d}
 @media(max-width:640px){body[data-page="history"] .field{grid-template-columns:1fr}body[data-page="history"] .field button{width:100%}.history-chart{padding:.35rem}.history-chart svg{min-height:150px}}
+
+/* Discover hub quick picks */
+.discover-quick-picks{padding:1.1rem 0 1.6rem}
+.discover-pick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.discover-pick-grid button{min-width:0;text-align:left;display:flex;flex-direction:column;gap:.22rem;padding:1rem;border:1px solid rgba(154,178,220,.2);border-radius:17px;background:linear-gradient(145deg,rgba(29,46,73,.92),rgba(15,23,40,.98));color:var(--text);font:inherit;cursor:pointer;transition:transform .18s ease,border-color .18s ease}
+.discover-pick-grid button:hover{transform:translateY(-2px);border-color:var(--lime)}
+.discover-pick-grid button>span{font-size:1.35rem;margin-bottom:.2rem}
+.discover-pick-grid button b{font-size:.96rem;overflow-wrap:anywhere}
+.discover-pick-grid button small{color:var(--mut);font-size:.78rem}
+@media(max-width:620px){.discover-pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.discover-pick-grid button{padding:.85rem;border-radius:14px}}
