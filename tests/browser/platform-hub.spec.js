@@ -4,7 +4,7 @@ test('homepage presents entertainment, football and community as one platform', 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-  const hub = page.locator('.tp-sports-hub');
+  const hub = page.getByRole('region', { name: 'One place for every passion' });
   await expect(hub).toBeVisible();
   await expect(hub.getByRole('heading', { name: 'One place for every passion' })).toBeVisible();
   await expect(hub.getByRole('link', { name: /Follow the matchday/ })).toHaveAttribute('href', './football.html');
