@@ -165,3 +165,9 @@ body[data-page="home"] .pina-section-head>a{flex-shrink:0}
 
 /* Nigeria entertainment filter */
 .tp-ng-entertainment{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid #292c38}.tp-ng-subhead{margin-bottom:.85rem}.tp-ng-subhead h3{margin:.2rem 0;font-size:1.2rem}.tp-ng-subhead p:not(.pina-eyebrow){margin:.25rem 0;color:#a1a1aa;font-size:.88rem}.tp-ng-rank{font-size:.62rem;letter-spacing:.04em;border:1px solid #25f4ee66;border-radius:5px;padding:.22rem .28rem;text-align:center}.tp-ng-empty{grid-column:1/-1}
+
+/* Dynamic worldwide entertainment discovery shelf */
+.tp-global-discoveries-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.85rem;margin-top:1rem}
+.tp-global-discovery-card{display:flex;gap:.8rem;min-width:0;padding:.85rem;border:1px solid #292929;border-radius:16px;background:#121212;align-items:flex-start}
+.tp-global-discovery-card>img,.tp-global-discovery-art{width:76px;height:96px;flex:0 0 76px;object-fit:cover;border-radius:10px;background:linear-gradient(145deg,#222,#111);display:grid;place-items:center;font-size:1.8rem;color:#25f4ee}
+.tp-global-discovery-copy{min-width:0}.tp-global-discovery-rank{font-size:.62rem;letter-spacing:.08em;color:#25f4ee;font-weight:800}.tp-global-discovery-copy h3{font-size:1rem;line-height:1.25;margin:.3rem 0}.tp-global-discovery-copy h3 a{text-decoration:none}.tp-global-discovery-copy p{font-size:.78rem;color:#a1a1aa;line-height:1.4;margin:.25rem 0 .45rem}.tp-global-discovery-copy small{font-size:.72rem;color:#d1d5db}.tp-global-discoveries-note,.tp-global-empty{font-size:.78rem;color:#a1a1aa;margin-top:.8rem}
