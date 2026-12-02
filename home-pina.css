@@ -171,3 +171,14 @@ body[data-page="home"] .pina-section-head>a{flex-shrink:0}
 .tp-global-discovery-card{display:flex;gap:.8rem;min-width:0;padding:.85rem;border:1px solid #292929;border-radius:16px;background:#121212;align-items:flex-start}
 .tp-global-discovery-card>img,.tp-global-discovery-art{width:76px;height:96px;flex:0 0 76px;object-fit:cover;border-radius:10px;background:linear-gradient(145deg,#222,#111);display:grid;place-items:center;font-size:1.8rem;color:#25f4ee}
 .tp-global-discovery-copy{min-width:0}.tp-global-discovery-rank{font-size:.62rem;letter-spacing:.08em;color:#25f4ee;font-weight:800}.tp-global-discovery-copy h3{font-size:1rem;line-height:1.25;margin:.3rem 0}.tp-global-discovery-copy h3 a{text-decoration:none}.tp-global-discovery-copy p{font-size:.78rem;color:#a1a1aa;line-height:1.4;margin:.25rem 0 .45rem}.tp-global-discovery-copy small{font-size:.72rem;color:#d1d5db}.tp-global-discoveries-note,.tp-global-empty{font-size:.78rem;color:#a1a1aa;margin-top:.8rem}
+
+
+/* First-class sports discovery hub: clear entry points without inventing live data. */
+.tp-sports-hub{border-top:1px solid #20232d;border-bottom:1px solid #20232d;background:linear-gradient(180deg,#080d12,#000)}
+.tp-sports-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.tp-sports-card{display:flex;min-width:0;min-height:205px;flex-direction:column;align-items:flex-start;gap:.55rem;padding:1.15rem;border:1px solid #2d3540;border-radius:17px;background:linear-gradient(145deg,#151c24,#101319);color:#f5f5f5;text-decoration:none;transition:border-color .18s,transform .18s}
+.tp-sports-card:hover{border-color:#25f4ee;transform:translateY(-2px)}
+.tp-sports-icon{font-size:1.7rem;line-height:1.2}.tp-sports-label{color:#25f4ee;font-size:.66rem;font-weight:900;letter-spacing:.13em}.tp-sports-card strong{font-size:1.08rem;line-height:1.25}.tp-sports-card small{color:#aeb6c2;font-size:.8rem;line-height:1.5}.tp-sports-card>b{display:flex;justify-content:space-between;width:100%;margin-top:auto;padding-top:.5rem;color:#25f4ee;font-size:.82rem}
+.tp-football-card{background:radial-gradient(circle at 90% 8%,#25f4ee18,transparent 38%),linear-gradient(145deg,#14252a,#101319)}
+@media(max-width:760px){.tp-sports-grid{grid-template-columns:1fr}.tp-sports-card{min-height:160px}}
+@media(prefers-reduced-motion:reduce){.tp-sports-card{transition:none}}
