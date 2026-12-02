@@ -36,7 +36,7 @@ The SQL schema is designed to be re-runnable: policies and trigger are replaced 
 
 The media bucket is public for content intentionally shared to the community. Upload, update and delete operations are restricted to each signed-in member's own folder. Do not upload private documents or sensitive personal files.
 
-The Members page is the first page wired to the shared backend. The older Watchlist, Reviews, Shorts and Community preview pages still need their UI switched from browser-only storage to the shared backend before they behave as one connected social app.
+Members, Watchlist, Reviews, Shorts, Community and Profiles now use the shared Supabase backend for their core data flows. Continue testing complete signed-in user journeys against the live project before treating every interaction as production-verified.
 
 The admin moderation dashboard is not enabled yet. Reports are saved for review, but a protected moderator role and owner dashboard still need to be configured. It must not be secured with a public or hard-coded password.
 
@@ -51,3 +51,10 @@ The live project has a recorded migration ledger that includes versions and name
 - `20261202002636_harden_public_growth_attribution_rpc`
 
 Do **not** run `supabase db push` or the production migration workflow until the full local migration directory has been reconciled against `supabase migration list --linked`. Do not mark old migrations as applied or repair history by guessing. Compare every local file with the live schema and the recorded versions first; preserve all existing data and migration history.
+
+
+## Retired Earn service marketplace
+
+Earn is now the verified points, streaks and challenge experience only. The old creator-service directory, service requests, orders and test-payment browser methods have been removed. Legacy service tables and records are retained for historical safety, but RLS remains enabled, anon/authenticated table privileges are revoked, and the old marketplace RPCs are no longer executable by browser roles. The separate admin_services table was not changed.
+
+The retirement SQL is in `20261202012000_retire_earn_service_marketplace.sql` and was applied directly to the live project. It has not been registered through the production migration workflow; reconcile the complete local migration directory with the live migration ledger before using `supabase db push`.
