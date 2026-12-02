@@ -41,3 +41,12 @@ The Members page is the first page wired to the shared backend. The older Watchl
 The admin moderation dashboard is not enabled yet. Reports are saved for review, but a protected moderator role and owner dashboard still need to be configured. It must not be secured with a public or hard-coded password.
 
 Supabase Free is $0, but includes limited database and file storage and pauses projects after a week of inactivity. Check the current limits before launch.
+
+## Production migration history — reconciliation required
+
+The live project has a recorded migration ledger that includes versions and names not currently mirrored exactly by the repository's historical migration filenames. The latest policy-cleanup migrations are recorded in the database as:
+
+- `20261202002508_remove_duplicate_permissive_review_and_shorts_policies`
+- `20261202002528_split_review_owner_policy_to_remove_overlap`
+
+Do **not** run `supabase db push` or the production migration workflow until the full local migration directory has been reconciled against `supabase migration list --linked`. Do not mark old migrations as applied or repair history by guessing. Compare every local file with the live schema and the recorded versions first; preserve all existing data and migration history.
