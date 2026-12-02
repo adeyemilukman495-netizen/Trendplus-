@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Community resilience test</title></head>
+<body data-feature="community">
+  <main id="community-root">
+    <section id="community-welcome">
+      <label>Search communities <input id="community-search"></label>
+      <div class="wa-filter-chips"></div>
+      <button id="community-create-open" type="button">Create community</button>
+      <div id="community-room-list"></div>
+      <div id="community-signin" class="wa-signin" hidden><b>Sign in to join chats</b><p>Create an account or log in to send and receive messages.</p><a href="./profile.html">Sign in</a></div>
+    </section>
+    <section id="community-chat" hidden>
+      <h2 id="community-room-title"></h2><p id="community-room-subtitle"></p>
+      <div id="community-chat-messages"></div><p id="community-presence"></p><p id="community-typing"></p>
+      <form id="community-message-form"><input id="community-message-input"><button id="community-send">Send</button></form>
+      <button id="community-back">Back</button>
+    </section>
+  </main>
+  <dialog id="community-create-dialog">
+    <form id="community-create-form">
+      <input id="community-create-name"><select id="community-create-category"><option>Anime</option></select>
+      <textarea id="community-create-description"></textarea>
+      <button id="community-create-submit">Create</button>
+      <p id="community-create-error"></p>
+    </form>
+    <button id="community-create-close">Close</button>
+  </dialog>
+  <script>
+    window.TPBackend = {
+      ready:true,
+      currentUser:async()=>{throw new Error('Temporary account lookup failure')},
+      getGroupRooms:async()=>[{
+        id:'e977bcfb-ecae-42ed-b4a9-ce62c19a3210',
+        name:'Anime discussion',slug:'anime-discussion',description:'Talk about anime',
+        category:'Anime',created_by:'5945b4d3-9ded-42fc-8685-6b966579d0f8',
+        group_room_members:[{count:1}]
+      }],
+      getGroupRoomMemberships:async()=>[],
+      createGroupRoom:async()=>{throw new Error('Not used in this test')},
+      joinGroupRoom:async()=>{throw new Error('Not used in this test')},
+      sendGroupMessage:async()=>{},
+      sendGroupTyping:async()=>{},
+      subscribeGroupRoom:async()=>({status:'SUBSCRIBED',channel:{}}),
+      getGroupMessages:async()=>[],
+      leaveGroupRoom:async()=>{}
+    };
+  </script>
+  <script src="/features.js"></script>
+</body></html>

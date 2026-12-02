@@ -25,7 +25,7 @@ body[data-feature="shorts"] .shorts-topbar{position:absolute;z-index:8;top:0;lef
 .short-overlay{position:absolute;z-index:3;left:18px;right:94px;bottom:calc(88px + env(safe-area-inset-bottom));color:#fff;text-shadow:0 2px 12px #000}
 .short-overlay h3{font-size:1.05rem;margin:8px 0;font-weight:850}.short-overlay p{margin:5px 0;font-size:.9rem;line-height:1.4}.short-creator{font-weight:800}.short-category{display:inline-block;margin-top:8px;padding:5px 10px;border-radius:99px;background:#ffffff22;border:1px solid #ffffff55;font-size:.75rem}
 .short-actions{position:absolute;z-index:4;right:13px;bottom:calc(112px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:17px;align-items:center}
-.short-action{width:48px;min-height:48px;border:0;border-radius:50%;background:#141824b8;color:#fff;font-size:1.45rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;backdrop-filter:blur(10px)}
+.short-action{width:48px;height:48px;min-height:48px;padding:0!important;box-sizing:border-box;border:0;border-radius:50%;background:#141824b8;color:#fff;font-size:1.45rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;backdrop-filter:blur(10px)}
 .short-action small{font-size:.58rem;font-weight:700;color:#fff}
 .shorts-create{position:absolute;z-index:10;right:14px;top:72px;border:0;border-radius:999px;padding:9px 14px;background:#a98bff;color:#100d20;font-weight:900;box-shadow:0 5px 25px #0008}
 .shorts-create span{font-size:1.2rem;vertical-align:-1px}
@@ -405,7 +405,7 @@ body[data-feature="shorts"] .short-comment-form input{min-height:48px}
 body[data-feature="shorts"] .short-comment-form button{min-width:66px;min-height:48px}
 @media(max-width:420px){
  body[data-feature="shorts"] .short-actions{right:9px;gap:13px}
- body[data-feature="shorts"] .short-action{width:46px;min-height:46px}
+ body[data-feature="shorts"] .short-action{width:46px;height:46px;min-height:46px;padding:0!important;box-sizing:border-box}
  body[data-feature="shorts"] .short-overlay{left:13px;right:72px}
 }
 
@@ -894,3 +894,16 @@ body[data-feature="profile"] .tiktok-profile-tabs{grid-template-columns:repeat(4
 body[data-feature="profile"] #profile-saved-videos{display:block;min-height:150px;text-align:left;padding:12px 0}
 body[data-feature="profile"] #profile-saved-videos[hidden],body[data-feature="profile"] #profile-videos[hidden],body[data-feature="profile"] #profile-activity[hidden]{display:none!important}
 body[data-feature="profile"] .saved-short-tile small{display:block;font-size:11px;color:#b7b7c2;margin-top:5px}
+
+
+/* Keep Shorts feed controls above the full-screen scrolling video layer. */
+body[data-feature="shorts"] .shorts-feed-switch{
+ position:absolute!important;top:64px!important;left:0!important;right:0!important;
+ z-index:30!important;display:flex!important;visibility:visible!important;opacity:1!important;
+ pointer-events:auto!important;
+}
+body[data-feature="shorts"] .shorts-feed-hint{
+ position:absolute!important;top:108px!important;left:0!important;right:0!important;
+ z-index:29!important;display:block!important;visibility:visible!important;opacity:1!important;
+ pointer-events:none!important;
+}

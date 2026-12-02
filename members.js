@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-if(!window.__TP_NAV_SCRIPT){window.__TP_NAV_SCRIPT=true;const tpNavScript=document.createElement('script');tpNavScript.src='./navigation.js?v=20261129-nav1';tpNavScript.async=false;document.head.append(tpNavScript);}
+if(!window.__TP_NAV_SCRIPT){window.__TP_NAV_SCRIPT=true;const tpNavScript=document.createElement('script');tpNavScript.src='./navigation.js?v=20261202-mobile-nav-toggle1';tpNavScript.async=false;document.head.append(tpNavScript);}
 
   const $ = id => document.getElementById(id);
   const feedback = message => { $('feedback').textContent = message || ''; };

@@ -725,22 +725,51 @@
       }
       return { deleted: true, storageWarning };
     },
-    getShorts: async () => {
-      const user = await currentUser();
+    getShorts: async (userOverride) => {
+      let user = userOverride;
+      if (typeof userOverride === 'undefined') {
+        try { user = await currentUser(); }
+        catch (authError) {
+          console.warn('Shorts account state unavailable; loading public videos without personal state:', authError);
+          user = null;
+        }
+      }
       const { data, error } = await client.from('shorts')
         .select('*, profiles!shorts_author_id_fkey(display_name, username, bio, avatar_url), short_likes(count)')
         .order('created_at', { ascending: false }).limit(50);
       if (error) throw error;
       const rows = data || [];
-      let liked = new Set();
-      if (user && rows.length) {
-        const { data: mine, error: likeError } = await client.from('short_likes')
-          .select('short_id').eq('user_id', user.id).in('short_id', rows.map(x => x.id));
-        if (likeError) throw likeError;
-        liked = new Set((mine || []).map(x => x.short_id));
+      const shortIds = rows.map(x => x.id);
+      const authorIds = [...new Set(rows.map(x => x.author_id).filter(Boolean))];
+      let liked = new Set(), saved = new Set(), following = new Set();
+      if (user && shortIds.length) {
+        try {
+          const { data: mine, error: likeError } = await client.from('short_likes')
+            .select('short_id').eq('user_id', user.id).in('short_id', shortIds);
+          if (likeError) throw likeError;
+          liked = new Set((mine || []).map(x => x.short_id));
+        } catch (likeError) {
+          console.warn('Personal Short likes could not be loaded:', likeError);
+        }
+        try {
+          const { data: mineSaved, error: savedError } = await client.from('short_watchlist')
+            .select('short_id').eq('user_id', user.id).in('short_id', shortIds);
+          if (savedError) throw savedError;
+          saved = new Set((mineSaved || []).map(x => x.short_id));
+        } catch (savedError) {
+          console.warn('Saved Shorts state could not be loaded:', savedError);
+        }
+        if (authorIds.length) {
+          try {
+            const { data: followedRows, error: followError } = await client.from('follows')
+              .select('followed_id').eq('follower_id', user.id).in('followed_id', authorIds);
+            if (followError) throw followError;
+            following = new Set((followedRows || []).map(x => x.followed_id));
+          } catch (followError) {
+            console.warn('Shorts following state could not be loaded:', followError);
+          }
+        }
       }
-      let saved = new Set();
-      if (user && rows.length) { const {data:mineSaved,error:savedError}=await client.from('short_watchlist').select('short_id').eq('user_id',user.id).in('short_id',rows.map(x=>x.id)); if(savedError)throw savedError; saved=new Set((mineSaved||[]).map(x=>x.short_id)); }
       const playable = await Promise.all(rows.map(async x => {
         let playbackUrl = x.video_url || '';
         let downloadUrl = '';
@@ -761,7 +790,15 @@
           console.warn('Skipping a Short without a playable media URL:', x.id);
           return null;
         }
-        return { ...x, video_url: playbackUrl, download_url: downloadUrl, like_count: x.short_likes?.[0]?.count || 0, liked_by_me: liked.has(x.id), saved_by_me: saved.has(x.id) };
+        return {
+          ...x,
+          video_url: playbackUrl,
+          download_url: downloadUrl,
+          like_count: x.short_likes?.[0]?.count || 0,
+          liked_by_me: liked.has(x.id),
+          saved_by_me: saved.has(x.id),
+          following_by_me: following.has(x.author_id)
+        };
       }));
       return playable.filter(Boolean);
     },

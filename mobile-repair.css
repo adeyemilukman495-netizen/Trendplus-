@@ -37,7 +37,7 @@ html, body { max-width:100%; }
  body[data-feature="shorts"] .shorts-feed{bottom:var(--tp-mobile-nav-space)}
  body[data-feature="shorts"] .short-slide{height:100%;min-height:100%}
  body[data-feature="shorts"] .short-overlay{bottom:18px}
- body[data-feature="shorts"] .short-actions{bottom:20px}
+ body[data-feature="shorts"] .short-actions{bottom:calc(112px + env(safe-area-inset-bottom))}
  body[data-feature="shorts"] .short-upload-step{min-width:0}
  body[data-feature="shorts"] .upload-sheet{padding-left:16px;padding-right:16px}
  body[data-feature="shorts"] .short-upload-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
