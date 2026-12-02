@@ -135,3 +135,13 @@ Review was static only. No live database, browser, upload, or workflow execution
 - **Privacy copy:** Updated the privacy page to distinguish the private `trendpulse-short-media` bucket and time-limited signed links from legacy/public media storage. It also clarifies that in-app download settings cannot prevent screen recording or copying.
 - **Browser verification:** The Daily Duel, homepage feed, mobile navigation, and Community auth-failure Playwright tests passed on the PR branch before the final privacy-copy-only edit. The final head's checks are being rerun.
 - **Outstanding owner setting:** Supabase's leaked-password protection remains disabled. This cannot be changed through the available project/database connector; an authorised owner must enable it in Supabase Auth password-security settings.
+
+
+## Shorts engagement and responsive control verification — 2026-12-02
+
+- **Feed efficiency:** The Shorts page now fetches creator-follow state once for the visible feed batch and derives each card's follow state from that result. The per-card `currentUser()` and `isFollowing()` request fan-out has been removed.
+- **Shorts resilience:** Account lookup failures no longer prevent the public Shorts list from being attempted. Personal like, save, and follow state lookups fail independently and do not blank the playable feed.
+- **Engagement regression coverage:** Playwright now verifies the Following filter, creator follow action, like action, and save-to-watchlist action with a mocked Supabase client. The test asserts one batched follows read for the feed instead of one read per card.
+- **Mobile layout fix:** The Shorts action stack previously expanded because global button padding was applied to each labelled action, placing the first control underneath the top bar and making controls unclickable. The buttons now have fixed compact dimensions and zero padding; feed filters remain above the video layer. The action stack fits between the top controls and bottom navigation.
+- **Verification:** Daily Duel, homepage feed resilience/performance, Community auth-failure, 390px homepage navigation, and 390px Shorts follow/like/save browser tests passed on the PR branch.
+- **Cache invalidation:** Bumped the relevant CSS/JS query versions so browsers receive the mobile navigation, community resilience, and Shorts control fixes.
