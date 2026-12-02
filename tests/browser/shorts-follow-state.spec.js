@@ -56,8 +56,7 @@ test('Shorts feed batches follow state and uses it without per-card auth lookups
   const firstCard = page.locator('.short-slide').nth(0);
   await page.locator('#content').evaluate(el => { el.scrollTop = 0; });
   await firstCard.scrollIntoViewIfNeeded();
-  const followState = await firstCard.locator('.short-follow').evaluate(el => { const r=el.getBoundingClientRect(),s=getComputedStyle(el),p=getComputedStyle(el.parentElement); return {rect:{x:r.x,y:r.y,width:r.width,height:r.height},display:s.display,visibility:s.visibility,opacity:s.opacity,parentDisplay:p.display,parentVisibility:p.visibility,scrollTop:document.querySelector('#content').scrollTop}; });
-  console.log('SHORT FOLLOW DEBUG', JSON.stringify(followState));
+  await expect(firstCard.locator('.short-follow')).toBeVisible();
   await firstCard.locator('.short-follow').click();
   await expect(firstCard.locator('.short-follow')).toHaveText('✓ Following');
   const afterFollow = await page.evaluate(() => window.__shortCalls);
