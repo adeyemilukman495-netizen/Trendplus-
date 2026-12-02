@@ -11,7 +11,7 @@ test('Shorts feed batches follow state and uses it without per-card auth lookups
       ];
       function result(table, selection) {
         if (table === 'shorts') return {data:sample,error:null};
-        if (table === 'follows') return {data:[{followed_id:'creator-2'}],error:null};
+        if (table === 'follows') return {data:[{followed_id:'creator-3'}],error:null};
         return {data:[],error:null};
       }
       function query(table) {
@@ -45,8 +45,8 @@ test('Shorts feed batches follow state and uses it without per-card auth lookups
   await page.goto('/shorts.html', {waitUntil:'domcontentloaded'});
 
   await expect(page.locator('.short-slide')).toHaveCount(2);
-  await expect(page.locator('.short-slide').nth(0).locator('.short-follow')).toHaveText('✓ Following');
-  await expect(page.locator('.short-slide').nth(1).locator('.short-follow')).toHaveText('＋ Follow');
+  await expect(page.locator('.short-slide').nth(0).locator('.short-follow')).toHaveText('＋ Follow');
+  await expect(page.locator('.short-slide').nth(1).locator('.short-follow')).toHaveText('✓ Following');
 
   const initialCalls = await page.evaluate(() => window.__shortCalls);
   expect(initialCalls.currentUser).toBe(1);
@@ -54,20 +54,17 @@ test('Shorts feed batches follow state and uses it without per-card auth lookups
 
   await page.locator('[data-short-feed="following"]').click();
   await expect(page.locator('.short-slide')).toHaveCount(1);
-  await expect(page.locator('.short-slide').first()).toContainText('Following creator clip');
+  await expect(page.locator('.short-slide').first()).toContainText('New creator clip');
   await page.locator('[data-short-feed="foryou"]').click();
   await expect(page.locator('.short-slide')).toHaveCount(2);
 
-  const secondCard = page.locator('.short-slide').nth(1);
-  await secondCard.scrollIntoViewIfNeeded();
-  await secondCard.locator('.short-follow').click();
-  await expect(page.locator('.short-slide').nth(1).locator('.short-follow')).toHaveText('✓ Following');
+  const firstCard = page.locator('.short-slide').nth(0);
+  await firstCard.locator('.short-follow').click();
+  await expect(firstCard.locator('.short-follow')).toHaveText('✓ Following');
   const afterFollow = await page.evaluate(() => window.__shortCalls);
   expect(afterFollow.followsWrites).toHaveLength(1);
-  expect(afterFollow.followsWrites[0].followed_id).toBe('creator-3');
+  expect(afterFollow.followsWrites[0].followed_id).toBe('creator-2');
 
-  const firstCard = page.locator('.short-slide').nth(0);
-  await firstCard.scrollIntoViewIfNeeded();
   await firstCard.locator('.short-action').first().click();
   await expect(firstCard.locator('.short-action').first()).toContainText('5 Likes');
   await firstCard.locator('.short-save-action').click();
