@@ -73,7 +73,7 @@
  window.TPAnalytics.capture=(event,properties={})=>{
   try{if(posthogReady&&window.posthog)window.posthog.capture(String(event),properties);else pendingPostHogEvents.push({event:String(event),properties})}catch(error){console.warn('TrendPulse product event skipped:',error)}
  };
- const actionTypes=new Set(['short_like','short_comment','community_create','community_post','community_comment','community_message','message_sent','battle_vote','challenge_answer','challenge_complete']);
+ const actionTypes=new Set(['short_like','short_comment','community_create','community_post','community_comment','community_message','message_sent','battle_vote','challenge_answer','challenge_complete','daily_challenge_answer','daily_challenge_complete']);
  window.TPAnalytics.trackAction=eventType=>{
   const type=String(eventType||'');
   if(!actionTypes.has(type))return Promise.resolve(false);

@@ -6,7 +6,7 @@ alter table public.site_analytics_events
   check (event_type in (
     'page_view','short_view','short_like','short_comment',
     'community_create','community_post','community_comment','community_message',
-    'message_sent','battle_vote','challenge_answer','challenge_complete'
+    'message_sent','battle_vote','challenge_answer','challenge_complete','daily_challenge_answer','daily_challenge_complete'
   ));
 
 drop policy if exists "Public can record privacy-safe analytics events" on public.site_analytics_events;
@@ -18,17 +18,17 @@ with check (
   event_type = any (array[
     'page_view','short_view','short_like','short_comment',
     'community_create','community_post','community_comment','community_message',
-    'message_sent','battle_vote','challenge_answer','challenge_complete'
+    'message_sent','battle_vote','challenge_answer','challenge_complete','daily_challenge_answer','daily_challenge_complete'
   ]::text[])
   and char_length(page_path) between 1 and 300
   and (referrer_host is null or char_length(referrer_host) <= 255)
-  and (user_id is null or user_id = auth.uid())
+  and (user_id is null or user_id = (select auth.uid()))
 );
 
 create or replace function public.get_trendpulse_engagement_analytics()
 returns jsonb
 language plpgsql stable security definer
-set search_path = public
+set search_path = pg_catalog
 as $function$
 declare result jsonb;
 begin
@@ -61,3 +61,6 @@ end;
 $function$;
 revoke all on function public.get_trendpulse_engagement_analytics() from public;
 grant execute on function public.get_trendpulse_engagement_analytics() to authenticated;
+
+-- Trigger-only conversion writer uses fully qualified table references.
+alter function public.record_growth_conversion() set search_path to pg_catalog;

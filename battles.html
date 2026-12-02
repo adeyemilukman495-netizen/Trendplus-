@@ -168,7 +168,7 @@ input,textarea,select{color-scheme:dark}
 <nav aria-label="Footer"><ul><li><a href="./">Home</a></li><li><a href="./trending.html">Trending</a></li><li><a href="./rising.html">Rising</a></li><li><a href="./battles.html">Battles</a></li><li><a href="./community.html">Community</a></li></ul></nav>
 </div></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./backend-client.js?v=20261126-livebattles1"></script><script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./backend-client.js?v=20261202-engagement-audit1"></script><script>
 (function(){
 'use strict';
 var list=document.getElementById('live-battles'),form=document.getElementById('battle-create'),status=document.getElementById('battle-status'),backend=window.TPBackend;
@@ -208,6 +208,6 @@ form.addEventListener('submit',async function(e){
 ['battle-search','battle-category','battle-sort'].forEach(function(id){var field=document.getElementById(id);field.addEventListener(id==='battle-search'?'input':'change',function(){if(window.tpBattleFilterTimer)clearTimeout(window.tpBattleFilterTimer);window.tpBattleFilterTimer=setTimeout(load,id==='battle-search'?220:0);});});
 load();
 })();
-</script><script src="./analytics.js?v=20261201-reliable1"></script><script src="./pulse-assistant.js?v=20261127-faq10"></script><script src="./notifications.js?v=20261126-notify1"></script><script src="./navigation.js?v=20261202-nav-release4"></script>
+</script><script src="./analytics.js?v=20261202-engagement-audit1"></script><script src="./pulse-assistant.js?v=20261127-faq10"></script><script src="./notifications.js?v=20261126-notify1"></script><script src="./navigation.js?v=20261202-nav-release4"></script>
 </body>
 </html>

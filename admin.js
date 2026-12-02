@@ -53,7 +53,7 @@ async function refresh(){
  $('#growth-community-posts').textContent=number(growth.community_posts_30d);
  $('#growth-community-messages').textContent=number(growth.community_messages_30d);
  $('#growth-community-comments').textContent=number(growth.community_comments_30d);
- const eventLabels={short_view:'Shorts watched',short_like:'Shorts liked',short_comment:'Shorts comments',community_create:'Communities created',community_post:'Community posts',community_comment:'Community comments',community_message:'Community messages',message_sent:'Private messages sent',battle_vote:'Trend Battle votes',challenge_answer:'Daily Challenge answers',challenge_complete:'Daily Challenges completed'};
+ const eventLabels={short_view:'Shorts watched',short_like:'Shorts liked',short_comment:'Shorts comments',community_create:'Communities created',community_post:'Community posts',community_comment:'Community comments',community_message:'Community messages',message_sent:'Private messages sent',battle_vote:'Trend Battle votes',challenge_answer:'Daily Duel answers',challenge_complete:'Daily Duel completions',daily_challenge_answer:'Pulse Points answers',daily_challenge_complete:'Pulse Points challenge completions'};
  const recentEvents=engagement?.last_30_days||{},allEvents=engagement?.all_time||{};
  $('#growth-event-actions').innerHTML=Object.entries(eventLabels).map(([key,label])=>'<tr><td>'+label+'</td><td>'+number(recentEvents[key])+'</td><td>'+number(allEvents[key])+'</td></tr>').join('');
  $('#growth-updated').textContent='Updated '+new Date().toLocaleTimeString();
