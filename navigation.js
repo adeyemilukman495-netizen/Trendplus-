@@ -17,8 +17,8 @@ const items=[
  ['discover','🔍','Discover','./discover.html'],
  ['shorts','▶️','Shorts','./shorts.html'],
  ['community','👥','Community','./community.html'],
- ['football','⚽','Football','./football.html'],
- ['profile','👤','Profile','./profile.html']
+ ['profile','👤','Profile','./profile.html'],
+ ['football','⚽','Football','./football.html']
 ];
 const nav=document.createElement('nav');
 nav.className='tp-bottom-nav';

@@ -39,7 +39,12 @@ try{
  window.TPAnalytics?.capture?.('daily_challenge_answered',{challenge_type:type,correct:!!result.correct,already_answered:!!result.already_answered,points_awarded:Number(result.points_awarded)||0});
  const feedback=$('#quiz-feedback');
  if(result.already_answered){feedback.textContent='You have already answered this challenge today.';serverAnswered.add(type)}
- else{feedback.textContent=(result.correct?'Correct — +'+result.points_awarded+' points. ':'Not quite — no points this time. ')+'💡 Good to know: '+(result.explanation||'Keep exploring and try another question tomorrow.');serverAnswered.add(type)}
+ else{
+  window.TPAnalytics?.trackAction?.('daily_challenge_answer');
+  feedback.textContent=(result.correct?'Correct — +'+result.points_awarded+' points. ':'Not quite — no points this time. ')+'💡 Good to know: '+(result.explanation||'Keep exploring and try another question tomorrow.');
+  serverAnswered.add(type);
+  if(serverChallenges.length&&serverAnswered.size>=serverChallenges.length)window.TPAnalytics?.trackAction?.('daily_challenge_complete');
+ }
  await refreshServer();
  document.querySelectorAll('[data-start]').forEach(btn=>{if(serverAnswered.has(btn.dataset.start)){btn.disabled=true;btn.textContent='Completed today'}});
 }catch(e){$('#quiz-feedback').textContent=e.message||'Your answer could not be saved. Please try again.';buttons.forEach(btn=>btn.disabled=false)}
