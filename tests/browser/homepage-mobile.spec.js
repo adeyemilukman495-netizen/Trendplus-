@@ -20,4 +20,7 @@ test('homepage fits a 390px phone viewport without page-level horizontal overflo
   expect(layout.document).toBeLessThanOrEqual(layout.viewport + 1);
   expect(layout.body).toBeLessThanOrEqual(layout.viewport + 1);
   expect(['auto', 'scroll']).toContain(layout.navOverflowX);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('header.top nav')).toBeHidden();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
