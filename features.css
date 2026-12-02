@@ -405,7 +405,7 @@ body[data-feature="shorts"] .short-comment-form input{min-height:48px}
 body[data-feature="shorts"] .short-comment-form button{min-width:66px;min-height:48px}
 @media(max-width:420px){
  body[data-feature="shorts"] .short-actions{right:9px;gap:13px}
- body[data-feature="shorts"] .short-action{width:46px;min-height:46px}
+ body[data-feature="shorts"] .short-action{width:46px;height:46px;min-height:46px;padding:0!important;box-sizing:border-box}
  body[data-feature="shorts"] .short-overlay{left:13px;right:72px}
 }
 
