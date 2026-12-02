@@ -1,3 +1,4 @@
+// Regression coverage for the current points-only Earn page and six-tab navigation.
 const { test, expect } = require('@playwright/test');
 
 test('Earn & Points page renders the controls required by its points controller', async ({ request }) => {
