@@ -798,7 +798,7 @@ function earn(){
  $('#earn-market-search').addEventListener('input',()=>{clearTimeout(window.tpEarnSearchTimer);window.tpEarnSearchTimer=setTimeout(loadMarket,350)});
  $('#earn-market-category').addEventListener('change',loadMarket);
  loadMarket();loadMine();
- const nav=document.createElement('nav');nav.className='tp-bottom-nav';nav.setAttribute('aria-label','Main navigation');nav.innerHTML='<a href="./"><span>⌂</span><small>Home</small></a><a href="./discover.html"><span>⌕</span><small>Discover</small></a><a href="./shorts.html"><span>▣</span><small>Shorts</small></a><a href="./community.html"><span>◎</span><small>Community</small></a><a href="./profile.html"><span>◉</span><small>Profile</small></a><a href="./earn.html" aria-current="page"><span>₦</span><small>Earn</small></a>';document.body.append(nav);
+ const nav=document.createElement('nav');nav.className='tp-bottom-nav';nav.setAttribute('aria-label','Main navigation');nav.innerHTML='<a href="./"><span>⌂</span><small>Home</small></a><a href="./discover.html"><span>⌕</span><small>Discover</small></a><a href="./shorts.html"><span>▣</span><small>Shorts</small></a><a href="./community.html"><span>◎</span><small>Community</small></a><a href="./profile.html"><span>◉</span><small>Profile</small></a><a href="./football.html"><span aria-hidden="true">⚽</span><small>Football</small></a>';document.body.append(nav);
  const params=new URLSearchParams(location.search);if(params.has('request'))show('requests');if(params.has('order'))show('orders');
 }
 const map={watchlist,reviews,community:posts,shorts,messages,profile,catalog,earn,services};if(map[page])map[page]();
