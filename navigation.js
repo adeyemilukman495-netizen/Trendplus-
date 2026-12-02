@@ -111,4 +111,10 @@ document.querySelectorAll('header.top nav a,header nav.feature-nav a').forEach(a
  a.addEventListener('click',()=>{const details=a.closest('details');if(details)details.open=false;const n=a.closest('nav');n?.classList.remove('is-open');const toggle=n?.closest('.bar')?.querySelector('.site-menu-toggle');if(toggle){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation menu');}});
 });
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&legacyNav?.classList.contains('is-open')){legacyNav.classList.remove('is-open');const toggle=legacyNav.closest('.bar')?.querySelector('.site-menu-toggle');toggle?.setAttribute('aria-expanded','false');toggle?.setAttribute('aria-label','Open navigation menu');toggle?.focus();}});
+ // Load SmartText preferences on every page so visitor choices are available site-wide.
+ const smartTextScript=document.createElement('script');
+ smartTextScript.src='./smart-text.js?v=20261202-smarttext1';
+ smartTextScript.defer=true;
+ document.head.append(smartTextScript);
+
 })();
