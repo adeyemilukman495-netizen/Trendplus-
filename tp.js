@@ -203,5 +203,5 @@ function init(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 setInterval(()=>{if(document.visibilityState==="visible")refreshData().then(()=>loadImages()).then(render).catch(()=>{});},30*60*1000);
 
-if(!window.__TP_NAV_SCRIPT){window.__TP_NAV_SCRIPT=true;const tpNavScript=document.createElement('script');tpNavScript.src='./navigation.js?v=20261202-nav-release5';tpNavScript.async=false;document.head.append(tpNavScript);}
+if(!window.__TP_NAV_SCRIPT){window.__TP_NAV_SCRIPT=true;const tpNavScript=document.createElement('script');tpNavScript.src='./navigation.js?v=20261202-nav-release6';tpNavScript.async=false;document.head.append(tpNavScript);}
 })();
