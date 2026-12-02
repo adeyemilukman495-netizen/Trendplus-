@@ -48,5 +48,6 @@ The live project has a recorded migration ledger that includes versions and name
 
 - `20261202002508_remove_duplicate_permissive_review_and_shorts_policies`
 - `20261202002528_split_review_owner_policy_to_remove_overlap`
+- `20261202002636_harden_public_growth_attribution_rpc`
 
 Do **not** run `supabase db push` or the production migration workflow until the full local migration directory has been reconciled against `supabase migration list --linked`. Do not mark old migrations as applied or repair history by guessing. Compare every local file with the live schema and the recorded versions first; preserve all existing data and migration history.
