@@ -16,7 +16,7 @@ function feature(show){
  const root=$('home-featured');if(!root||!show)return;
  const image=validUrl(show.image?.original||show.image?.medium),url=validUrl(show.url)||'https://www.tvmaze.com/';
  root.style.backgroundImage=image?'linear-gradient(90deg,#171a25 0%,rgba(23,26,37,.95) 40%,rgba(23,26,37,.32) 100%),url("'+image.replace(/["\\]/g,'')+'")':'';
- root.querySelector('.pina-featured-copy').innerHTML='<span class="pina-label">FEATURED DISCOVERY</span><h2>'+esc(show.name)+'</h2><p>'+esc((show.summary||'Explore this series and discover more titles in the TrendPulse catalogue.').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,190))+'</p><a class="pina-primary" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View title <span>→</span></a>';
+ root.querySelector('.pina-featured-copy').innerHTML='<span class="pina-label">FEATURED DISCOVERY</span><h2>'+esc(show.name)+'</h2><p data-tp-smarttext>'+esc((show.summary||'Explore this series and discover more titles in the TrendPulse catalogue.').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,190))+'</p><a class="pina-primary" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View title <span>→</span></a>';
  const art=root.querySelector('.pina-featured-art');if(art)art.style.display=image?'none':'block';
 }
 async function fetchPage(page){
