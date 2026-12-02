@@ -125,7 +125,7 @@ test('live mobile navigation opens all six destinations', async ({ page }) => {
     const nav = page.locator('nav.tp-bottom-nav');
     await expect(nav).toBeVisible({ timeout: 20000 });
     await nav.locator('a').nth(i).click();
-    await expect(page).toHaveURL(url => url.pathname === tabs[i].path);
+    await page.waitForURL(url => url.pathname === tabs[i].path);
     await expect(page.locator('nav.tp-bottom-nav')).toBeVisible();
   }
 });
