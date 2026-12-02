@@ -614,3 +614,22 @@ body .pulse-tile h3{font-size:1.05rem!important}
 /* Trending-page rank and week-over-week movement */
 body[data-page="trending"] .tp-rank-movement{display:inline-flex;align-items:center;margin:0 0 .65rem;padding:.3rem .55rem;border:1px solid #343a45;border-radius:999px;background:#171b22;color:#b9f23d;font-size:.76rem;font-weight:800;letter-spacing:.01em}
 body[data-page="trending"] .card .badge{display:inline-flex;margin-top:.35rem}
+
+/* Trend history explorer */
+.history-data-note,.history-range-note,.history-disclaimer{color:#aab1bd;font-size:.88rem;line-height:1.6;margin:1rem 0}
+#hist{margin-top:1rem}
+.history-chart{background:#12151c;border:1px solid #2b303b;border-radius:16px;padding:1rem;overflow:hidden}
+.history-chart svg{display:block;width:100%;height:auto;min-height:190px}
+.history-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.85rem;margin-top:1rem}
+.history-stat{background:#141820;border:1px solid #303643;border-radius:14px;padding:1rem}
+.history-stat h3{display:flex;align-items:center;gap:.5rem;font-size:1.05rem;margin:0 0 .9rem}
+.history-legend{width:10px;height:10px;border-radius:50%;background:var(--history-color);display:inline-block;flex:0 0 auto}
+.history-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.history-stat-grid div{display:grid;gap:.15rem;min-width:0}
+.history-stat-grid small{color:#9da5b1;font-size:.75rem}
+.history-stat-grid b{font-size:1.05rem;overflow-wrap:anywhere}
+.history-error{border:1px solid #71434b;border-radius:12px;padding:1rem;color:#ffc3ca}
+body[data-page="history"] .field{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:.6rem}
+body[data-page="history"] .field input{min-width:0}
+body[data-page="history"] [data-r][aria-pressed="true"]{background:#b9f23d;color:#10130b;border-color:#b9f23d}
+@media(max-width:640px){body[data-page="history"] .field{grid-template-columns:1fr}body[data-page="history"] .field button{width:100%}.history-chart{padding:.35rem}.history-chart svg{min-height:150px}}
