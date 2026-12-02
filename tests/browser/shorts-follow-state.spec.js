@@ -38,7 +38,8 @@ test('Shorts feed batches follow state and uses it without per-card auth lookups
     contentType:'application/javascript',
     body:"window.TRENDPULSE_SUPABASE_URL='https://example.supabase.co';window.TRENDPULSE_SUPABASE_PUBLISHABLE_KEY='test-key';"
   }));
-  for (const file of ['auth-gate.js','analytics.js','pulse-assistant.js','notifications.js']) {
+  await page.route('**/auth-gate.js*', route => route.fulfill({contentType:'application/javascript',body:"document.documentElement.classList.remove('tp-auth-checking');"}));
+  for (const file of ['analytics.js','pulse-assistant.js','notifications.js']) {
     await page.route('**/' + file + '*', route => route.fulfill({contentType:'application/javascript',body:''}));
   }
   await page.route('https://example.test/*.mp4', route => route.fulfill({status:204,body:''}));
