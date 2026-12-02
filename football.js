@@ -17,7 +17,7 @@
  const safe = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function isWomensMatch(m) {
   const league=String(m.league?.name||"");
-  return /women|womens|female|femen[ií]|feminin|ladies|girls|\\bwsl\\b|\\bnwsl\\b|liga f|serie a fem|bundesliga women|uwcl/i.test(league);
+  return /women|womens|female|femen[ií]|feminin|frauen|ladies|girls|\\bwsl\\b|\\bnwsl\\b|\\bd1f\\b|liga f|serie a fem|bundesliga women|uwcl/i.test(league);
  }
  function visibleMatches() {
   return matches.filter(m=>gender==="all"||(gender==="women"?isWomensMatch(m):!isWomensMatch(m)));
