@@ -31,10 +31,7 @@ jobs:
       - name: Check all first-party JavaScript syntax
         run: |
           set -euo pipefail
-          mapfile -d '' scripts < <(find . -type f -name '*.js' \\
-            -not -path './.git/*' \\
-            -not -path './node_modules/*' \\
-            -not -path './.github/*' -print0)
+          mapfile -d '' scripts < <(find . -type f -name '*.js' -not -path './.git/*' -not -path './node_modules/*' -not -path './.github/*' -print0)
           if [ ${#scripts[@]} -eq 0 ]; then
             echo "No JavaScript files found" >&2
             exit 1
