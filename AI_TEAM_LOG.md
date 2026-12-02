@@ -145,3 +145,14 @@ Review was static only. No live database, browser, upload, or workflow execution
 - **Mobile layout fix:** The Shorts action stack previously expanded because global button padding was applied to each labelled action, placing the first control underneath the top bar and making controls unclickable. The buttons now have fixed compact dimensions and zero padding; feed filters remain above the video layer. The action stack fits between the top controls and bottom navigation.
 - **Verification:** Daily Duel, homepage feed resilience/performance, Community auth-failure, 390px homepage navigation, and 390px Shorts follow/like/save browser tests passed on the PR branch.
 - **Cache invalidation:** Bumped the relevant CSS/JS query versions so browsers receive the mobile navigation, community resilience, and Shorts control fixes.
+
+
+## Legacy service marketplace retirement — 2026-12-02
+
+- Removed the unused service directory and Earn marketplace page handlers from the shared feature bundle.
+- Removed the old marketplace methods from the browser backend client; Earn remains the points/challenges experience.
+- Applied a database migration that revokes anon/authenticated table access and RPC execution for legacy earn services, requests, orders, order events, test payments and test ledger.
+- Dropped the marketplace-specific RLS policies while leaving RLS enabled. The separate admin_services table and admin-only policy were not changed.
+- Verified all six marketplace tables still exist but are inaccessible to anon/authenticated, all marketplace policies are gone, and the four marketplace RPCs cannot be executed by anon/authenticated.
+- Verified the old earn_services, service_orders and service_requests tables contained zero rows before/after retirement; no user data was deleted.
+- Historical database tables remain in place for safe retention; they are not exposed through the browser API.
