@@ -130,8 +130,16 @@ back.onclick=closeChat;
 (async()=>{
  try{
   if(!backend?.ready)throw new Error('Messaging is temporarily unavailable.');
-  currentUser=await backend.currentUser();
-  signIn.hidden=!!currentUser;
+  try{
+   currentUser=await backend.currentUser();
+   signIn.hidden=!!currentUser;
+  }catch(authError){
+   currentUser=null;
+   signIn.hidden=false;
+   const note=signIn.querySelector('p');
+   if(note)note.textContent='Public communities are still available. Account status could not be checked, so reconnect and sign in before joining or creating a community.';
+   console.warn('Community account state unavailable; loading public rooms anyway:',authError);
+  }
   await drawRooms();
   const createDialog=$('#community-create-dialog'),createForm=$('#community-create-form'),createOpen=$('#community-create-open');
   createOpen.onclick=()=>{if(!currentUser){signIn.hidden=false;signIn.scrollIntoView({behavior:'smooth',block:'center'});return}createDialog.showModal()};
