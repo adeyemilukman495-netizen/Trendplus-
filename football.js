@@ -4,7 +4,7 @@
  const $ = id => document.getElementById(id);
  const today = new Date(); const localDate = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
  $("match-date").value = localDate;
- let view="live", selected=null, matches=[];
+ let view="live", selected=null, matches=[], gender="all";
  const status = (message,error=false) => { $("status").textContent=message; $("status").className="status"+(error?" error":""); };
  async function api(route,params={}) {
    const url=new URL(FN); url.searchParams.set("route",route); Object.entries(params).forEach(([k,v])=>{if(v!==undefined&&v!==null&&v!=="")url.searchParams.set(k,v)});
@@ -32,7 +32,7 @@
   try {const data=view==="live"?await api("fixtures",{live:"all"}):await api("fixtures",{date:$("match-date").value,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone});matches=data;renderFixtures();status("Updated just now · Match data provided by API-Football.");}
   catch(err){matches=[];renderFixtures();status(err.message+" Check that API_FOOTBALL_KEY is configured in Supabase.",true);}
  }
- document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));view=b.dataset.view;if(view==="date"&&!$("match-date").value)$("match-date").value=localDate;load()}));
+ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));view=b.dataset.view;if(view==="date"&&!$("match-date").value)$("match-date").value=localDate;load()}));\n document.querySelectorAll(".gender-tab").forEach(b=>b.addEventListener("click",()=>{gender=b.dataset.gender;document.querySelectorAll(".gender-tab").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});renderFixtures();}));
  $("match-date").addEventListener("change",()=>{if(view!=="live"){view="date";document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.view==="date"));load()}});
  $("refresh").addEventListener("click",load);
  load();
