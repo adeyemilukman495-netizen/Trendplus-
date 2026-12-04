@@ -98,6 +98,68 @@ a:hover,.pina-section-head>a:hover,.tp-bottom-nav a[aria-current=page]{color:#06
 input,select,textarea{background:#121222!important;color:#f7f7ff!important;border-color:rgba(224,224,255,.14)!important}
 .points-track>span,.points-fill,.xp-level-track>span,.profile-rewards-track>span{background:linear-gradient(90deg,#8b5cf6,#06b6d4)!important}
 .tp-bottom-nav a[aria-current=page],.tp-bottom-nav a.active,.short-action.is-liked{color:#06b6d4!important}
+
+/* TrendPulse signature experience: category-aware colour and tactile UI */
+:root{
+ --tp-anime:#a78bfa;--tp-film:#f472b6;--tp-sport:#22d3ee;
+ --tp-community:#34d399;--tp-reward:#fbbf24;
+ --tp-glow:0 12px 34px rgba(139,92,246,.12);
+}
+.logo{letter-spacing:-.045em!important}
+.logo span{ text-shadow:0 0 22px rgba(139,92,246,.42)!important}
+.pina-welcome,.tp-arena-hero,.tp-global-hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid rgba(139,92,246,.2)!important;
+ border-radius:24px!important;
+}
+.pina-welcome:before,.tp-arena-hero:before,.tp-global-hero:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:240px;height:240px;right:-85px;top:-110px;border-radius:50%;
+ background:radial-gradient(circle,rgba(139,92,246,.24),rgba(6,182,212,.07) 48%,transparent 72%);
+}
+.pina-featured,.pina-poster-card,.tp-sports-card,.tp-community-spotlight-grid a,
+.pulse-tile,.daily-pulse-card,.card,.panel,.battle,.stat{
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background-color .2s ease!important;
+}
+.pina-poster-card:hover,.tp-sports-card:hover,.tp-community-spotlight-grid a:hover,
+.pulse-tile:hover,.daily-pulse-card:hover,.card:hover{
+ transform:translateY(-3px);
+ border-color:rgba(6,182,212,.48)!important;
+ box-shadow:var(--tp-glow);
+}
+.pina-category-row a,.cats a,.wa-filter-chip{
+ transition:transform .18s ease,background .18s ease,border-color .18s ease!important;
+}
+.pina-category-row a:hover,.cats a:hover,.wa-filter-chip:hover{transform:translateY(-2px)}
+.tp-sports-card.tp-football-card{--category-accent:var(--tp-sport)}
+.tp-community-spotlight-grid a{--category-accent:var(--tp-community)}
+.pina-poster-card{--category-accent:var(--tp-film)}
+.pulse-tile.radar{--category-accent:var(--tp-sport)}
+.pulse-tile.battles{--category-accent:var(--tp-anime)}
+.pulse-tile.challenges{--category-accent:var(--tp-reward)}
+.tp-sports-card,.tp-community-spotlight-grid a,.pina-poster-card,.pulse-tile{
+ border-top:2px solid color-mix(in srgb,var(--category-accent,var(--tp-pulse)) 65%,transparent)!important;
+}
+button,.btn,.pina-primary,.short-action,.short-follow,.wa-create-button,.auth-submit{
+ transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important;
+}
+button:hover,.btn:hover,.pina-primary:hover,.short-follow:hover,.wa-create-button:hover,.auth-submit:hover{
+ filter:brightness(1.09);box-shadow:0 6px 22px rgba(139,92,246,.22);
+}
+button:active,.btn:active,.pina-primary:active{transform:scale(.975)}
+nav a[aria-current=page],.tp-bottom-nav a[aria-current=page]{
+ box-shadow:0 0 0 1px rgba(139,92,246,.18),0 5px 18px rgba(139,92,246,.12);
+}
+.pina-section-head h2,.pulse-hub-head h2{letter-spacing:-.04em}
+.pina-eyebrow,.pulse-tile .pulse-tag{letter-spacing:.13em}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--tp-pulse-soft)!important;
+ box-shadow:0 0 0 3px rgba(6,182,212,.12)!important;
+}
+::selection{background:rgba(139,92,246,.42);color:#fff}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style></head><body data-feature="profile"><main class="wrap profile-page"><section id="profile-auth" class="auth-screen">
   <a class="auth-brand" href="./" aria-label="TrendPulse home"><span>✦</span> TrendPulse</a>
   <div class="auth-card">
