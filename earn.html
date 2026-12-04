@@ -128,32 +128,22 @@ input:focus,select:focus,textarea:focus{
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-</style><style id="tp-side-stream-lines">
-/* Fine white stream-lines framing both screen edges; original page colours remain unchanged */
-body::before,body::after{
- content:"";position:fixed;top:0;bottom:0;width:13px;z-index:80;
- pointer-events:none;opacity:.68;
- background:
-  linear-gradient(180deg,transparent 0%,rgba(255,255,255,.08) 9%,rgba(255,255,255,.72) 31%,rgba(255,255,255,.18) 49%,rgba(255,255,255,.62) 70%,rgba(255,255,255,.08) 88%,transparent 100%) 0 0/1px 220px repeat-y,
-  linear-gradient(180deg,transparent,rgba(255,255,255,.20),transparent) 5px 0/1px 100% no-repeat,
-  linear-gradient(180deg,transparent,rgba(255,255,255,.11),transparent) 9px 0/1px 100% no-repeat;
- filter:drop-shadow(0 0 4px rgba(255,255,255,.22));
- animation:tp-side-stream-flow 12s linear infinite;
-}
-body::before{left:0}
-body::after{right:0;transform:scaleX(-1);animation-delay:-6s}
-@keyframes tp-side-stream-flow{
- from{background-position:0 0,5px 0,9px 0}
- to{background-position:0 220px,5px 0,9px 0}
-}
-@media(max-width:600px){
- body::before,body::after{width:7px;opacity:.5}
-}
-@media(prefers-reduced-motion:reduce){
- body::before,body::after{animation:none}
-}
+</style><style id="tp-side-stream-frame">
+/* Visible side-stream frame: separate overlay avoids conflicts with page pseudo-elements */
+.tp-side-stream-frame{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
+.tp-side-stream-frame i{position:absolute;top:0;bottom:0;width:2px;display:block;
+ background:linear-gradient(180deg,transparent 0%,rgba(255,255,255,.35) 12%,#fff 29%,rgba(255,255,255,.32) 48%,#fff 70%,rgba(255,255,255,.28) 88%,transparent 100%);
+ background-size:100% 220%;background-position:0 -110%;animation:tp-edge-flow 7s linear infinite;
+ box-shadow:0 0 5px rgba(255,255,255,.5),0 0 13px rgba(255,255,255,.18)}
+.tp-side-stream-frame i::after{content:"";position:absolute;top:0;bottom:0;width:1px;left:4px;
+ background:linear-gradient(180deg,transparent,rgba(255,255,255,.34),transparent)}
+.tp-side-stream-frame .tp-edge-left{left:5px}
+.tp-side-stream-frame .tp-edge-right{right:5px;animation-delay:-3.5s}
+@keyframes tp-edge-flow{from{background-position:0 -110%}to{background-position:0 110%}}
+@media(max-width:600px){.tp-side-stream-frame i{width:1.5px}.tp-side-stream-frame .tp-edge-left{left:3px}.tp-side-stream-frame .tp-edge-right{right:3px}}
+@media(prefers-reduced-motion:reduce){.tp-side-stream-frame i{animation:none;background-position:0 0}}
 </style></head>
-<body data-page="points"><header class="top"><div class="wrap bar"><a class="logo" href="./"><span aria-hidden="true">✦</span>TrendPulse</a><nav aria-label="Main"><ul><li><a href="./">Home</a></li><li><a href="./challenge.html">Daily Duel</a></li><li><a href="./battles.html">Battles</a></li></ul></nav><a class="header-profile" href="./profile.html">Profile ↗</a></div></header>
+<body data-page="points"><div class="tp-side-stream-frame" aria-hidden="true"><i class="tp-edge-left"></i><i class="tp-edge-right"></i></div><header class="top"><div class="wrap bar"><a class="logo" href="./"><span aria-hidden="true">✦</span>TrendPulse</a><nav aria-label="Main"><ul><li><a href="./">Home</a></li><li><a href="./challenge.html">Daily Duel</a></li><li><a href="./battles.html">Battles</a></li></ul></nav><a class="header-profile" href="./profile.html">Profile ↗</a></div></header>
 <main class="wrap points-page"><div class="earn-toolbar"><span class="earn-toolbar-label">YOUR POINTS & PROGRESS</span><details class="earn-settings"><summary aria-label="Open Earn settings and guide"><span class="earn-gear" aria-hidden="true">⚙</span><span>Earn guide</span><span class="earn-chevron" aria-hidden="true">⌄</span></summary><div class="earn-settings-panel"><div class="earn-settings-heading"><b>Points and progress</b><small>Go straight to a section</small></div><a href="#pulse-points"><span>✦</span><span><b>Pulse Points</b><small>See how many points you have</small></span><i>›</i></a><a href="#creator-earning"><span>▣</span><span><b>Creator rewards</b><small>Points for eligible public Shorts</small></span><i>›</i></a><a href="#daily-challenges"><span>◎</span><span><b>Daily questions</b><small>Answer daily questions</small></span><i>›</i></a><a href="#streaks"><span>🔥</span><span><b>Daily streak</b><small>Keep track of your daily visits</small></span><i>›</i></a><a href="#xp-level-heading"><span>★</span><span><b>Levels and badges</b><small>Unlock profile achievements</small></span><i>›</i></a><a href="#monthly-competitions"><span>🏆</span><span><b>Monthly challenge</b><small>Competition information</small></span><i>›</i></a><a href="#earning-guide"><span>☰</span><span><b>Ways to get points</b><small>See how points are earned</small></span><i>›</i></a></div></details></div>
 <section class="creator-studio-intro" aria-label="Creator Studio navigation"><div><span class="studio-eyebrow">YOUR TRENDPULSE PROGRESS</span><h2>Take part and build your progress.</h2><p>Complete daily challenges, share eligible Shorts and see your progress grow.</p></div><div class="studio-actions"><a href="./shorts.html">＋ Upload a Short</a><a href="./community.html">Visit the community ↗</a></div><nav class="studio-jumps" aria-label="Creator Studio sections"><a href="#daily-challenges">Challenges</a><a href="#creator-earning">Creator points</a><a href="#streaks">Streaks</a><a href="#xp-level-heading">Levels & badges</a><a href="#monthly-competitions">Competitions</a></nav></section><section class="points-hero" id="pulse-points"><p class="points-kicker">YOUR POINTS</p><h1>Collect points. <span style="color:#25f4ee">Track your progress.</span></h1><p>Answer daily questions, collect Pulse Points and unlock levels and badges on TrendPulse.</p>
 <div class="points-bucket"><div class="bucket-icon" aria-hidden="true">🪣</div><div><div class="points-number"><span id="points-total">0</span><small style="font-size:1rem;color:#aeb7c5"> / 1,000 points</small></div><div class="points-track" role="progressbar" aria-label="Progress towards full points bucket" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" id="points-progress"><span id="points-fill"></span></div><div class="points-meta"><span id="points-percent">0% complete</span><span id="points-left">1,000 to go</span></div></div></div><div class="points-notice" style="margin-top:16px;border-color:#285c56;background:#102421;color:#baf7e9"><b>When you reach 1,000 points:</b> you reach the points goal and qualify for the monthly Pulse Challenge. You can also unlock the Pulse Qualifier badge. Reaching 1,000 points is a qualification goal, not a cash balance or a guaranteed reward.</div>
