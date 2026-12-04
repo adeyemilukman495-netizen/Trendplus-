@@ -55,6 +55,7 @@ function renderRoomFilters(rooms){
 }
 searchBox?.addEventListener('input',filterRoomRows);
 let currentUser=null,activeRoom=null,activeChannel=null,typingTimer=null;
+let communityRooms=[],pendingCommunityPrompt='';
 const stamp=value=>new Date(value).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
 function appendMessage(item){
  if(feed.querySelector('[data-message="'+item.id+'"]'))return;
@@ -90,13 +91,14 @@ async function openRoom(room,alreadyMember=false){
   activeChannel=result.channel;
   if(result.status!=='SUBSCRIBED')$('#community-presence').textContent='Live connection unavailable';
   const rows=await backend.getGroupMessages(room.id);rows.forEach(appendMessage);
-  input.focus();
+  if(pendingCommunityPrompt){input.value=pendingCommunityPrompt;pendingCommunityPrompt='';input.focus()}else input.focus();
  }catch(e){alert(e.message||'Could not open this community.')}
 }
 async function drawRooms(){
  roomList.innerHTML='<p class="wa-muted">Loading all communities…</p>';
  try{
  const rooms=await backend.getGroupRooms();
+ communityRooms=rooms;
  let memberships=[];
  if(currentUser){try{memberships=await backend.getGroupRoomMemberships()}catch(error){console.warn('Could not load community memberships:',error)}}
  roomList.replaceChildren();renderRoomFilters(rooms);
@@ -127,6 +129,20 @@ form.onsubmit=async e=>{
 };
 input.addEventListener('input',()=>{if(activeChannel)backend.sendGroupTyping(activeChannel,true).catch(()=>{});});
 back.onclick=closeChat;
+document.querySelectorAll('[data-community-starter]').forEach(button=>button.addEventListener('click',()=>{
+ const topic=button.dataset.communityStarter;
+ const prompt=button.dataset.prompt||'';
+ const room=communityRooms.find(item=>String(item.category||'').toLowerCase().includes(topic));
+ if(!room){
+  if(searchBox){searchBox.value=topic;filterRoomRows()}
+  const note=document.getElementById('community-starter-note');
+  if(note)note.textContent='No '+topic+' community exists yet. Create one to start this conversation.';
+  return;
+ }
+ const member=button.dataset.member==='true';
+ pendingCommunityPrompt=prompt;
+ openRoom(room,member);
+}));
 (async()=>{
  try{
   if(!backend?.ready)throw new Error('Messaging is temporarily unavailable.');
