@@ -184,3 +184,18 @@ body:has(.gender-tabs),body:has(.tp-arena-hero),body:has(.tp-global-hero){backgr
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Restore the requested edge-stream detail as a restrained ambient accent. */
+.tp-side-stream-frame{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden;opacity:.55}
+.tp-side-stream-frame .tp-edge-left,.tp-side-stream-frame .tp-edge-right{position:absolute;top:0;bottom:0;width:2px;overflow:hidden}
+.tp-side-stream-frame .tp-edge-left{left:9px}
+.tp-side-stream-frame .tp-edge-right{right:9px}
+.tp-side-stream-frame .tp-edge-left::before,.tp-side-stream-frame .tp-edge-right::before{
+ content:"";position:absolute;left:0;top:-28%;height:28%;width:2px;
+ background:linear-gradient(180deg,transparent,#fff 28%,rgba(255,255,255,.92) 72%,transparent);
+ filter:drop-shadow(0 0 5px rgba(255,255,255,.8));animation:tp-edge-stream 5.6s linear infinite;
+}
+.tp-side-stream-frame .tp-edge-right::before{animation-delay:-2.8s}
+@keyframes tp-edge-stream{to{transform:translateY(460%)}}
+@media(max-width:600px){.tp-side-stream-frame .tp-edge-left{left:3px}.tp-side-stream-frame .tp-edge-right{right:3px}}
+@media(prefers-reduced-motion:reduce){.tp-side-stream-frame .tp-edge-left::before,.tp-side-stream-frame .tp-edge-right::before{animation:none;top:18%;height:64%;opacity:.35}}
