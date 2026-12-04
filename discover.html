@@ -115,32 +115,22 @@ input:focus,select:focus,textarea:focus{
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-</style><style id="tp-side-stream-lines">
-/* Fine white stream-lines framing both screen edges; original page colours remain unchanged */
-body::before,body::after{
- content:"";position:fixed;top:0;bottom:0;width:13px;z-index:80;
- pointer-events:none;opacity:.68;
- background:
-  linear-gradient(180deg,transparent 0%,rgba(255,255,255,.08) 9%,rgba(255,255,255,.72) 31%,rgba(255,255,255,.18) 49%,rgba(255,255,255,.62) 70%,rgba(255,255,255,.08) 88%,transparent 100%) 0 0/1px 220px repeat-y,
-  linear-gradient(180deg,transparent,rgba(255,255,255,.20),transparent) 5px 0/1px 100% no-repeat,
-  linear-gradient(180deg,transparent,rgba(255,255,255,.11),transparent) 9px 0/1px 100% no-repeat;
- filter:drop-shadow(0 0 4px rgba(255,255,255,.22));
- animation:tp-side-stream-flow 12s linear infinite;
-}
-body::before{left:0}
-body::after{right:0;transform:scaleX(-1);animation-delay:-6s}
-@keyframes tp-side-stream-flow{
- from{background-position:0 0,5px 0,9px 0}
- to{background-position:0 220px,5px 0,9px 0}
-}
-@media(max-width:600px){
- body::before,body::after{width:7px;opacity:.5}
-}
-@media(prefers-reduced-motion:reduce){
- body::before,body::after{animation:none}
-}
+</style><style id="tp-side-stream-frame">
+/* Visible side-stream frame: separate overlay avoids conflicts with page pseudo-elements */
+.tp-side-stream-frame{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
+.tp-side-stream-frame i{position:absolute;top:0;bottom:0;width:2px;display:block;
+ background:linear-gradient(180deg,transparent 0%,rgba(255,255,255,.35) 12%,#fff 29%,rgba(255,255,255,.32) 48%,#fff 70%,rgba(255,255,255,.28) 88%,transparent 100%);
+ background-size:100% 220%;background-position:0 -110%;animation:tp-edge-flow 7s linear infinite;
+ box-shadow:0 0 5px rgba(255,255,255,.5),0 0 13px rgba(255,255,255,.18)}
+.tp-side-stream-frame i::after{content:"";position:absolute;top:0;bottom:0;width:1px;left:4px;
+ background:linear-gradient(180deg,transparent,rgba(255,255,255,.34),transparent)}
+.tp-side-stream-frame .tp-edge-left{left:5px}
+.tp-side-stream-frame .tp-edge-right{right:5px;animation-delay:-3.5s}
+@keyframes tp-edge-flow{from{background-position:0 -110%}to{background-position:0 110%}}
+@media(max-width:600px){.tp-side-stream-frame i{width:1.5px}.tp-side-stream-frame .tp-edge-left{left:3px}.tp-side-stream-frame .tp-edge-right{right:3px}}
+@media(prefers-reduced-motion:reduce){.tp-side-stream-frame i{animation:none;background-position:0 0}}
 </style></head>
-<body data-feature="catalog" data-page="discover" data-cat="">
+<body data-feature="catalog" data-page="discover" data-cat=""><div class="tp-side-stream-frame" aria-hidden="true"><i class="tp-edge-left"></i><i class="tp-edge-right"></i></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <main id="main" class="discover-page">
