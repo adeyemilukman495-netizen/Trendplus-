@@ -128,6 +128,30 @@ input:focus,select:focus,textarea:focus{
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+</style><style id="tp-side-stream-lines">
+/* Fine white stream-lines framing both screen edges; original page colours remain unchanged */
+body::before,body::after{
+ content:"";position:fixed;top:0;bottom:0;width:13px;z-index:80;
+ pointer-events:none;opacity:.68;
+ background:
+  linear-gradient(180deg,transparent 0%,rgba(255,255,255,.08) 9%,rgba(255,255,255,.72) 31%,rgba(255,255,255,.18) 49%,rgba(255,255,255,.62) 70%,rgba(255,255,255,.08) 88%,transparent 100%) 0 0/1px 220px repeat-y,
+  linear-gradient(180deg,transparent,rgba(255,255,255,.20),transparent) 5px 0/1px 100% no-repeat,
+  linear-gradient(180deg,transparent,rgba(255,255,255,.11),transparent) 9px 0/1px 100% no-repeat;
+ filter:drop-shadow(0 0 4px rgba(255,255,255,.22));
+ animation:tp-side-stream-flow 12s linear infinite;
+}
+body::before{left:0}
+body::after{right:0;transform:scaleX(-1);animation-delay:-6s}
+@keyframes tp-side-stream-flow{
+ from{background-position:0 0,5px 0,9px 0}
+ to{background-position:0 220px,5px 0,9px 0}
+}
+@media(max-width:600px){
+ body::before,body::after{width:7px;opacity:.5}
+}
+@media(prefers-reduced-motion:reduce){
+ body::before,body::after{animation:none}
+}
 </style></head>
 <body data-page="points"><header class="top"><div class="wrap bar"><a class="logo" href="./"><span aria-hidden="true">✦</span>TrendPulse</a><nav aria-label="Main"><ul><li><a href="./">Home</a></li><li><a href="./challenge.html">Daily Duel</a></li><li><a href="./battles.html">Battles</a></li></ul></nav><a class="header-profile" href="./profile.html">Profile ↗</a></div></header>
 <main class="wrap points-page"><div class="earn-toolbar"><span class="earn-toolbar-label">YOUR POINTS & PROGRESS</span><details class="earn-settings"><summary aria-label="Open Earn settings and guide"><span class="earn-gear" aria-hidden="true">⚙</span><span>Earn guide</span><span class="earn-chevron" aria-hidden="true">⌄</span></summary><div class="earn-settings-panel"><div class="earn-settings-heading"><b>Points and progress</b><small>Go straight to a section</small></div><a href="#pulse-points"><span>✦</span><span><b>Pulse Points</b><small>See how many points you have</small></span><i>›</i></a><a href="#creator-earning"><span>▣</span><span><b>Creator rewards</b><small>Points for eligible public Shorts</small></span><i>›</i></a><a href="#daily-challenges"><span>◎</span><span><b>Daily questions</b><small>Answer daily questions</small></span><i>›</i></a><a href="#streaks"><span>🔥</span><span><b>Daily streak</b><small>Keep track of your daily visits</small></span><i>›</i></a><a href="#xp-level-heading"><span>★</span><span><b>Levels and badges</b><small>Unlock profile achievements</small></span><i>›</i></a><a href="#monthly-competitions"><span>🏆</span><span><b>Monthly challenge</b><small>Competition information</small></span><i>›</i></a><a href="#earning-guide"><span>☰</span><span><b>Ways to get points</b><small>See how points are earned</small></span><i>›</i></a></div></details></div>
