@@ -74,7 +74,7 @@ body[data-feature="profile"] .profile-settings:not([hidden]){position:fixed;inse
 .profile-settings .settings-signout{display:block;width:min(calc(100% - 36px),724px);min-height:48px;margin:10px auto 40px;border:1px solid #fe2c5540;border-radius:12px;background:#fe2c5512;color:#ff647e;font-weight:800}
 @media(min-width:700px){.profile-settings .settings-menu{padding-inline:24px}.profile-settings .settings-hero{padding-inline:max(24px,calc((100vw - 712px)/2))}}
 </style>
-<link rel="stylesheet" href="./tp-design.css?v=20261129-unified2">
+<link rel="stylesheet" href="./tp-design.css?v=20261204-violetcyan">
 <link rel="stylesheet" href="./mobile-repair.css?v=20261202-mobile-pass3">
 <style id="tp-smarttext-settings-style">
 #smart-text-settings .settings-option select{max-width:55%;min-width:145px;padding:9px 10px;border:1px solid #343a45;border-radius:10px;background:#1b2029;color:#f5f5f5;font:inherit;font-size:.78rem}
@@ -83,7 +83,22 @@ body[data-feature="profile"] .profile-settings:not([hidden]){position:fixed;inse
 #smart-text-settings .tp-smarttext-preview p{margin:7px 0 0;color:#f5f5f5;line-height:1.55}
 @media(max-width:420px){#smart-text-settings .settings-option{align-items:flex-start;flex-direction:column}#smart-text-settings .settings-option select{max-width:100%;width:100%}}
 </style>
-</head><body data-feature="profile"><main class="wrap profile-page"><section id="profile-auth" class="auth-screen">
+<style id="tp-lively-palette">
+:root{color-scheme:dark!important;--bg:#10101b!important;--background:#10101b!important;--surface:#1c1c2d!important;--panel:#1c1c2d!important;--card:#1c1c2d!important;--line:rgba(224,224,255,.14)!important;--border:rgba(224,224,255,.14)!important;--text:#f7f7ff!important;--muted:#b9b9d0!important;--accent:#8b5cf6!important;--primary:#8b5cf6!important;--pina-cyan:#06b6d4!important;--pina-pink:#ec4899!important}
+html,body{background:#10101b!important;color:#f7f7ff!important}
+header.top,footer,.tp-bottom-nav,.return-panel,.return-card,.pina-feature-links>a,.card,.panel,.field,.points-card,.auth-card{background-color:#1c1c2d!important;border-color:rgba(224,224,255,.14)!important}
+.logo span,.pina-eyebrow,.return-kicker,.pulse-tile .pulse-tag,.kicker,.eyebrow,.community-eyebrow,.studio-eyebrow{color:#8b5cf6!important}
+.btn,.header-profile,.pina-search button,.return-profile-link,.tp-bottom-nav a[aria-current=page],nav a[aria-current=page],button[type=submit],.auth-submit,.auth-google,.shorts-create,.wa-create-button,.wa-create-submit,.wa-signin-button,.publish-short,.short-follow,.short-creator-follow,.studio-actions a:first-child,.community-hero-links a:first-child{background:#8b5cf6!important;color:#fff!important;border-color:#8b5cf6!important}
+a:hover,.pina-section-head>a:hover,.tp-bottom-nav a[aria-current=page]{color:#06b6d4!important}
+.pulse-tile.battles .pulse-tag,.pina-welcome h1 span,.page-h em,.points-number{color:#06b6d4!important}
+.pulse-tile.challenges .pulse-tag,.daily-pulse-card.battle .daily-pulse-label{color:#ec4899!important}
+.pina-welcome,.pina-section,.return-hub,.points-hero{background-color:#10101b!important}
+.pina-welcome{background:linear-gradient(115deg,#1c1c2d,#10101b)!important}
+.pina-search,.discover-search-panel,.points-card,.points-bucket,.xp-level-card,.daily-pulse-card,.return-panel,.return-card{background:#1c1c2d!important;border-color:rgba(224,224,255,.14)!important}
+input,select,textarea{background:#121222!important;color:#f7f7ff!important;border-color:rgba(224,224,255,.14)!important}
+.points-track>span,.points-fill,.xp-level-track>span,.profile-rewards-track>span{background:linear-gradient(90deg,#8b5cf6,#06b6d4)!important}
+.tp-bottom-nav a[aria-current=page],.tp-bottom-nav a.active,.short-action.is-liked{color:#06b6d4!important}
+</style></head><body data-feature="profile"><main class="wrap profile-page"><section id="profile-auth" class="auth-screen">
   <a class="auth-brand" href="./" aria-label="TrendPulse home"><span>✦</span> TrendPulse</a>
   <div class="auth-card">
     <div class="auth-heading"><p class="auth-kicker">YOUR COMMUNITY STARTS HERE</p><h1 id="auth-title">Welcome back</h1><p id="auth-subtitle">Sign in to continue to TrendPulse.</p></div>
