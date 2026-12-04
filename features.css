@@ -907,3 +907,13 @@ body[data-feature="shorts"] .shorts-feed-hint{
  z-index:29!important;display:block!important;visibility:visible!important;opacity:1!important;
  pointer-events:none!important;
 }
+
+/* Shorts feed: show only Follow, Like, Share and Save; reveal Download on long press. */
+body[data-feature="shorts"] .short-actions{gap:13px;bottom:calc(112px + env(safe-area-inset-bottom))}
+body[data-feature="shorts"] .short-actions .short-follow{width:48px;height:48px;min-height:48px;padding:0;border:1px solid #ffffff24;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:#141824b8;color:#fff;font-size:1.35rem;box-shadow:0 5px 18px #0004;backdrop-filter:blur(10px)}
+body[data-feature="shorts"] .short-actions .short-follow small{font-size:.58rem;font-weight:700;color:#fff}
+.short-press-menu{position:absolute;z-index:20;min-width:180px;padding:8px;border:1px solid #ffffff25;border-radius:15px;background:#171923f5;box-shadow:0 12px 40px #0009;backdrop-filter:blur(16px)}
+.short-press-menu[hidden]{display:none!important}
+.short-press-download{display:flex;align-items:center;gap:12px;width:100%;padding:13px 15px;border:0;border-radius:10px;background:transparent;color:#fff;text-align:left;font:700 14px system-ui}
+.short-press-download:hover{background:#ffffff12}
+.short-press-download[hidden]{display:none!important}
