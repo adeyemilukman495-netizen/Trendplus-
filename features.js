@@ -56,6 +56,7 @@ function renderRoomFilters(rooms){
 searchBox?.addEventListener('input',filterRoomRows);
 let currentUser=null,activeRoom=null,activeChannel=null,typingTimer=null;
 let communityRooms=[],pendingCommunityPrompt='';
+let communityMemberships=[];
 const stamp=value=>new Date(value).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
 function appendMessage(item){
  if(feed.querySelector('[data-message="'+item.id+'"]'))return;
@@ -101,6 +102,7 @@ async function drawRooms(){
  communityRooms=rooms;
  let memberships=[];
  if(currentUser){try{memberships=await backend.getGroupRoomMemberships()}catch(error){console.warn('Could not load community memberships:',error)}}
+ communityMemberships=memberships;
  roomList.replaceChildren();renderRoomFilters(rooms);
  if(!rooms.length){const empty=document.createElement('div');empty.className='wa-empty-communities';empty.innerHTML='<strong>No communities yet</strong><p>Be the first to create one and start a conversation.</p>';roomList.append(empty);return}
  rooms.forEach(room=>{
@@ -139,7 +141,7 @@ document.querySelectorAll('[data-community-starter]').forEach(button=>button.add
   if(note)note.textContent='No '+topic+' community exists yet. Create one to start this conversation.';
   return;
  }
- const member=button.dataset.member==='true';
+ const member=communityMemberships.includes(room.id);
  pendingCommunityPrompt=prompt;
  openRoom(room,member);
 }));
