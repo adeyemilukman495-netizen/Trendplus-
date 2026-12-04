@@ -8,4 +8,66 @@ html,body{background:#10101b!important;color:#f7f7ff!important}
 .tp-arena-hero h1 span,.tp-global-hero h1 span,.tp-global-stats strong{color:#06b6d4!important}
 input,select,textarea{background:#121222!important;color:#f7f7ff!important;border-color:rgba(224,224,255,.14)!important}
 .tp-bottom-nav a[aria-current=page],.tp-bottom-nav a.active{color:#06b6d4!important}
+
+/* TrendPulse signature experience: category-aware colour and tactile UI */
+:root{
+ --tp-anime:#a78bfa;--tp-film:#f472b6;--tp-sport:#22d3ee;
+ --tp-community:#34d399;--tp-reward:#fbbf24;
+ --tp-glow:0 12px 34px rgba(139,92,246,.12);
+}
+.logo{letter-spacing:-.045em!important}
+.logo span{ text-shadow:0 0 22px rgba(139,92,246,.42)!important}
+.pina-welcome,.tp-arena-hero,.tp-global-hero{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid rgba(139,92,246,.2)!important;
+ border-radius:24px!important;
+}
+.pina-welcome:before,.tp-arena-hero:before,.tp-global-hero:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:240px;height:240px;right:-85px;top:-110px;border-radius:50%;
+ background:radial-gradient(circle,rgba(139,92,246,.24),rgba(6,182,212,.07) 48%,transparent 72%);
+}
+.pina-featured,.pina-poster-card,.tp-sports-card,.tp-community-spotlight-grid a,
+.pulse-tile,.daily-pulse-card,.card,.panel,.battle,.stat{
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background-color .2s ease!important;
+}
+.pina-poster-card:hover,.tp-sports-card:hover,.tp-community-spotlight-grid a:hover,
+.pulse-tile:hover,.daily-pulse-card:hover,.card:hover{
+ transform:translateY(-3px);
+ border-color:rgba(6,182,212,.48)!important;
+ box-shadow:var(--tp-glow);
+}
+.pina-category-row a,.cats a,.wa-filter-chip{
+ transition:transform .18s ease,background .18s ease,border-color .18s ease!important;
+}
+.pina-category-row a:hover,.cats a:hover,.wa-filter-chip:hover{transform:translateY(-2px)}
+.tp-sports-card.tp-football-card{--category-accent:var(--tp-sport)}
+.tp-community-spotlight-grid a{--category-accent:var(--tp-community)}
+.pina-poster-card{--category-accent:var(--tp-film)}
+.pulse-tile.radar{--category-accent:var(--tp-sport)}
+.pulse-tile.battles{--category-accent:var(--tp-anime)}
+.pulse-tile.challenges{--category-accent:var(--tp-reward)}
+.tp-sports-card,.tp-community-spotlight-grid a,.pina-poster-card,.pulse-tile{
+ border-top:2px solid color-mix(in srgb,var(--category-accent,var(--tp-pulse)) 65%,transparent)!important;
+}
+button,.btn,.pina-primary,.short-action,.short-follow,.wa-create-button,.auth-submit{
+ transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important;
+}
+button:hover,.btn:hover,.pina-primary:hover,.short-follow:hover,.wa-create-button:hover,.auth-submit:hover{
+ filter:brightness(1.09);box-shadow:0 6px 22px rgba(139,92,246,.22);
+}
+button:active,.btn:active,.pina-primary:active{transform:scale(.975)}
+nav a[aria-current=page],.tp-bottom-nav a[aria-current=page]{
+ box-shadow:0 0 0 1px rgba(139,92,246,.18),0 5px 18px rgba(139,92,246,.12);
+}
+.pina-section-head h2,.pulse-hub-head h2{letter-spacing:-.04em}
+.pina-eyebrow,.pulse-tile .pulse-tag{letter-spacing:.13em}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--tp-pulse-soft)!important;
+ box-shadow:0 0 0 3px rgba(6,182,212,.12)!important;
+}
+::selection{background:rgba(139,92,246,.42);color:#fff}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style></head><body class="tp-global-page"><header class="tp-global-header"><a href="./" class="tp-global-brand">✦ TrendPulse</a><nav><a href="./tournaments.html">Fan Tournaments</a><a href="./football.html">Football</a><a href="./community.html">Community</a></nav><a href="./profile.html">Profile</a></header><main class="tp-global-wrap"><section class="tp-global-hero"><p class="tp-global-kicker">THE WORLD IS TALKING</p><h1>See what fans are discussing <span>around the world.</span></h1><p>Explore public topics shared by TrendPulse members, grouped by country and interest. Country-level only — no precise location tracking.</p><div class="tp-global-stats"><div><strong id="global-topic-count">—</strong><span>topics shared</span></div><div><strong id="global-country-count">—</strong><span>countries</span></div><div><strong>4</strong><span>categories</span></div></div></section><section class="tp-global-controls"><div><p class="tp-global-kicker">LIVE COMMUNITY ACTIVITY</p><h2>Explore the map</h2></div><select id="global-category-filter"><option value="all">All interests</option><option>Football</option><option>Entertainment</option><option>Gaming</option><option>Technology</option></select></section><div class="tp-global-layout"><section class="tp-global-map-card"><div class="tp-global-map-top"><strong>Community activity by country</strong><span>● Refreshes live</span></div><div id="global-pulse-map" aria-label="World map showing country-level activity"><div class="tp-map-loading">Loading map…</div></div><p class="tp-map-footnote">Markers show country-level community posts, not population or national search rankings.</p></section><aside class="tp-global-side"><div class="tp-global-panel"><h3>Most active countries</h3><div id="global-country-list">Loading…</div></div><div class="tp-global-panel"><h3>Latest conversations</h3><div id="global-topic-feed">Loading…</div></div></aside></div><section class="tp-global-share"><div><p class="tp-global-kicker">ADD YOUR VOICE</p><h2>What is everyone talking about where you are?</h2><p>Choose your country and share a public topic. Do not include personal details.</p></div><form id="global-topic-form"><label>Your country<select id="global-country" required><option value="">Choose country</option><option value="NG|Nigeria">Nigeria</option><option value="GH|Ghana">Ghana</option><option value="ZA|South Africa">South Africa</option><option value="KE|Kenya">Kenya</option><option value="EG|Egypt">Egypt</option><option value="GB|United Kingdom">United Kingdom</option><option value="US|United States">United States</option><option value="CA|Canada">Canada</option><option value="BR|Brazil">Brazil</option><option value="MX|Mexico">Mexico</option><option value="AR|Argentina">Argentina</option><option value="FR|France">France</option><option value="DE|Germany">Germany</option><option value="ES|Spain">Spain</option><option value="IT|Italy">Italy</option><option value="TR|Türkiye">Türkiye</option><option value="IN|India">India</option><option value="PK|Pakistan">Pakistan</option><option value="BD|Bangladesh">Bangladesh</option><option value="JP|Japan">Japan</option><option value="KR|South Korea">South Korea</option><option value="CN|China">China</option><option value="ID|Indonesia">Indonesia</option><option value="PH|Philippines">Philippines</option><option value="AU|Australia">Australia</option><option value="NZ|New Zealand">New Zealand</option><option value="UG|Uganda">Uganda</option><option value="TZ|Tanzania">Tanzania</option><option value="ET|Ethiopia">Ethiopia</option><option value="MA|Morocco">Morocco</option><option value="CI|Côte d’Ivoire">Côte d’Ivoire</option><option value="SN|Senegal">Senegal</option><option value="CM|Cameroon">Cameroon</option><option value="NL|Netherlands">Netherlands</option><option value="PT|Portugal">Portugal</option><option value="SE|Sweden">Sweden</option><option value="NO|Norway">Norway</option><option value="PL|Poland">Poland</option><option value="UA|Ukraine">Ukraine</option><option value="SA|Saudi Arabia">Saudi Arabia</option><option value="AE|United Arab Emirates">United Arab Emirates</option><option value="TH|Thailand">Thailand</option><option value="VN|Vietnam">Vietnam</option><option value="MY|Malaysia">Malaysia</option><option value="SG|Singapore">Singapore</option><option value="IE|Ireland">Ireland</option></select></label><label>Category<select id="global-topic-category"><option>Football</option><option>Entertainment</option><option>Gaming</option><option>Technology</option></select></label><label>What's trending?<input id="global-topic-text" maxlength="120" minlength="3" required placeholder="e.g. Champions League, new anime season…"></label><button class="tp-global-submit" type="submit">Share topic</button><p id="global-topic-status" role="status">Sign in is required. Up to 6 topics per account every 24 hours.</p></form></section></main><nav class="tp-bottom-nav" aria-label="Main navigation"><a href="./"><span>🏠</span><small>Home</small></a><a href="./discover.html"><span>🔍</span><small>Discover</small></a><a href="./shorts.html"><span>▶️</span><small>Shorts</small></a><a href="./community.html"><span>👥</span><small>Community</small></a><a href="./football.html"><span>⚽</span><small>Football</small></a><a href="./profile.html"><span>👤</span><small>Profile</small></a></nav><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./supabase-config.js"></script><script src="./backend-client.js"></script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="./navigation.js"></script><script src="./global-pulse.js"></script></body></html>
