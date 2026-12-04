@@ -196,7 +196,29 @@ input:focus,select:focus,textarea:focus{
 @keyframes tp-edge-flow{from{background-position:0 -110%}to{background-position:0 110%}}
 @media(max-width:600px){.tp-side-stream-frame i{width:1.5px}.tp-side-stream-frame .tp-edge-left{left:3px}.tp-side-stream-frame .tp-edge-right{right:3px}}
 @media(prefers-reduced-motion:reduce){.tp-side-stream-frame i{animation:none;background-position:0 0}}
-</style></head>
+</style><style id="tp-first-action-style">
+.tp-first-action{padding:1rem 0 1.8rem}
+.tp-first-action-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:1rem;align-items:stretch;padding:clamp(1.1rem,3vw,1.7rem);border:1px solid rgba(139,92,246,.35);border-radius:24px;background:radial-gradient(ellipse at 10% 0,rgba(139,92,246,.2),transparent 58%),linear-gradient(135deg,#211d36,#171b2b)}
+.tp-first-action-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.tp-first-action-kicker{margin:0 0 .55rem;color:#a78bfa;font-size:.72rem;font-weight:900;letter-spacing:.16em}
+.tp-first-action-copy h2{margin:.1rem 0 .6rem;font-size:clamp(1.8rem,4vw,2.65rem);letter-spacing:-.045em}
+.tp-first-action-copy h2 span{color:#22d3ee}
+.tp-first-action-copy>p:not(.tp-first-action-kicker){max-width:44ch;margin:0 0 1rem;color:#c6c5d8}
+.tp-first-action-primary{display:inline-flex;align-items:center;gap:.7rem;padding:.82rem 1.1rem;border-radius:999px;background:#8b5cf6;color:white!important;text-decoration:none;font-weight:850;box-shadow:0 8px 25px rgba(139,92,246,.25)}
+.tp-first-action-primary:hover{filter:brightness(1.1)}
+.tp-first-action-copy>small{margin-top:.65rem;color:#b9b9d0;font-size:.76rem}
+.tp-first-action-choices{display:grid;gap:.6rem;align-content:center}
+.tp-first-action-choices>a{display:grid;grid-template-columns:2.3rem 1fr auto;gap:.65rem;align-items:center;padding:.85rem;border:1px solid rgba(224,224,255,.12);border-radius:15px;background:rgba(12,13,25,.5);text-decoration:none}
+.tp-first-action-choices>a>span:first-child{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:12px;background:rgba(139,92,246,.2);font-size:1.15rem}
+.tp-first-action-choices b,.tp-first-action-choices small{display:block}
+.tp-first-action-choices b{font-size:.92rem}
+.tp-first-action-choices small{margin-top:.12rem;color:#b9b9d0;font-size:.76rem}
+.tp-first-action-choices strong{color:#22d3ee}
+.tp-first-action-choices>a:hover{border-color:rgba(34,211,238,.5);transform:translateY(-1px)}
+@media(max-width:720px){.tp-first-action-inner{grid-template-columns:1fr}.tp-first-action-choices{margin-top:.2rem}}
+@media(prefers-reduced-motion:reduce){.tp-first-action-choices>a{transition:none}}
+</style>
+</head>
 <body data-page="home" data-cat=""><div class="tp-side-stream-frame" aria-hidden="true"><i class="tp-edge-left"></i><i class="tp-edge-right"></i></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
@@ -210,6 +232,22 @@ input:focus,select:focus,textarea:focus{
   <p class="pina-search-status" id="tvmaze-status" aria-live="polite">Search the entertainment catalogue by title.</p>
   <div class="pina-search-results grid" id="tvmaze-results"></div>
 </div></section>
+<section class="tp-first-action" aria-labelledby="tp-first-action-title">
+  <div class="wrap tp-first-action-inner">
+    <div class="tp-first-action-copy">
+      <p class="tp-first-action-kicker">YOUR FIRST MOVE</p>
+      <h2 id="tp-first-action-title">Don't just scroll. <span>Take part.</span></h2>
+      <p>Try one activity now. You can play as a guest, explore public spaces and sign in when you want to join in.</p>
+      <a class="tp-first-action-primary" href="./challenge.html">⚡ Play today's Daily Duel <span aria-hidden="true">→</span></a>
+      <small>No account needed to try the daily questions.</small>
+    </div>
+    <div class="tp-first-action-choices" aria-label="More ways to take part">
+      <a href="./shorts.html"><span aria-hidden="true">▶</span><span><b>Watch Shorts</b><small>Discover what creators are sharing</small></span><strong>→</strong></a>
+      <a href="./community.html"><span aria-hidden="true">◎</span><span><b>Explore communities</b><small>Find conversations around your interests</small></span><strong>→</strong></a>
+      <a href="./tournaments.html"><span aria-hidden="true">🏆</span><span><b>Fan tournaments</b><small>Explore competitions and settle debates</small></span><strong>→</strong></a>
+    </div>
+  </div>
+</section>
 <section class="pina-featured-section"><div class="wrap"><div id="home-featured" class="pina-featured"><div class="pina-featured-copy"><span class="pina-label">FEATURED DISCOVERY</span><h2>Find your next favourite</h2><p>Explore stories, series and characters worth discovering.</p><a class="pina-primary" href="./discover.html">Explore the catalogue <span>→</span></a></div><div class="pina-featured-art" aria-hidden="true"><span>✦</span></div></div></div></section>
 
 <section class="tp-sports-hub" aria-labelledby="tp-sports-hub-title"><div class="wrap"><div class="pina-section-head"><div><p class="pina-eyebrow">SPORTS + ENTERTAINMENT</p><h2 id="tp-sports-hub-title">One place for every passion</h2><p>From the latest film and anime discoveries to football scores and matchday updates, explore it all on TrendPulse.</p></div><a href="./football.html">Football Live Centre <span>→</span></a></div><div class="tp-sports-grid"><a class="tp-sports-card tp-football-card" href="./football.html"><span class="tp-sports-icon" aria-hidden="true">⚽</span><span class="tp-sports-label">FOOTBALL LIVE</span><strong>Follow the matchday</strong><small>Live scores, upcoming fixtures, results, match events and league tables.</small><b>Open Football <span>→</span></b></a><a class="tp-sports-card" href="./sports.html"><span class="tp-sports-icon" aria-hidden="true">🏆</span><span class="tp-sports-label">SPORTS DISCOVERY</span><strong>Explore more sports</strong><small>Discover sports topics and follow the stories gaining attention.</small><b>Explore Sports <span>→</span></b></a><a class="tp-sports-card" href="./discover.html"><span class="tp-sports-icon" aria-hidden="true">✦</span><span class="tp-sports-label">ENTERTAINMENT</span><strong>Find your next favourite</strong><small>Browse movies, anime, series, dramas, music and gaming.</small><b>Discover more <span>→</span></b></a></div></div></section>
