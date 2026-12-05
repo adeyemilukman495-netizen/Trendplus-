@@ -199,3 +199,23 @@ body:has(.gender-tabs),body:has(.tp-arena-hero),body:has(.tp-global-hero){backgr
 @keyframes tp-edge-stream{to{transform:translateY(460%)}}
 @media(max-width:600px){.tp-side-stream-frame .tp-edge-left{left:3px}.tp-side-stream-frame .tp-edge-right{right:3px}}
 @media(prefers-reduced-motion:reduce){.tp-side-stream-frame .tp-edge-left::before,.tp-side-stream-frame .tp-edge-right::before{animation:none;top:18%;height:64%;opacity:.35}}
+
+/* Final polish: accessible focus, consistent interaction feedback and navigation state. */
+:root{color-scheme:dark}
+html{scroll-behavior:smooth}
+a,button,[role="button"],input,select,textarea{-webkit-tap-highlight-color:transparent}
+:where(a,button,[role="button"],input,select,textarea):focus-visible{
+ outline:2px solid var(--tp-cyan,#53e4ed)!important;
+ outline-offset:3px!important;
+}
+button,a,[role="button"]{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.tp-bottom-nav a[aria-current="page"],.tp-bottom-nav a.active{
+ color:var(--tp-cyan,#53e4ed)!important;
+ background:rgba(83,228,237,.09)!important;
+ border-radius:12px;
+}
+.tp-bottom-nav a[aria-current="page"] span,.tp-bottom-nav a.active span{
+ filter:drop-shadow(0 0 8px rgba(83,228,237,.45));
+}
+img{max-width:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
