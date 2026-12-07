@@ -1,56 +1,56 @@
 {
   "source": "Google Trends RSS · Nigeria",
-  "updated_at": "2026-12-06T19:16:25.744Z",
+  "updated_at": "2026-12-07T01:43:29.994Z",
   "items": [
     {
-      "title": "milan vs parma",
+      "title": "thunder vs lakers",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=thunder%20vs%20lakers"
+    },
+    {
+      "title": "agape gospel band accident",
       "traffic": "1000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=milan%20vs%20parma"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=agape%20gospel%20band%20accident"
     },
     {
-      "title": "judge",
+      "title": "alan ritchson american idol audition",
       "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=judge"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=alan%20ritchson%20american%20idol%20audition"
     },
     {
-      "title": "barcelona vs man city",
+      "title": "jazz vs bucks",
       "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=barcelona%20vs%20man%20city"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=jazz%20vs%20bucks"
     },
     {
-      "title": "paok",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=paok"
+      "title": "atlético madrid vs real betis standings",
+      "traffic": "20000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=atl%C3%A9tico%20madrid%20vs%20real%20betis%20standings"
     },
     {
-      "title": "vladimir putin",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=vladimir%20putin"
-    },
-    {
-      "title": "juventus fc",
+      "title": "nnpcl refinery edo state announcement",
       "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=juventus%20fc"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=nnpcl%20refinery%20edo%20state%20announcement"
     },
     {
-      "title": "rennes",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=rennes"
+      "title": "isco",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=isco"
     },
     {
-      "title": "marseille vs nice",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=marseille%20vs%20nice"
+      "title": "rockets vs suns",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=rockets%20vs%20suns"
     },
     {
-      "title": "trabzonspor vs çorum fk standings",
-      "traffic": "500+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=trabzonspor%20vs%20%C3%A7orum%20fk%20standings"
+      "title": "nice fc",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=nice%20fc"
     },
     {
-      "title": "journalist",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=journalist"
+      "title": "girona vs valladolid",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=girona%20vs%20valladolid"
     }
   ]
 }
