@@ -1,16 +1,41 @@
 {
   "source": "Google Trends RSS · Nigeria",
-  "updated_at": "2026-12-10T02:07:29.595Z",
+  "updated_at": "2026-12-10T08:28:53.267Z",
   "items": [
+    {
+      "title": "jurriën timber",
+      "traffic": "2000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=jurri%C3%ABn%20timber"
+    },
+    {
+      "title": "cole palmer chelsea",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=cole%20palmer%20chelsea"
+    },
+    {
+      "title": "state police",
+      "traffic": "500+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=state%20police"
+    },
+    {
+      "title": "federal competition and consumer protection commission",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=federal%20competition%20and%20consumer%20protection%20commission"
+    },
+    {
+      "title": "xiaomi 18",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=xiaomi%2018"
+    },
+    {
+      "title": "refinery",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=refinery"
+    },
     {
       "title": "borussia dortmund vs inter milan standings",
       "traffic": "2000+",
       "url": "https://trends.google.com/trends/explore?geo=NG&q=borussia%20dortmund%20vs%20inter%20milan%20standings"
-    },
-    {
-      "title": "max dowman",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=max%20dowman"
     },
     {
       "title": "champion table",
@@ -18,39 +43,14 @@
       "url": "https://trends.google.com/trends/explore?geo=NG&q=champion%20table"
     },
     {
-      "title": "lille fc",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=lille%20fc"
-    },
-    {
-      "title": "psv",
+      "title": "arsenal fixtures",
       "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=psv"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=arsenal%20fixtures"
     },
     {
-      "title": "arda güler",
+      "title": "max dowman",
       "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=arda%20g%C3%BCler"
-    },
-    {
-      "title": "pepê",
-      "traffic": "1000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=pep%C3%AA"
-    },
-    {
-      "title": "fenerbahçe",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=fenerbah%C3%A7e"
-    },
-    {
-      "title": "top scorer in champions league",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=top%20scorer%20in%20champions%20league"
-    },
-    {
-      "title": "rayo vs athletic",
-      "traffic": "1000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=rayo%20vs%20athletic"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=max%20dowman"
     }
   ]
 }
