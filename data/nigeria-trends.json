@@ -1,10 +1,45 @@
 {
   "source": "Google Trends RSS · Nigeria",
-  "updated_at": "2026-12-11T02:02:40.529Z",
+  "updated_at": "2026-12-11T08:14:11.124Z",
   "items": [
     {
+      "title": "opay",
+      "traffic": "5000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=opay"
+    },
+    {
+      "title": "lakers vs jazz",
+      "traffic": "500+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=lakers%20vs%20jazz"
+    },
+    {
+      "title": "warriors vs nuggets",
+      "traffic": "1000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=warriors%20vs%20nuggets"
+    },
+    {
+      "title": "dollar to naira",
+      "traffic": "500+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=dollar%20to%20naira"
+    },
+    {
+      "title": "heat vs cavaliers",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=heat%20vs%20cavaliers"
+    },
+    {
+      "title": "2027 bah rates",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=2027%20bah%20rates"
+    },
+    {
+      "title": "76ers vs pistons",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=76ers%20vs%20pistons"
+    },
+    {
       "title": "a knight of the seven kingdoms season 2",
-      "traffic": "100+",
+      "traffic": "200+",
       "url": "https://trends.google.com/trends/explore?geo=NG&q=a%20knight%20of%20the%20seven%20kingdoms%20season%202"
     },
     {
@@ -13,44 +48,9 @@
       "url": "https://trends.google.com/trends/explore?geo=NG&q=samsung%20galaxy%20s27%20ultra"
     },
     {
-      "title": "dollar to naira today",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=dollar%20to%20naira%20today"
-    },
-    {
       "title": "2027 cola and benefit changes",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=2027%20cola%20and%20benefit%20changes"
-    },
-    {
-      "title": "afc bournemouth vs viktoria plzeň standings",
-      "traffic": "10000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=afc%20bournemouth%20vs%20viktoria%20plze%C5%88%20standings"
-    },
-    {
-      "title": "67",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=67"
-    },
-    {
-      "title": "salzburg vs sparta prague",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=salzburg%20vs%20sparta%20prague"
-    },
-    {
-      "title": "monaco",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=monaco"
-    },
-    {
-      "title": "lyon vs union gilloise",
       "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=lyon%20vs%20union%20gilloise"
-    },
-    {
-      "title": "lyon fc",
-      "traffic": "500+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=lyon%20fc"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=2027%20cola%20and%20benefit%20changes"
     }
   ]
 }
