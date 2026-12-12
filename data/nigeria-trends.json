@@ -1,56 +1,56 @@
 {
   "source": "Google Trends RSS · Nigeria",
-  "updated_at": "2026-12-12T13:43:04.968Z",
+  "updated_at": "2026-12-12T19:35:57.950Z",
   "items": [
     {
-      "title": "levante vs alaves",
+      "title": "livescore",
+      "traffic": "20000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=livescore"
+    },
+    {
+      "title": "alavés vs real madrid",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=alav%C3%A9s%20vs%20real%20madrid"
+    },
+    {
+      "title": "live score",
+      "traffic": "2000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=live%20score"
+    },
+    {
+      "title": "betis vs racing santander",
       "traffic": "500+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=levante%20vs%20alaves"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=betis%20vs%20racing%20santander"
     },
     {
-      "title": "cagliari vs venezia",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=cagliari%20vs%20venezia"
-    },
-    {
-      "title": "alanyaspor vs samsunspor",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=alanyaspor%20vs%20samsunspor"
-    },
-    {
-      "title": "arsenal vs bournemouth predicted lineups",
+      "title": "morgan rogers",
       "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=arsenal%20vs%20bournemouth%20predicted%20lineups"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=morgan%20rogers"
     },
     {
-      "title": "preston vs middlesbrough",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=preston%20vs%20middlesbrough"
-    },
-    {
-      "title": "stoke city vs west brom",
+      "title": "todays match",
       "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=stoke%20city%20vs%20west%20brom"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=todays%20match"
     },
     {
-      "title": "qpr vs watford",
+      "title": "welbeck",
       "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=qpr%20vs%20watford"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=welbeck"
     },
     {
-      "title": "nnpc",
+      "title": "raphinha",
       "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=nnpc"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=raphinha"
     },
     {
-      "title": "chelsea vs london",
-      "traffic": "5000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=chelsea%20vs%20london"
+      "title": "angers vs strasbourg",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=angers%20vs%20strasbourg"
     },
     {
-      "title": "defence minister",
+      "title": "como vs bologna",
       "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=defence%20minister"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=como%20vs%20bologna"
     }
   ]
 }
