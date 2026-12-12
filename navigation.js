@@ -2,6 +2,12 @@
 if(window.__TP_NAV_READY)return;
 window.__TP_NAV_READY=true;
 const file=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+const logoMark = `<svg class="tp-logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="tpLogoPurple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e879f9"/><stop offset=".55" stop-color="#9333ea"/><stop offset="1" stop-color="#5b21b6"/></linearGradient><linearGradient id="tpLogoSilver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#aeb8ca"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="17" fill="#11101d" stroke="#8b5cf6" stroke-width="2"/><path d="M10 17h27v8H27v28h-9V25h-8z" fill="url(#tpLogoSilver)"/><path d="M35 17h10c9 0 13 5 13 12s-5 12-14 12h-4v12h-9V17zm9 8h-4v8h4c3 0 5-1 5-4s-2-4-5-4z" fill="url(#tpLogoPurple)"/><path d="M9 47c15 4 30 1 45-10" fill="none" stroke="#e879f9" stroke-width="3" stroke-linecap="round"/><path d="m42 35 10 1-5 8" fill="none" stroke="#e879f9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tp-brand-word">Trend<span class="tp-brand-pulse">Pulse</span></span>`;
+document.querySelectorAll('a.logo').forEach(a=>{a.innerHTML=logoMark;a.setAttribute('aria-label','TrendPulse home');});
+if(!document.getElementById('tp-logo-brand-style')){
+ const s=document.createElement('style');s.id='tp-logo-brand-style';s.textContent=`.logo{display:inline-flex!important;align-items:center!important;gap:.55rem!important}.tp-logo-mark{display:block;width:38px;height:38px;flex:0 0 38px;filter:drop-shadow(0 0 10px rgba(139,92,246,.25))}.logo .tp-brand-word{color:inherit!important;letter-spacing:-.045em!important}.logo .tp-brand-pulse{color:#a78bfa!important}`;document.head.append(s);
+}
+
 const page=file.replace(/\.html?$/,'');
 const active={
  'index':'home','':'home','discover':'discover','shorts':'shorts','community':'community',
