@@ -1,56 +1,56 @@
 {
   "source": "Google Trends RSS · Nigeria",
-  "updated_at": "2026-12-13T13:48:01.840Z",
+  "updated_at": "2026-12-13T19:34:39.025Z",
   "items": [
     {
-      "title": "groningen vs feyenoord",
+      "title": "ajax",
       "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=groningen%20vs%20feyenoord"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=ajax"
     },
     {
-      "title": "atletico madrid",
+      "title": "manu",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=manu"
+    },
+    {
+      "title": "napoli vs milan",
       "traffic": "1000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=atletico%20madrid"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=napoli%20vs%20milan"
     },
     {
-      "title": "russia",
+      "title": "anthony joshua misses daughter birth",
       "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=russia"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=anthony%20joshua%20misses%20daughter%20birth"
     },
     {
-      "title": "sunderland vs nottm forest",
-      "traffic": "1000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=sunderland%20vs%20nottm%20forest"
-    },
-    {
-      "title": "inter vs torino",
-      "traffic": "500+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=inter%20vs%20torino"
-    },
-    {
-      "title": "china",
+      "title": "the four",
       "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=china"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=the%20four"
     },
     {
-      "title": "psv eindhoven vs sc telstar",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=psv%20eindhoven%20vs%20sc%20telstar"
-    },
-    {
-      "title": "atlético vs valencia",
+      "title": "hoffenheim vs bayern munich standings",
       "traffic": "10000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=atl%C3%A9tico%20vs%20valencia"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=hoffenheim%20vs%20bayern%20munich%20standings"
     },
     {
-      "title": "ajax vs cambuur prediction",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=ajax%20vs%20cambuur%20prediction"
+      "title": "ajax vs cambuur",
+      "traffic": "500+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=ajax%20vs%20cambuur"
     },
     {
-      "title": "bola ahmed tinubu",
+      "title": "fpl",
       "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=bola%20ahmed%20tinubu"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=fpl"
+    },
+    {
+      "title": "slavia praha vs liberec",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=slavia%20praha%20vs%20liberec"
+    },
+    {
+      "title": "werder vs leverkusen",
+      "traffic": "2000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=werder%20vs%20leverkusen"
     }
   ]
 }
