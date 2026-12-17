@@ -1,11 +1,31 @@
 {
   "source": "Google Trends RSS · Nigeria",
-  "updated_at": "2026-12-17T01:22:46.432Z",
+  "updated_at": "2026-12-17T07:22:08.654Z",
   "items": [
     {
-      "title": "avengers doomsday movie",
-      "traffic": "1000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=avengers%20doomsday%20movie"
+      "title": "timberwolves vs lakers",
+      "traffic": "500+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=timberwolves%20vs%20lakers"
+    },
+    {
+      "title": "gemini",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=gemini"
+    },
+    {
+      "title": "google",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=google"
+    },
+    {
+      "title": "pacers vs warriors",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=pacers%20vs%20warriors"
+    },
+    {
+      "title": "redmi note 18 pro max",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=redmi%20note%2018%20pro%20max"
     },
     {
       "title": "ssc napoli vs acf fiorentina",
@@ -13,44 +33,24 @@
       "url": "https://trends.google.com/trends/explore?geo=NG&q=ssc%20napoli%20vs%20acf%20fiorentina"
     },
     {
+      "title": "avengers doomsday movie",
+      "traffic": "500+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=avengers%20doomsday%20movie"
+    },
+    {
+      "title": "manchester city w.f.c. vs fk austria wien (women) standings",
+      "traffic": "1000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=manchester%20city%20w.f.c.%20vs%20fk%20austria%20wien%20(women)%20standings"
+    },
+    {
       "title": "nrc",
-      "traffic": "100+",
+      "traffic": "200+",
       "url": "https://trends.google.com/trends/explore?geo=NG&q=nrc"
     },
     {
-      "title": "dangote",
+      "title": "six automatic spots 2030 worldcup",
       "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=dangote"
-    },
-    {
-      "title": "oud-heverlee leuven (women) vs chelsea f.c. women standings",
-      "traffic": "1000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=oud-heverlee%20leuven%20(women)%20vs%20chelsea%20f.c.%20women%20standings"
-    },
-    {
-      "title": "víctor muñoz",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=v%C3%ADctor%20mu%C3%B1oz"
-    },
-    {
-      "title": "osasuna",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=osasuna"
-    },
-    {
-      "title": "nigeria national grid collapse",
-      "traffic": "2000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=nigeria%20national%20grid%20collapse"
-    },
-    {
-      "title": "fifa world cup",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=fifa%20world%20cup"
-    },
-    {
-      "title": "dean huijsen",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=dean%20huijsen"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=six%20automatic%20spots%202030%20worldcup"
     }
   ]
 }
