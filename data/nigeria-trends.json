@@ -1,10 +1,35 @@
 {
   "source": "Google Trends RSS · Nigeria",
-  "updated_at": "2026-12-18T01:21:14.323Z",
+  "updated_at": "2026-12-18T07:26:16.866Z",
   "items": [
     {
+      "title": "pi network datalab first task",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=pi%20network%20datalab%20first%20task"
+    },
+    {
+      "title": "daniela amodei",
+      "traffic": "500+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=daniela%20amodei"
+    },
+    {
+      "title": "nuggets vs hawks",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=nuggets%20vs%20hawks"
+    },
+    {
+      "title": "air peace",
+      "traffic": "1000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=air%20peace"
+    },
+    {
+      "title": "76ers vs mavericks",
+      "traffic": "500+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=76ers%20vs%20mavericks"
+    },
+    {
       "title": "rick ross",
-      "traffic": "200+",
+      "traffic": "500+",
       "url": "https://trends.google.com/trends/explore?geo=NG&q=rick%20ross"
     },
     {
@@ -14,7 +39,7 @@
     },
     {
       "title": "mark zuckerberg",
-      "traffic": "100+",
+      "traffic": "200+",
       "url": "https://trends.google.com/trends/explore?geo=NG&q=mark%20zuckerberg"
     },
     {
@@ -23,34 +48,9 @@
       "url": "https://trends.google.com/trends/explore?geo=NG&q=oscar%20naasei"
     },
     {
-      "title": "nigeria electricity grid collapse",
-      "traffic": "2000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=nigeria%20electricity%20grid%20collapse"
-    },
-    {
-      "title": "real madrid match today live",
+      "title": "everton fc",
       "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=real%20madrid%20match%20today%20live"
-    },
-    {
-      "title": "midtjylland",
-      "traffic": "500+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=midtjylland"
-    },
-    {
-      "title": "gent vs sk brann",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=gent%20vs%20sk%20brann"
-    },
-    {
-      "title": "copenhagen fc",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=copenhagen%20fc"
-    },
-    {
-      "title": "bets",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=bets"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=everton%20fc"
     }
   ]
 }
