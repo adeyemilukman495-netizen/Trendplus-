@@ -1,56 +1,56 @@
 {
   "source": "Google Trends RSS · Nigeria",
-  "updated_at": "2026-12-19T01:20:59.361Z",
+  "updated_at": "2026-12-19T07:11:35.260Z",
   "items": [
     {
+      "title": "mls",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=mls"
+    },
+    {
+      "title": "appeal",
+      "traffic": "500+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=appeal"
+    },
+    {
+      "title": "spurs vs bulls",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=spurs%20vs%20bulls"
+    },
+    {
+      "title": "lionel messi",
+      "traffic": "500+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=lionel%20messi"
+    },
+    {
+      "title": "somaliland",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=somaliland"
+    },
+    {
+      "title": "nba",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=nba"
+    },
+    {
+      "title": "timberwolves vs lakers",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=timberwolves%20vs%20lakers"
+    },
+    {
+      "title": "arsenal vs man united",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=arsenal%20vs%20man%20united"
+    },
+    {
+      "title": "p",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=p"
+    },
+    {
       "title": "raptors vs warriors",
-      "traffic": "100+",
+      "traffic": "500+",
       "url": "https://trends.google.com/trends/explore?geo=NG&q=raptors%20vs%20warriors"
-    },
-    {
-      "title": "nrc",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=nrc"
-    },
-    {
-      "title": "boxing",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=boxing"
-    },
-    {
-      "title": "bayern munich vs sv werder bremen standings",
-      "traffic": "10000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=bayern%20munich%20vs%20sv%20werder%20bremen%20standings"
-    },
-    {
-      "title": "michael olise",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=michael%20olise"
-    },
-    {
-      "title": "n3on",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=n3on"
-    },
-    {
-      "title": "twitch",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=twitch"
-    },
-    {
-      "title": "bolaji ogunmola",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=bolaji%20ogunmola"
-    },
-    {
-      "title": "penybont fc",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=penybont%20fc"
-    },
-    {
-      "title": "west brom vs sheffield united",
-      "traffic": "1000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=west%20brom%20vs%20sheffield%20united"
     }
   ]
 }
