@@ -1,56 +1,56 @@
 {
   "source": "Google Trends RSS · Nigeria",
-  "updated_at": "2026-12-19T18:57:36.603Z",
+  "updated_at": "2026-12-20T01:17:39.953Z",
   "items": [
     {
-      "title": "rb leipzig vs borussia dortmund",
+      "title": "nrc",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=nrc"
+    },
+    {
+      "title": "fc utrecht",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=fc%20utrecht"
+    },
+    {
+      "title": "fc barcelona vs real sociedad standings",
+      "traffic": "20000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=fc%20barcelona%20vs%20real%20sociedad%20standings"
+    },
+    {
+      "title": "french cup",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=french%20cup"
+    },
+    {
+      "title": "gerard martín",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=gerard%20mart%C3%ADn"
+    },
+    {
+      "title": "utrecht vs heerenveen",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=utrecht%20vs%20heerenveen"
+    },
+    {
+      "title": "héctor fort",
       "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=rb%20leipzig%20vs%20borussia%20dortmund"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=h%C3%A9ctor%20fort"
     },
     {
-      "title": "real madrid fee manchester united",
-      "traffic": "1000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=real%20madrid%20fee%20manchester%20united"
+      "title": "basel vs zurich",
+      "traffic": "500+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=basel%20vs%20zurich"
     },
     {
-      "title": "trey nyoni",
+      "title": "basel fc",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=basel%20fc"
+    },
+    {
+      "title": "taser",
       "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=trey%20nyoni"
-    },
-    {
-      "title": "norwich city vs wolverhampton wanderers f.c. standings",
-      "traffic": "1000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=norwich%20city%20vs%20wolverhampton%20wanderers%20f.c.%20standings"
-    },
-    {
-      "title": "casado comments vinicius mbappe bellingham",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=casado%20comments%20vinicius%20mbappe%20bellingham"
-    },
-    {
-      "title": "cash app",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=cash%20app"
-    },
-    {
-      "title": "ac milan",
-      "traffic": "1000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=ac%20milan"
-    },
-    {
-      "title": "az alkmaar",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=az%20alkmaar"
-    },
-    {
-      "title": "middlesbrough vs portsmouth",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=middlesbrough%20vs%20portsmouth"
-    },
-    {
-      "title": "rb leipzig vs dortmund",
-      "traffic": "5000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=rb%20leipzig%20vs%20dortmund"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=taser"
     }
   ]
 }
