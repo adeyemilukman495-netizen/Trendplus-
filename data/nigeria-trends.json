@@ -1,7 +1,42 @@
 {
   "source": "Google Trends RSS · Nigeria",
-  "updated_at": "2026-12-22T23:15:53.042Z",
+  "updated_at": "2026-12-23T06:13:17.246Z",
   "items": [
+    {
+      "title": "travel visa",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=travel%20visa"
+    },
+    {
+      "title": "warriors vs mavericks",
+      "traffic": "500+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=warriors%20vs%20mavericks"
+    },
+    {
+      "title": "thunder vs pistons",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=thunder%20vs%20pistons"
+    },
+    {
+      "title": "clint eastwood",
+      "traffic": "1000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=clint%20eastwood"
+    },
+    {
+      "title": "nrc",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=nrc"
+    },
+    {
+      "title": "christmas 2026",
+      "traffic": "10000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=christmas%202026"
+    },
+    {
+      "title": "university of port harcourt",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=university%20of%20port%20harcourt"
+    },
     {
       "title": "inter miami",
       "traffic": "100+",
@@ -16,41 +51,6 @@
       "title": "omotola",
       "traffic": "100+",
       "url": "https://trends.google.com/trends/explore?geo=NG&q=omotola"
-    },
-    {
-      "title": "sporting cp",
-      "traffic": "2000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=sporting%20cp"
-    },
-    {
-      "title": "lazio",
-      "traffic": "2000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=lazio"
-    },
-    {
-      "title": "braga vs",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=braga%20vs"
-    },
-    {
-      "title": "notts county",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=notts%20county"
-    },
-    {
-      "title": "sporting vs estoril",
-      "traffic": "5000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=sporting%20vs%20estoril"
-    },
-    {
-      "title": "biafra",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=biafra"
-    },
-    {
-      "title": "x",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=x"
     }
   ]
 }
