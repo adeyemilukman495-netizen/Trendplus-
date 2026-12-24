@@ -1,7 +1,37 @@
 {
   "source": "Google Trends RSS · Nigeria",
-  "updated_at": "2026-12-23T23:11:54.285Z",
+  "updated_at": "2026-12-24T06:19:49.615Z",
   "items": [
+    {
+      "title": "clippers vs warriors",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=clippers%20vs%20warriors"
+    },
+    {
+      "title": "lakers vs nuggets",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=lakers%20vs%20nuggets"
+    },
+    {
+      "title": "appeal court adc",
+      "traffic": "2000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=appeal%20court%20adc"
+    },
+    {
+      "title": "abuja",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=abuja"
+    },
+    {
+      "title": "game",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=game"
+    },
+    {
+      "title": "birthday wishes",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=birthday%20wishes"
+    },
     {
       "title": "stake",
       "traffic": "100+",
@@ -9,48 +39,18 @@
     },
     {
       "title": "ayr united",
-      "traffic": "100+",
+      "traffic": "200+",
       "url": "https://trends.google.com/trends/explore?geo=NG&q=ayr%20united"
     },
     {
       "title": "johann rupert",
-      "traffic": "100+",
+      "traffic": "200+",
       "url": "https://trends.google.com/trends/explore?geo=NG&q=johann%20rupert"
-    },
-    {
-      "title": "olympiacos f.c. vs aek athens f.c. standings",
-      "traffic": "1000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=olympiacos%20f.c.%20vs%20aek%20athens%20f.c.%20standings"
     },
     {
       "title": "lars ricken defends adeyemi deal",
       "traffic": "100+",
       "url": "https://trends.google.com/trends/explore?geo=NG&q=lars%20ricken%20defends%20adeyemi%20deal"
-    },
-    {
-      "title": "ross county",
-      "traffic": "500+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=ross%20county"
-    },
-    {
-      "title": "fernando hierro",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=fernando%20hierro"
-    },
-    {
-      "title": "polio eradication",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=polio%20eradication"
-    },
-    {
-      "title": "xabi alonso team news coventry",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=xabi%20alonso%20team%20news%20coventry"
-    },
-    {
-      "title": "icpc transparency ranking 2026 faan",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=icpc%20transparency%20ranking%202026%20faan"
     }
   ]
 }
