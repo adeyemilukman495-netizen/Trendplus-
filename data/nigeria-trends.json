@@ -1,56 +1,56 @@
 {
   "source": "Google Trends RSS · Nigeria",
-  "updated_at": "2026-12-25T06:22:42.745Z",
+  "updated_at": "2026-12-25T18:48:23.282Z",
   "items": [
     {
-      "title": "google",
+      "title": "tony o. elumelu",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=tony%20o.%20elumelu"
+    },
+    {
+      "title": "calabar",
       "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=google"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=calabar"
     },
     {
-      "title": "expelled mahamid arabs arrival nigeria",
+      "title": "burkina faso",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=burkina%20faso"
+    },
+    {
+      "title": "usm alger vs mc alger",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=usm%20alger%20vs%20mc%20alger"
+    },
+    {
+      "title": "eden hazard",
       "traffic": "500+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=expelled%20mahamid%20arabs%20arrival%20nigeria"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=eden%20hazard"
     },
     {
-      "title": "christmas greetings",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=christmas%20greetings"
+      "title": "united states",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=united%20states"
     },
     {
-      "title": "jake paul",
-      "traffic": "500+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=jake%20paul"
+      "title": "piero hincapié",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=piero%20hincapi%C3%A9"
     },
     {
-      "title": "happy christmas",
-      "traffic": "500+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=happy%20christmas"
+      "title": "maldives",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=maldives"
     },
     {
-      "title": "jesus",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=jesus"
-    },
-    {
-      "title": "tinubu christmas message economic reforms",
+      "title": "knicks vs spurs",
       "traffic": "1000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=tinubu%20christmas%20message%20economic%20reforms"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=knicks%20vs%20spurs"
     },
     {
-      "title": "funke akindele",
+      "title": "osun",
       "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=funke%20akindele"
-    },
-    {
-      "title": "racing united fc vs mount pleasant fc",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=racing%20united%20fc%20vs%20mount%20pleasant%20fc"
-    },
-    {
-      "title": "weather tomorrow",
-      "traffic": "20000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=weather%20tomorrow"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=osun"
     }
   ]
 }
