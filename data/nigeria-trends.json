@@ -1,56 +1,56 @@
 {
   "source": "Google Trends RSS · Nigeria",
-  "updated_at": "2026-12-26T06:09:20.587Z",
+  "updated_at": "2026-12-26T13:24:01.882Z",
   "items": [
     {
-      "title": "iran",
+      "title": "nicolas jackson",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=nicolas%20jackson"
+    },
+    {
+      "title": "club brugge",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=club%20brugge"
+    },
+    {
+      "title": "chad",
       "traffic": "500+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=iran"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=chad"
     },
     {
-      "title": "cuba",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=cuba"
-    },
-    {
-      "title": "what",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=what"
-    },
-    {
-      "title": "round",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=round"
-    },
-    {
-      "title": "warriors vs nuggets",
-      "traffic": "500+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=warriors%20vs%20nuggets"
-    },
-    {
-      "title": "timberwolves vs thunder",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=timberwolves%20vs%20thunder"
-    },
-    {
-      "title": "cargo ship",
-      "traffic": "100+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=cargo%20ship"
-    },
-    {
-      "title": "nrc",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=nrc"
-    },
-    {
-      "title": "boxing day",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=boxing%20day"
-    },
-    {
-      "title": "lakers vs 76ers",
+      "title": "club brugge vs charleroi",
       "traffic": "1000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=lakers%20vs%2076ers"
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=club%20brugge%20vs%20charleroi"
+    },
+    {
+      "title": "bolton vs burnley",
+      "traffic": "500+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=bolton%20vs%20burnley"
+    },
+    {
+      "title": "sheffield united vs middlesbrough",
+      "traffic": "500+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=sheffield%20united%20vs%20middlesbrough"
+    },
+    {
+      "title": "mojtaba khamenei",
+      "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=mojtaba%20khamenei"
+    },
+    {
+      "title": "newcastle vs man city prediction",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=newcastle%20vs%20man%20city%20prediction"
+    },
+    {
+      "title": "darwin núñez",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=darwin%20n%C3%BA%C3%B1ez"
+    },
+    {
+      "title": "kenya",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=kenya"
     }
   ]
 }
