@@ -1,10 +1,30 @@
 {
   "source": "Google Trends RSS · Nigeria",
-  "updated_at": "2026-12-26T21:59:43.396Z",
+  "updated_at": "2026-12-27T05:57:16.157Z",
   "items": [
     {
-      "title": "hawks vs hornets",
+      "title": "canada firm challenges peter obi",
+      "traffic": "1000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=canada%20firm%20challenges%20peter%20obi"
+    },
+    {
+      "title": "newcastle united manchester city",
+      "traffic": "200+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=newcastle%20united%20manchester%20city"
+    },
+    {
+      "title": "jorge jesus",
+      "traffic": "1000+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=jorge%20jesus"
+    },
+    {
+      "title": "ibrahim rabbaj",
       "traffic": "100+",
+      "url": "https://trends.google.com/trends/explore?geo=NG&q=ibrahim%20rabbaj"
+    },
+    {
+      "title": "hawks vs hornets",
+      "traffic": "200+",
       "url": "https://trends.google.com/trends/explore?geo=NG&q=hawks%20vs%20hornets"
     },
     {
@@ -13,13 +33,8 @@
       "url": "https://trends.google.com/trends/explore?geo=NG&q=union%20gilloise"
     },
     {
-      "title": "man city match today",
-      "traffic": "500+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=man%20city%20match%20today"
-    },
-    {
       "title": "donnarumma",
-      "traffic": "200+",
+      "traffic": "500+",
       "url": "https://trends.google.com/trends/explore?geo=NG&q=donnarumma"
     },
     {
@@ -33,24 +48,9 @@
       "url": "https://trends.google.com/trends/explore?geo=NG&q=hull%20city"
     },
     {
-      "title": "premium times",
-      "traffic": "500+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=premium%20times"
-    },
-    {
-      "title": "fc barcelona news december 2026",
-      "traffic": "200+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=fc%20barcelona%20news%20december%202026"
-    },
-    {
       "title": "wizards vs trail blazers",
       "traffic": "500+",
       "url": "https://trends.google.com/trends/explore?geo=NG&q=wizards%20vs%20trail%20blazers"
-    },
-    {
-      "title": "bauchi state gift event stampede",
-      "traffic": "1000+",
-      "url": "https://trends.google.com/trends/explore?geo=NG&q=bauchi%20state%20gift%20event%20stampede"
     }
   ]
 }
