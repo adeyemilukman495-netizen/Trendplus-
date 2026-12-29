@@ -118,7 +118,7 @@ footer,.foot{color:var(--tp-muted)!important;border-color:var(--tp-line)!importa
   header.top{padding-inline:12px}
   .hero{gap:18px}
   .points-page{padding-top:18px}
-  .tp-bottom-nav{left:10px!important;right:10px!important;bottom:max(10px,env(safe-area-inset-bottom))!important}
+  .tp-bottom-nav{left:10px!important;right:10px!important;width:auto!important;box-sizing:border-box!important;bottom:max(10px,env(safe-area-inset-bottom))!important}
   .tp-bottom-nav a{min-width:0}
   button,.btn{min-height:42px}
 }
