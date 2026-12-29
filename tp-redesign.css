@@ -1,0 +1,127 @@
+/* TrendPulse redesign — phase 1: shared visual system.
+   Presentation-only layer. Existing markup, IDs, scripts, auth and data hooks stay intact. */
+:root{
+  color-scheme:dark;
+  --tp-bg:#080a12;
+  --tp-bg-raised:#0d1120;
+  --tp-surface:#12182a;
+  --tp-surface-2:#182139;
+  --tp-surface-3:#202b45;
+  --tp-line:rgba(174,190,235,.14);
+  --tp-text:#f5f7ff;
+  --tp-muted:#a7b1ca;
+  --tp-violet:#9274ff;
+  --tp-violet-strong:#7655f5;
+  --tp-cyan:#45d9e8;
+  --tp-green:#62dcae;
+  --tp-pink:#f477b4;
+  --tp-radius:20px;
+  --tp-shadow:0 18px 55px rgba(0,0,0,.28);
+  --bg:var(--tp-bg);--s:var(--tp-surface);--s2:var(--tp-surface-2);
+  --line:var(--tp-line);--text:var(--tp-text);--mut:var(--tp-muted);
+  --lime:var(--tp-violet);--ink:#080a12;
+}
+html{background:var(--tp-bg)!important;scroll-behavior:smooth}
+body{
+  min-height:100vh;color:var(--tp-text)!important;
+  background:radial-gradient(ellipse at 8% -10%,rgba(146,116,255,.13),transparent 34%),
+    radial-gradient(ellipse at 94% 12%,rgba(69,217,232,.07),transparent 28%),var(--tp-bg)!important;
+  font-family:Inter,"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{color:var(--tp-text);letter-spacing:-.035em}
+p{color:inherit}
+a{ text-underline-offset:3px }
+button,input,select,textarea{font:inherit}
+button{ -webkit-tap-highlight-color:transparent }
+:focus-visible{outline:2px solid var(--tp-cyan)!important;outline-offset:3px!important}
+::selection{background:rgba(146,116,255,.38);color:#fff}
+header.top,.wa-topbar,.shorts-topbar{
+  background:rgba(8,10,18,.88)!important;border-color:var(--tp-line)!important;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+header.top{box-shadow:0 8px 30px rgba(0,0,0,.16)}
+.logo,.brand,.shorts-brand{font-weight:900!important;letter-spacing:-.045em!important}
+.logo span,.brand span{color:var(--tp-cyan)!important}
+nav a[aria-current=page],nav a.active{background:rgba(146,116,255,.18)!important;color:#fff!important}
+nav a:hover{color:#fff!important;background:rgba(255,255,255,.06)}
+.wrap,.shell,.wa-app,.shorts-app{width:min(1180px,calc(100% - 36px));margin-inline:auto}
+.panel,.card,.points-hero,.points-card,.creator-earning-card,.xp-level-card,
+.wa-sidebar,.wa-chat-panel,.auth-card,.tiktok-profile-panel,.side-card,
+.toolbar,.discover-search-panel,.discover-pick-grid>*,.tp-sports-card,
+.pina-featured,.return-card,.daily-pulse-card{
+  border-color:var(--tp-line)!important;
+  box-shadow:0 12px 38px rgba(0,0,0,.16);
+}
+.panel,.points-card,.creator-earning-card,.xp-level-card,.side-card,
+.wa-sidebar,.wa-chat-panel,.auth-card,.tiktok-profile-panel,
+.discover-search-panel,.toolbar{
+  background:linear-gradient(155deg,rgba(25,33,55,.96),rgba(15,20,35,.98))!important;
+  border:1px solid var(--tp-line)!important;border-radius:var(--tp-radius)!important;
+}
+button,.btn,.primary,.auth-submit,.tp-first-action-primary{
+  transition:transform .18s ease,border-color .18s ease,filter .18s ease,background .18s ease;
+}
+button:hover,.btn:hover,.primary:hover{filter:brightness(1.08)}
+button:active,.btn:active{transform:scale(.985)}
+.btn,.primary,.auth-submit,.tp-first-action-primary{
+  background:linear-gradient(135deg,var(--tp-violet-strong),#5c78e8)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:13px!important;box-shadow:0 8px 24px rgba(118,85,245,.2);
+}
+input,textarea,select{
+  color:var(--tp-text)!important;background:#0b1020!important;
+  border:1px solid var(--tp-line)!important;border-radius:12px!important;
+}
+input::placeholder,textarea::placeholder{color:#8490ad!important}
+.muted,.sub,.note,.points-muted,.wa-muted{color:var(--tp-muted)!important}
+.hero,.pina-welcome,.community-studio-hero{isolation:isolate}
+.eyebrow,.kicker,.pina-eyebrow,.points-kicker,.community-eyebrow{color:var(--tp-cyan)!important}
+.tp-bottom-nav{
+  background:rgba(10,13,24,.94)!important;border:1px solid var(--tp-line)!important;
+  box-shadow:0 12px 38px rgba(0,0,0,.35);backdrop-filter:blur(18px);
+}
+.tp-bottom-nav a{color:var(--tp-muted)!important}
+.tp-bottom-nav a[aria-current=page],.tp-bottom-nav a.active{color:#fff!important}
+.tp-bottom-nav a[aria-current=page]::before,.tp-bottom-nav a.active::before{
+  background:var(--tp-violet)!important;
+}
+.pina-featured,.tp-first-action,.points-hero,.xp-level-card{
+  background:linear-gradient(125deg,rgba(31,37,68,.98),rgba(15,25,43,.98))!important;
+  border:1px solid var(--tp-line)!important;border-radius:24px!important;
+}
+.pina-primary,.tp-sports-card:hover,.return-card:hover{border-color:rgba(69,217,232,.42)!important}
+.pina-label,.tp-sports-label{color:var(--tp-cyan)!important}
+.tp-sports-card,.return-card,.daily-pulse-card{
+  background:linear-gradient(150deg,rgba(25,33,55,.94),rgba(14,19,33,.98))!important;
+  border:1px solid var(--tp-line)!important;border-radius:18px!important;
+}
+.tab.active,.gender-tab.active,.wa-filter-chip.active{
+  background:var(--tp-violet-strong)!important;color:#fff!important;border-color:transparent!important;
+}
+.hero h1 span{color:var(--tp-cyan)!important}
+.status,.tag{border-radius:999px}
+.short-feed,.shorts-feed{background:transparent}
+.short-comments-panel,.short-creator-panel,.upload-sheet,.upload-dialog{
+  background:#11182a!important;border-color:var(--tp-line)!important;
+}
+.wa-chat-wallpaper{background-color:#0c1322!important}
+.wa-room-list,.wa-chat-messages{scrollbar-color:#384463 transparent}
+.auth-screen{background:transparent!important}
+footer,.foot{color:var(--tp-muted)!important;border-color:var(--tp-line)!important}
+@media(min-width:900px){
+  .wrap,.shell,.wa-app,.shorts-app{width:min(1220px,calc(100% - 64px))}
+  .tp-bottom-nav{max-width:760px}
+}
+@media(max-width:700px){
+  .wrap,.shell,.wa-app,.shorts-app{width:calc(100% - 24px)}
+  header.top{padding-inline:12px}
+  .hero{gap:18px}
+  .points-page{padding-top:18px}
+  .tp-bottom-nav{left:10px!important;right:10px!important;bottom:max(10px,env(safe-area-inset-bottom))!important}
+  .tp-bottom-nav a{min-width:0}
+  button,.btn{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
