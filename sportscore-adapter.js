@@ -135,7 +135,7 @@
   async function request(path, params, fetchImpl) {
     const search = new URLSearchParams({ ...(params || {}), src: SOURCE });
     const url = BASE_URL + path + (search.toString() ? "?" + search.toString() : "");
-    const fetcher = fetchImpl || (typeof fetch === "function" ? fetch.bind(root) : null);
+    const fetcher = fetchImpl || (typeof fetch === "function" ? fetch.bind(globalThis) : null);
     if (!fetcher) throw new Error("Your browser does not support football data requests.");
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timeout = controller ? setTimeout(() => controller.abort(), 12000) : null;
