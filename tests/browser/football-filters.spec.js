@@ -2,43 +2,79 @@ const { test, expect } = require('@playwright/test');
 
 const fixtures = [
   {
-    fixture: { id: 101, date: '2026-12-29T18:00:00+00:00', status: { short: 'NS', long: 'Not Started', elapsed: null } },
-    league: { id: 1, name: 'NWSL', country: 'USA' },
-    teams: { home: { id: 1, name: 'Portland Thorns', logo: '' }, away: { id: 2, name: 'Orlando Pride', logo: '' } },
-    goals: { home: null, away: null }
+    home: 'Portland Thorns', away: 'Orlando Pride',
+    home_logo: '', away_logo: '', home_score: null, away_score: null,
+    status: 'upcoming', status_text: 'Not started', live_minute: null,
+    time: '2026-12-29T18:00:00+00:00', competition: 'NWSL', country: 'USA',
+    url: '/football/match/portland-thorns-vs-orlando-pride/nwsl101xx/'
   },
   {
-    fixture: { id: 102, date: '2026-12-29T19:00:00+00:00', status: { short: 'NS', long: 'Not Started', elapsed: null } },
-    league: { id: 2, name: "FA Women's Super League", country: 'England' },
-    teams: { home: { id: 3, name: 'Arsenal Women', logo: '' }, away: { id: 4, name: 'Chelsea Women', logo: '' } },
-    goals: { home: null, away: null }
+    home: 'Arsenal Women', away: 'Chelsea Women',
+    home_logo: '', away_logo: '', home_score: null, away_score: null,
+    status: 'upcoming', status_text: 'Not started', live_minute: null,
+    time: '2026-12-29T19:00:00+00:00', competition: "FA Women's Super League", country: 'England',
+    url: '/football/match/arsenal-women-vs-chelsea-women/wsl102xxxx/'
   },
   {
-    fixture: { id: 103, date: '2026-12-29T20:00:00+00:00', status: { short: 'NS', long: 'Not Started', elapsed: null } },
-    league: { id: 3, name: 'Premier League', country: 'England' },
-    teams: { home: { id: 5, name: 'Arsenal', logo: '' }, away: { id: 6, name: 'Chelsea', logo: '' } },
-    goals: { home: null, away: null }
+    home: 'Arsenal', away: 'Chelsea',
+    home_logo: '', away_logo: '', home_score: null, away_score: null,
+    status: 'upcoming', status_text: 'Not started', live_minute: null,
+    time: '2026-12-29T20:00:00+00:00', competition: 'Premier League', country: 'England',
+    url: '/football/match/arsenal-vs-chelsea/epl103xxxxx/'
   }
 ];
 
-async function mockFootballApi(page, fail = false) {
-  await page.route('**/functions/v1/football-api**', async route => {
-    const url = new URL(route.request().url());
-    const routeName = url.searchParams.get('route');
+async function mockSportScore(page, fail = false) {
+  await page.route('https://sportscore.com/api/v1/**', async route => {
     if (fail) {
-      await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'Football API is temporarily unavailable.' }) });
+      await route.fulfill({
+        status: 503,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'SportScore is temporarily unavailable.' })
+      });
       return;
     }
-    const response = routeName === 'fixtures/events'
-      ? [{ time: { elapsed: 12, extra: null }, type: 'Goal', detail: 'Normal Goal', team: { name: 'Portland Thorns' }, player: { name: 'Test Player' }, assist: { name: '' } }]
-      : fixtures;
-    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ errors: [], response }) });
+    const url = new URL(route.request().url());
+    if (url.pathname === '/api/v1/football/live/') {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ sport: 'football', matches: [] })
+      });
+      return;
+    }
+    if (url.pathname === '/api/v1/fixtures/') {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ sport: 'football', date: url.searchParams.get('date'), count: fixtures.length, matches: fixtures })
+      });
+      return;
+    }
+    if (url.pathname === '/api/v1/match/') {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          sport: 'football',
+          match: {
+            id: 'nwsl101xx', home: 'Portland Thorns', away: 'Orlando Pride',
+            status: 'finished', status_text: 'Finished', incidents: [
+              { time: 12, type: 'Goal', side: 'home', player: 'Test Player', is_goal: true }
+            ]
+          }
+        })
+      });
+      return;
+    }
+    await route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 'Unknown endpoint' }) });
   });
 }
 
 test('Football filters correctly recognise NWSL and women’s competitions and load match events', async ({ page }) => {
-  await mockFootballApi(page);
+  await mockSportScore(page);
   await page.goto('/football.html', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: 'Today', exact: true }).click();
 
   await expect(page.locator('#status')).toContainText('Updated just now');
   await expect(page.locator('.fixture')).toHaveCount(3);
@@ -54,15 +90,15 @@ test('Football filters correctly recognise NWSL and women’s competitions and l
 
   await page.getByRole('button', { name: 'All matches' }).click();
   await expect(page.locator('.fixture')).toHaveCount(3);
-  await page.locator('.fixture[data-id="101"]').click();
+  await page.locator('.fixture[data-id="nwsl101xx"]').click();
   await expect(page.locator('#events')).toContainText('Goal · Normal Goal');
   await expect(page.locator('#events')).toContainText('Test Player');
 });
 
-test('Football displays a clear service error instead of an empty successful state', async ({ page }) => {
-  await mockFootballApi(page, true);
+test('Football displays a clear SportScore service error instead of an empty successful state', async ({ page }) => {
+  await mockSportScore(page, true);
   await page.goto('/football.html', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#status')).toContainText('Football API is temporarily unavailable.');
+  await expect(page.locator('#status')).toContainText('SportScore is temporarily unavailable.');
   await expect(page.locator('#status')).toHaveClass(/error/);
   await expect(page.locator('#fixtures')).toContainText('No matches found');
 });
