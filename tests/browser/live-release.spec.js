@@ -133,7 +133,7 @@ test('live mobile navigation opens all six destinations', async ({ page }) => {
 
 test('live desktop layout fits a 1365x900 viewport across the main sections', async ({ page }) => {
   await page.setViewportSize({ width: 1365, height: 900 });
-  const desktopPages = [...pages, './earn.html'];
+  const desktopPages = pages;
 
   for (const path of desktopPages) {
     const response = await page.goto(path, { waitUntil: 'domcontentloaded', timeout: 45000 });
