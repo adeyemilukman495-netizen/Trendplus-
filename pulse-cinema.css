@@ -344,3 +344,16 @@ body[data-feature="profile"] .tiktok-profile-tabs a.active{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Discover mobile guard: keep category chips scrollable without widening the page. */
+body[data-page="discover"]{overflow-x:clip}
+body[data-page="discover"] .discover-page,
+body[data-page="discover"] .discover-page>.wrap,
+body[data-page="discover"] .discover-search.wrap,
+body[data-page="discover"] .discover-category-rail.wrap{
+  min-width:0!important;max-width:100%!important;box-sizing:border-box!important;
+}
+body[data-page="discover"] .discover-pick-grid,
+body[data-page="discover"] .discover-results,
+body[data-page="discover"] .discover-search-panel{min-width:0!important;max-width:100%!important}
+body[data-page="discover"] .discover-category-rail{max-width:100%!important;overscroll-behavior-inline:contain}
