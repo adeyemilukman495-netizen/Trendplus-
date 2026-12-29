@@ -74,7 +74,7 @@ async function mockSportScore(page, fail = false) {
 test('Football filters correctly recognise NWSL and women’s competitions and load match events', async ({ page }) => {
   await mockSportScore(page);
   await page.goto('/football.html', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('button', { name: 'Today', exact: true }).click();
+  await page.getByRole('tab', { name: 'Today', exact: true }).click();
 
   await expect(page.locator('#status')).toContainText('Updated just now');
   await expect(page.locator('.fixture')).toHaveCount(3);
