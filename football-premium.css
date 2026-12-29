@@ -1,0 +1,110 @@
+/* TrendPulse Football — premium match-centre redesign.
+   Inspired by the clarity and density of leading live-score products;
+   original TrendPulse styling and existing data hooks are preserved. */
+:root{
+ --fb-bg:#080b0d;--fb-panel:#111719;--fb-panel2:#172023;--fb-line:#263236;
+ --fb-text:#f3f7f5;--fb-muted:#91a09c;--fb-accent:#c6f36a;--fb-live:#ff5c68;
+}
+html,body{min-height:100%;background:var(--fb-bg)!important;color:var(--fb-text)!important}
+body:has(#fixtures){font-family:Inter,"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important;background:
+ radial-gradient(ellipse at 50% -20%,rgba(198,243,106,.08),transparent 38%),var(--fb-bg)!important}
+body:has(#fixtures) .top{height:62px;padding-inline:max(18px,calc((100% - 1160px)/2));background:rgba(8,11,13,.92)!important;border-bottom:1px solid var(--fb-line)!important}
+body:has(#fixtures) .brand{font-size:18px;letter-spacing:-.06em;color:#f5f8f6}
+body:has(#fixtures) .brand:first-letter{color:var(--fb-accent)}
+body:has(#fixtures) .top nav a{font-size:13px;font-weight:700;border-radius:9px}
+body:has(#fixtures) .top nav a.active{background:rgba(198,243,106,.12)!important;color:var(--fb-accent)!important}
+body:has(#fixtures) .shell{width:min(1160px,calc(100% - 36px));padding-bottom:40px}
+body:has(#fixtures) .hero{padding:34px 0 22px;align-items:flex-end}
+body:has(#fixtures) .hero .eyebrow{color:var(--fb-accent)!important;font-size:10px;letter-spacing:.18em}
+body:has(#fixtures) .hero h1{font-size:clamp(30px,4vw,43px);font-weight:850;letter-spacing:-.055em;line-height:1.04}
+body:has(#fixtures) .hero h1 span{color:var(--fb-accent)!important}
+body:has(#fixtures) .hero .muted{max-width:520px;margin:10px 0 0;color:var(--fb-muted)!important;font-size:13px}
+body:has(#fixtures) .hero-mark{font-size:46px;opacity:.85;filter:drop-shadow(0 0 20px #c6f36a22)}
+/* Matchday controls */
+body:has(#fixtures) .toolbar{display:flex;align-items:center;gap:10px;padding:10px 0 13px;border:0;border-bottom:1px solid var(--fb-line);border-radius:0;background:transparent!important}
+body:has(#fixtures) .tabs{gap:4px;padding:4px;background:#12191b;border:1px solid var(--fb-line);border-radius:11px}
+body:has(#fixtures) .tab{padding:8px 16px;border:0;border-radius:8px;background:transparent!important;color:var(--fb-muted)!important;font-size:12px;font-weight:800}
+body:has(#fixtures) .tab.active{background:var(--fb-accent)!important;color:#10150c!important}
+body:has(#fixtures) .gender-tabs{padding:3px;background:transparent;border:0;gap:3px}
+body:has(#fixtures) .gender-tab{padding:7px 10px;color:var(--fb-muted)!important;font-size:11px;border-radius:8px}
+body:has(#fixtures) .gender-tab.active{background:#202c26!important;color:var(--fb-accent)!important;box-shadow:inset 0 0 0 1px #c6f36a33!important}
+body:has(#fixtures) .date-control{margin-left:auto;color:var(--fb-muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+body:has(#fixtures) .date-control input{margin-top:5px;padding:7px 9px;background:#111719!important;border:1px solid var(--fb-line)!important;border-radius:8px;color:var(--fb-text)!important;font:inherit;text-transform:none;letter-spacing:normal}
+body:has(#fixtures) .refresh{padding:8px 12px;background:#172023!important;border:1px solid var(--fb-line)!important;border-radius:9px;color:var(--fb-text)!important;font-size:12px;font-weight:750}
+body:has(#fixtures) .refresh:hover{border-color:var(--fb-accent)!important;color:var(--fb-accent)!important}
+body:has(#fixtures) .status{min-height:17px;margin:12px 0 14px;font-size:11px;color:var(--fb-muted)}
+body:has(#fixtures) .status.error{color:#ff7c84!important}
+/* Dense match-centre grid */
+body:has(#fixtures) .content-grid{grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+body:has(#fixtures) .section-heading{margin:3px 0 12px;align-items:center}
+body:has(#fixtures) .section-heading .eyebrow{font-size:9px;letter-spacing:.17em;color:var(--fb-accent)!important;margin-bottom:4px}
+body:has(#fixtures) .section-heading h2{font-size:21px;font-weight:850;letter-spacing:-.045em}
+body:has(#fixtures) .count{padding:5px 9px;background:#172023;border:1px solid var(--fb-line);border-radius:7px;color:#b9c6c1;font-size:10px;font-weight:800}
+body:has(#fixtures) .fixtures{gap:8px}
+body:has(#fixtures) .fixture{position:relative;padding:0 14px 13px;border:1px solid var(--fb-line)!important;border-radius:12px;background:linear-gradient(110deg,#121a1c,#101617)!important;color:var(--fb-text);overflow:hidden;transition:border-color .16s,transform .16s,background .16s}
+body:has(#fixtures) .fixture:hover{transform:translateY(-1px);border-color:#566b54!important;background:#17211d!important}
+body:has(#fixtures) .fixture.selected{border-color:var(--fb-accent)!important;background:#17211d!important;box-shadow:inset 3px 0 0 var(--fb-accent)}
+body:has(#fixtures) .fixture-top{min-height:36px;margin:0 -14px 10px;padding:0 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.055);font-size:10px;color:#a0ada8}
+body:has(#fixtures) .fixture-top span:first-child{font-weight:750;color:#c2cdc8}
+body:has(#fixtures) .fixture-top span:last-child{margin-left:auto;text-align:right;font-size:9px}
+body:has(#fixtures) .fixture-top span:last-child:has(+ *){color:var(--fb-muted)}
+body:has(#fixtures) .teams{grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr);gap:10px;min-height:43px}
+body:has(#fixtures) .team{gap:9px;font-size:13px;font-weight:750;line-height:1.25}
+body:has(#fixtures) .team img{width:25px;height:25px;flex:0 0 25px;object-fit:contain}
+body:has(#fixtures) .team-name{overflow:hidden;text-overflow:ellipsis}
+body:has(#fixtures) .team.away{justify-content:flex-end}
+body:has(#fixtures) .score{font-size:19px;font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:.015em;text-align:center;color:#f7faf8}
+body:has(#fixtures) .fixture-top:has(span:last-child){color:var(--fb-muted)}
+body:has(#fixtures) .fixture-top span:last-child{font-weight:750}
+body:has(#fixtures) .fixture-top span:last-child{white-space:nowrap}
+body:has(#fixtures) .fixture:has(.fixture-top span:last-child) .fixture-top span:last-child{color:#a7b5ae}
+/* Timeline / match detail panel */
+body:has(#fixtures) .side{gap:12px;position:sticky;top:78px}
+body:has(#fixtures) .side-card{padding:17px;border:1px solid var(--fb-line)!important;border-radius:13px;background:#111819!important;box-shadow:none!important}
+body:has(#fixtures) .side-card .eyebrow{font-size:9px;letter-spacing:.16em;color:var(--fb-accent)!important}
+body:has(#fixtures) .side-card h2{font-size:19px;font-weight:850}
+body:has(#fixtures) .side-card h3{font-size:15px;font-weight:850}
+body:has(#fixtures) .side-card .muted{font-size:12px;line-height:1.6;color:var(--fb-muted)!important}
+body:has(#fixtures) .events{margin-top:13px}
+body:has(#fixtures) .event{grid-template-columns:39px 1fr;gap:10px;padding:12px 0;border-top:1px solid rgba(255,255,255,.07)}
+body:has(#fixtures) .minute{font-size:11px;color:var(--fb-accent);font-variant-numeric:tabular-nums}
+body:has(#fixtures) .event strong{font-size:12px;line-height:1.4}
+body:has(#fixtures) .event small{font-size:10px;color:var(--fb-muted)}
+body:has(#fixtures) .empty{padding:22px 16px;border:1px dashed #34413d;border-radius:11px;background:rgba(255,255,255,.015);font-size:12px;color:var(--fb-muted)}
+body:has(#fixtures) .disclaimer{padding:20px 0 35px;color:#71817a;font-size:10px}
+body:has(#fixtures) .disclaimer a{color:var(--fb-accent);font-weight:750}
+/* Six-item app navigation remains intact on phones */
+body:has(#fixtures) .tp-bottom-nav{background:rgba(9,14,15,.96)!important;border-top:1px solid var(--fb-line)!important}
+body:has(#fixtures) .tp-bottom-nav a[aria-current=page]{color:var(--fb-accent)!important;background:rgba(198,243,106,.1)!important;box-shadow:none!important}
+body:has(#fixtures) .tp-bottom-nav a[aria-current=page] span{color:var(--fb-accent)!important}
+@media(max-width:900px){body:has(#fixtures) .content-grid{grid-template-columns:minmax(0,1fr) 285px;gap:14px}}
+@media(max-width:700px){
+ body:has(#fixtures) .shell{width:min(100% - 24px,600px)}
+ body:has(#fixtures) .hero{padding:24px 0 17px}
+ body:has(#fixtures) .hero-mark{font-size:36px}
+ body:has(#fixtures) .toolbar{gap:8px;flex-wrap:wrap}
+ body:has(#fixtures) .tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+ body:has(#fixtures) .tab{padding:9px 5px}
+ body:has(#fixtures) .gender-tabs{order:2;width:100%;justify-content:flex-start;padding:0}
+ body:has(#fixtures) .date-control{order:3;margin-left:0;flex:1}
+ body:has(#fixtures) .date-control input{width:100%}
+ body:has(#fixtures) .refresh{order:4;align-self:end}
+ body:has(#fixtures) .content-grid{grid-template-columns:1fr;gap:16px}
+ body:has(#fixtures) .side{position:static;grid-row:1}
+ body:has(#fixtures) .side-card:first-child{min-height:145px}
+ body:has(#fixtures) .side-card:nth-child(2){display:none}
+ body:has(#fixtures) .fixture{padding-bottom:12px}
+ body:has(#fixtures) .teams{grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr);gap:6px}
+ body:has(#fixtures) .team{font-size:11px;gap:6px}
+ body:has(#fixtures) .team img{width:21px;height:21px;flex-basis:21px}
+ body:has(#fixtures) .score{font-size:17px}
+ body:has(#fixtures) .fixture-top{font-size:9px}
+ body:has(#fixtures) .fixture-top span:last-child{font-size:8px}
+ body:has(#fixtures) .disclaimer{padding-bottom:28px}
+}
+@media(max-width:380px){
+ body:has(#fixtures) .team{font-size:10px}
+ body:has(#fixtures) .teams{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr)}
+ body:has(#fixtures) .gender-tab{padding:7px 8px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){body:has(#fixtures) *{transition:none!important;scroll-behavior:auto!important}}
