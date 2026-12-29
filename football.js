@@ -1,6 +1,8 @@
 (() => {
  const FN = "https://ndldroodunoxlitifymo.supabase.co/functions/v1/football-api";
  const API_KEY = "sb_publishable_SVfXK8tYaYhRHp3tgQL3Mw_tg2F2DKl";
+ const SPORT_SCORE = window.TrendPulseSportScore;
+ const ACTIVE_PROVIDER = "sportscore";
  const $ = id => document.getElementById(id);
  const today = new Date(); const localDate = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
  $("match-date").value = localDate;
@@ -37,11 +39,11 @@
   const shown=visibleMatches();
   $("match-count").textContent=shown.length+" matches";
   $("fixtures").innerHTML=shown.length?shown.map(m=>{const f=m.fixture||{},t=m.teams||{},g=m.goals||{},league=m.league||{};const live=["1H","HT","2H","ET","P","LIVE"].includes(f.status?.short);return '<button class="fixture '+(selected===f.id?'selected':'')+'" data-id="'+safe(f.id)+'"><div class="fixture-top"><span>'+safe(league.name)+' · '+safe(league.country)+'</span><span>'+(live?'● LIVE · ':'')+safe(f.status?.long||f.status?.short||"Scheduled")+' '+safe(f.status?.elapsed?f.status.elapsed+"'":"")+'</span></div><div class="teams"><span class="team"><img src="'+safe(t.home?.logo)+'" alt=""><span class="team-name">'+safe(t.home?.name)+'</span></span><span class="score">'+safe(g.home??"-")+' : '+safe(g.away??"-")+'</span><span class="team away"><span class="team-name">'+safe(t.away?.name)+'</span><img src="'+safe(t.away?.logo)+'" alt=""></span></div></button>'}).join(""):'<div class="empty">No matches found for this selection.</div>';
-  document.querySelectorAll(".fixture").forEach(b=>b.addEventListener("click",()=>loadEvents(Number(b.dataset.id))));
+  document.querySelectorAll(".fixture").forEach(b=>b.addEventListener("click",()=>loadEvents(String(b.dataset.id))));
  }
  async function loadEvents(id) {
   selected=id;renderFixtures();$("events-title").textContent="Match timeline";$("events-hint").textContent="Loading match events…";$("events").innerHTML='<p class="empty">Loading events…</p>';
-  try {const list=await api("fixtures/events",{fixture:id});$("events-hint").textContent=list.length?list.length+" recorded events":"No events have been recorded for this match yet."; $("events").innerHTML=list.length?list.map(e=>'<div class="event"><span class="minute">'+safe(e.time?.elapsed??"—")+(e.time?.extra?"+"+safe(e.time.extra):"")+'’</span><div><strong>'+safe(e.type)+" · "+safe(e.detail)+'</strong><small>'+safe(e.team?.name||"")+(e.player?.name?" · "+safe(e.player.name):"")+(e.assist?.name?" · Assist: "+safe(e.assist.name):"")+'</small></div></div>').join(""):'<p class="empty">No goals, cards or substitutions recorded yet.</p>'}
+  try {const list=ACTIVE_PROVIDER==="sportscore"?(await SPORT_SCORE.getMatch(id)).events:await api("fixtures/events",{fixture:id});$("events-hint").textContent=list.length?list.length+" recorded events":"No events have been recorded for this match yet."; $("events").innerHTML=list.length?list.map(e=>'<div class="event"><span class="minute">'+safe(e.time?.elapsed??"—")+(e.time?.extra?"+"+safe(e.time.extra):"")+'’</span><div><strong>'+safe(e.type)+" · "+safe(e.detail)+'</strong><small>'+safe(e.team?.name||"")+(e.player?.name?" · "+safe(e.player.name):"")+(e.assist?.name?" · Assist: "+safe(e.assist.name):"")+'</small></div></div>').join(""):'<p class="empty">No goals, cards or substitutions recorded yet.</p>'}
   catch(err){$("events-hint").textContent="";$("events").innerHTML='<p class="empty">'+safe(err.message)+'</p>'}
  }
  let loadSequence=0;
@@ -51,9 +53,9 @@
   $("fixture-title").textContent=view==="live"?"Live matches":view==="today"?"Today's fixtures":"Fixtures on "+$("match-date").value;
   $("fixtures").innerHTML='<div class="empty">Loading matches…</div>';status("Loading football data…");
   try {
-   const data=view==="live"?await api("fixtures",{live:"all"}):await api("fixtures",{date:$("match-date").value,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone});
+   const data=ACTIVE_PROVIDER==="sportscore"?(view==="live"?await SPORT_SCORE.getLive():await SPORT_SCORE.getFixtures($("match-date").value)): (view==="live"?await api("fixtures",{live:"all"}):await api("fixtures",{date:$("match-date").value,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone}));
    if(currentLoad!==loadSequence)return;
-   matches=data;renderFixtures();status("Updated just now · Match data provided by API-Football.");
+   matches=data;renderFixtures();status("Updated just now · Match data provided by SportScore.");
   } catch(err) {
    if(currentLoad!==loadSequence)return;
    matches=[];renderFixtures();status(err.message||"Football data could not be loaded. Please try again.",true);
