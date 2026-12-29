@@ -82,3 +82,8 @@ body:has(.shell) .top nav a.active{background:rgba(146,116,255,.2)!important;col
  .fixture{padding:13px!important}
 }
 @media(prefers-reduced-motion:reduce){.fixture{transition:none!important}}
+
+/* On phones the shared six-tab dock replaces the wide desktop header links. */
+@media(max-width:760px){
+  body:has(.shell) .top nav{display:none!important}
+}
