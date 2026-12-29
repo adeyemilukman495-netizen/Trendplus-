@@ -89,3 +89,9 @@
  .discover-pick-grid{grid-template-columns:1fr!important}
  .pina-welcome h1{font-size:2.55rem!important}
 }
+
+.home-interest-nav,.discover-category-rail{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:15px}
+.home-interest-nav a,.discover-category-rail a{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border:1px solid var(--tp-line);border-radius:999px;background:rgba(22,29,49,.78);color:var(--tp-text);font-size:.82rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.home-interest-nav a:hover,.discover-category-rail a:hover{background:rgba(146,116,255,.18);border-color:rgba(146,116,255,.55);transform:translateY(-1px)}
+.discover-category-rail{margin-top:8px;margin-bottom:18px}
+@media(max-width:560px){.home-interest-nav,.discover-category-rail{flex-wrap:nowrap;overflow-x:auto;padding:3px 1px 10px;scrollbar-width:none}.home-interest-nav::-webkit-scrollbar,.discover-category-rail::-webkit-scrollbar{display:none}.home-interest-nav a,.discover-category-rail a{flex:0 0 auto}}
