@@ -1,0 +1,79 @@
+/* TrendPulse redesign — phase 7: Creator profile and account settings. */
+body[data-feature="profile"]{background:radial-gradient(ellipse at 12% -5%,rgba(146,116,255,.13),transparent 34%),var(--tp-bg)!important}
+.profile-topbar{position:sticky;top:0;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding:13px max(20px,calc((100% - 1120px)/2));border-bottom:1px solid var(--tp-line);background:rgba(8,10,18,.9);backdrop-filter:blur(18px)}
+.profile-topbar .brand{font-weight:900;font-size:1.15rem;letter-spacing:-.05em;text-decoration:none}
+.profile-main-nav{display:flex;align-items:center;gap:4px}
+.profile-main-nav a{padding:8px 11px;border-radius:10px;color:var(--tp-muted);font-size:.78rem;font-weight:750;text-decoration:none}
+.profile-main-nav a:hover,.profile-main-nav a[aria-current=page]{background:rgba(146,116,255,.18);color:#fff}
+.profile-page{max-width:1040px!important;padding-top:32px!important;padding-bottom:115px!important}
+.auth-screen{min-height:calc(100dvh - 130px);display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,470px);align-items:center;gap:clamp(28px,7vw,90px);padding:35px 0!important}
+.auth-brand{align-self:start;grid-column:1/-1;margin-bottom:-25px!important;color:var(--tp-text)!important;font-size:1.15rem!important;font-weight:900!important;letter-spacing:-.05em}
+.auth-brand span{color:var(--tp-cyan)!important}
+.auth-screen::before{content:"Your space on TrendPulse";grid-column:1;grid-row:2;align-self:center;max-width:520px;font-size:clamp(2.5rem,5.5vw,4.7rem);line-height:1;letter-spacing:-.065em;font-weight:900;color:var(--tp-text)}
+.auth-card{grid-column:2;grid-row:2;padding:clamp(22px,3vw,34px)!important;border-radius:23px!important;background:linear-gradient(155deg,rgba(25,33,55,.98),rgba(13,18,32,.99))!important}
+.auth-heading h1{font-size:2rem!important;letter-spacing:-.05em}
+.auth-kicker{color:var(--tp-cyan)!important;font-size:.68rem!important;font-weight:900;letter-spacing:.15em}
+.auth-heading p:not(.auth-kicker),.auth-hint,.auth-terms{color:var(--tp-muted)!important;line-height:1.6}
+.auth-form label{color:#dfe5f5!important;font-size:.82rem!important;font-weight:750}
+.auth-form input{min-height:46px!important}
+.password-toggle{color:var(--tp-muted)!important}
+.auth-forgot{color:var(--tp-cyan)!important}
+.auth-submit{min-height:48px!important}
+.auth-switch{color:var(--tp-muted)!important}
+.auth-switch button{color:var(--tp-cyan)!important}
+.auth-divider{border-color:var(--tp-line)!important;color:var(--tp-muted)!important}
+.auth-google{min-height:46px!important;border:1px solid var(--tp-line)!important;border-radius:12px!important;background:rgba(255,255,255,.04)!important;color:var(--tp-text)!important}
+.tiktok-profile-panel{padding:clamp(20px,4vw,38px)!important;border-radius:24px!important;background:linear-gradient(155deg,rgba(25,33,55,.97),rgba(13,18,32,.99))!important}
+.tiktok-profile-top{gap:22px!important;align-items:center!important}
+.tiktok-avatar{width:112px!important;height:112px!important;border:3px solid rgba(146,116,255,.65)!important;background:linear-gradient(135deg,#9274ff,#276a83)!important;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.tiktok-profile-identity h1{font-size:clamp(1.7rem,4vw,2.45rem)!important;letter-spacing:-.055em!important}
+.tiktok-profile-identity>p{color:var(--tp-muted)!important}
+.tiktok-profile-actions{gap:8px!important;flex-wrap:wrap}
+.tiktok-profile-actions button{min-height:40px!important;padding:9px 13px!important;border-radius:11px!important}
+.tiktok-edit-button{background:var(--tp-violet-strong)!important;color:#fff!important}
+.tiktok-share-button,.tiktok-settings-button,.tiktok-profile-actions .secondary{border:1px solid var(--tp-line)!important;background:rgba(255,255,255,.045)!important;color:var(--tp-text)!important}
+.tiktok-profile-stats{display:flex;gap:clamp(20px,5vw,48px)!important;margin:22px 0!important;padding:18px 0;border-top:1px solid var(--tp-line);border-bottom:1px solid var(--tp-line)}
+.tiktok-profile-stats>div{display:grid;gap:3px}
+.tiktok-profile-stats b{font-size:1.35rem!important;letter-spacing:-.04em}
+.tiktok-profile-stats span{font-size:.76rem!important;color:var(--tp-muted)!important}
+.tiktok-profile-bio{max-width:650px;color:#d6deef!important;line-height:1.65}
+.tiktok-profile-tabs{display:flex;gap:6px!important;border-bottom:1px solid var(--tp-line)!important;margin-top:20px!important}
+.tiktok-profile-tabs a{padding:13px 17px!important;border-radius:11px 11px 0 0!important;color:var(--tp-muted)!important}
+.tiktok-profile-tabs a.active{background:rgba(146,116,255,.15)!important;color:#fff!important;border-bottom:2px solid var(--tp-violet)!important}
+.tiktok-profile-content,.tiktok-profile-activity{padding-top:18px!important}
+.tiktok-profile-empty{border:1px dashed var(--tp-line)!important;border-radius:17px!important;background:rgba(10,15,28,.5)!important;padding:34px!important;color:var(--tp-muted)!important}
+.tiktok-profile-empty b{color:var(--tp-text)!important}
+.tiktok-profile-empty a{display:inline-flex;margin-top:12px;padding:9px 13px;border-radius:10px;background:var(--tp-violet-strong);color:#fff!important;text-decoration:none;font-weight:800}
+.tiktok-profile-content:has(.tiktok-video-grid),.tiktok-profile-content:has(.tiktok-profile-content){min-width:0}
+.tiktok-video-grid{gap:12px!important}
+.tiktok-video-tile{border:1px solid var(--tp-line)!important;border-radius:14px!important;overflow:hidden;background:#111a2e!important}
+.profile-panel-head,.profile-edit-heading{border-color:var(--tp-line)!important}
+#profile-form{padding:20px!important;border:1px solid var(--tp-line);border-radius:18px;background:#111a2e}
+#profile-form label{color:#dfe5f5;font-size:.82rem;font-weight:750}
+#profile-form input,#profile-form textarea{min-height:44px}
+.profile-settings{margin-top:18px!important;border:1px solid var(--tp-line)!important;border-radius:20px!important;background:#10182b!important;padding:clamp(16px,3vw,26px)!important}
+.settings-hero{border-bottom:1px solid var(--tp-line)!important;padding-bottom:18px!important}
+.settings-kicker{color:var(--tp-cyan)!important;letter-spacing:.15em!important}
+.settings-intro{color:var(--tp-muted)!important}
+.settings-menu-group{border-color:var(--tp-line)!important}
+.settings-menu-group h3{color:var(--tp-cyan)!important;font-size:.68rem!important;letter-spacing:.14em!important}
+.settings-menu-item,.settings-menu-link,.profile-upload-management{border:1px solid var(--tp-line)!important;border-radius:14px!important;background:rgba(255,255,255,.025)!important;margin:8px 0!important}
+.settings-menu-item summary,.settings-menu-link{padding:14px!important}
+.settings-menu-copy small,.settings-menu-content p,.settings-option small{color:var(--tp-muted)!important}
+.settings-menu-icon{background:rgba(146,116,255,.15)!important;color:var(--tp-cyan)!important;border-radius:10px!important}
+.settings-menu-content{border-top:1px solid var(--tp-line)!important}
+.settings-signout{border:1px solid rgba(244,119,180,.35)!important;border-radius:12px!important;background:rgba(244,119,180,.08)!important;color:#ffb0d0!important}
+@media(max-width:760px){
+ .profile-topbar{padding:11px 14px}
+ .profile-main-nav{display:none}
+ .profile-page{width:calc(100% - 24px)!important;padding-top:18px!important}
+ .auth-screen{min-height:auto;grid-template-columns:1fr;gap:20px;padding:22px 0!important}
+ .auth-brand{grid-column:1;margin:0!important}
+ .auth-screen::before{grid-column:1;grid-row:2;font-size:2.5rem;max-width:360px}
+ .auth-card{grid-column:1;grid-row:3}
+ .tiktok-profile-top{align-items:flex-start!important;flex-direction:column!important}
+ .tiktok-avatar{width:88px!important;height:88px!important}
+ .tiktok-profile-stats{justify-content:space-around;gap:10px!important}
+ .tiktok-profile-stats b{font-size:1.15rem!important}
+ .tiktok-profile-tabs a{flex:1;text-align:center;padding:11px 5px!important}
+}
