@@ -38,7 +38,26 @@
  function renderFixtures() {
   const shown=visibleMatches();
   $("match-count").textContent=shown.length+" matches";
-  $("fixtures").innerHTML=shown.length?shown.map(m=>{const f=m.fixture||{},t=m.teams||{},g=m.goals||{},league=m.league||{};const live=["1H","HT","2H","ET","P","LIVE"].includes(f.status?.short);return '<button class="fixture '+(selected===f.id?'selected':'')+'" data-id="'+safe(f.id)+'"><div class="fixture-top"><span>'+safe(league.name)+' · '+safe(league.country)+'</span><span>'+(live?'● LIVE · ':'')+safe(f.status?.long||f.status?.short||"Scheduled")+' '+safe(f.status?.elapsed?f.status.elapsed+"'":"")+'</span></div><div class="teams"><span class="team"><img src="'+safe(t.home?.logo)+'" alt=""><span class="team-name">'+safe(t.home?.name)+'</span></span><span class="score">'+safe(g.home??"-")+' : '+safe(g.away??"-")+'</span><span class="team away"><span class="team-name">'+safe(t.away?.name)+'</span><img src="'+safe(t.away?.logo)+'" alt=""></span></div></button>'}).join(""):'<div class="empty">No matches found for this selection.</div>';
+  if(!shown.length){
+   $("fixtures").innerHTML='<div class="empty">No matches found for this selection.</div>';
+   return;
+  }
+  const groups=new Map();
+  shown.forEach(m=>{
+   const league=m.league||{};
+   const key=String(league.id??(league.name||"Other")+"|"+(league.country||""));
+   if(!groups.has(key))groups.set(key,{name:league.name||"Other competitions",country:league.country||"International",matches:[]});
+   groups.get(key).matches.push(m);
+  });
+  $("fixtures").innerHTML=[...groups.entries()].map(([key,group])=>
+   '<section class="competition-group" aria-label="'+safe(group.name)+'">'+
+    '<div class="competition-heading"><span class="competition-country">'+safe(group.country)+'</span><h3>'+safe(group.name)+'</h3><small>'+group.matches.length+' '+(group.matches.length===1?'match':'matches')+'</small></div>'+
+    group.matches.map(m=>{
+     const f=m.fixture||{},t=m.teams||{},g=m.goals||{},live=["1H","HT","2H","ET","P","LIVE"].includes(f.status?.short);
+     return '<button class="fixture '+(selected===f.id?'selected':'')+'" data-id="'+safe(f.id)+'"><div class="fixture-top"><span>'+safe(group.name)+' · '+safe(group.country)+'</span><span class="'+(live?'fixture-live':'')+'">'+(live?'● LIVE · ':'')+safe(f.status?.long||f.status?.short||"Scheduled")+' '+safe(f.status?.elapsed?f.status.elapsed+"'":"")+'</span></div><div class="teams"><span class="team"><img src="'+safe(t.home?.logo)+'" alt=""><span class="team-name">'+safe(t.home?.name)+'</span></span><span class="score">'+safe(g.home??"-")+' : '+safe(g.away??"-")+'</span><span class="team away"><span class="team-name">'+safe(t.away?.name)+'</span><img src="'+safe(t.away?.logo)+'" alt=""></span></div></button>';
+    }).join("")+
+   '</section>'
+  ).join("");
   document.querySelectorAll(".fixture").forEach(b=>b.addEventListener("click",()=>loadEvents(String(b.dataset.id))));
  }
  async function loadEvents(id) {
