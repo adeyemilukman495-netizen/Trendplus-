@@ -1,0 +1,91 @@
+/* TrendPulse redesign — phase 2: Home + Discover page layouts. */
+.pina-home{overflow:clip}
+.pina-welcome{padding:clamp(34px,6vw,76px) 0 28px!important}
+.pina-welcome>.wrap{max-width:1160px}
+.pina-welcome-top{align-items:flex-end!important;gap:28px!important}
+.pina-eyebrow,.pina-label,.tp-first-action-kicker{letter-spacing:.16em!important;font-size:.68rem!important;font-weight:850!important}
+.pina-welcome h1{max-width:780px;font-size:clamp(2.55rem,6.8vw,5.3rem)!important;line-height:.99!important;letter-spacing:-.065em!important}
+.pina-welcome h1 span{background:linear-gradient(100deg,#a995ff,#56dce9);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.pina-intro{max-width:660px!important;color:var(--tp-muted)!important;font-size:clamp(.98rem,1.4vw,1.12rem)!important;line-height:1.7!important}
+.pina-watchlist-link{border:1px solid var(--tp-line)!important;border-radius:999px!important;background:rgba(255,255,255,.035)!important;padding:11px 16px!important;white-space:nowrap}
+.pina-search{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important;margin-top:26px!important;padding:9px!important;border:1px solid rgba(174,190,235,.2)!important;border-radius:18px!important;background:rgba(16,22,39,.92)!important;box-shadow:0 18px 48px rgba(0,0,0,.22)!important}
+.pina-search>span{padding-left:10px;color:var(--tp-cyan)!important;font-size:1.5rem!important}
+.pina-search input{min-width:0!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:12px 4px!important}
+.pina-search button{border-radius:12px!important;padding:12px 22px!important}
+.pina-search-status{margin:8px 4px 0!important;color:var(--tp-muted)!important;font-size:.8rem!important}
+.pina-search-results{margin-top:12px!important}
+.tp-first-action{margin:18px auto 26px!important;padding:clamp(20px,3vw,34px)!important}
+.tp-first-action-inner{gap:clamp(20px,4vw,44px)!important}
+.tp-first-action-choices>a{background:rgba(9,13,26,.48)!important;border-color:var(--tp-line)!important;border-radius:15px!important}
+.pina-featured-section,.tp-sports-hub,.pina-section,.tp-community-spotlight,.daily-pulse,.return-hub{padding-block:clamp(25px,4vw,48px)!important}
+.pina-featured{min-height:260px!important;overflow:hidden!important}
+.pina-featured-copy{max-width:580px!important;padding:clamp(24px,4vw,46px)!important}
+.pina-featured-copy h2{font-size:clamp(2rem,4.2vw,3.35rem)!important;letter-spacing:-.055em!important}
+.pina-featured-art{min-width:25%!important}
+.pina-section-head{align-items:flex-end!important;gap:18px!important;margin-bottom:20px!important}
+.pina-section-head h2{font-size:clamp(1.55rem,3vw,2.35rem)!important;letter-spacing:-.045em!important}
+.pina-section-head p:not(.pina-eyebrow){max-width:620px!important;color:var(--tp-muted)!important}
+.pina-section-head>a{flex:0 0 auto!important;color:var(--tp-cyan)!important;font-weight:750!important}
+.tp-sports-grid,.tp-community-spotlight-grid,.daily-pulse-grid{gap:14px!important}
+.tp-sports-card{min-height:220px!important;padding:22px!important;transition:transform .2s ease,border-color .2s ease!important}
+.tp-sports-card:hover{transform:translateY(-3px)!important}
+.tp-sports-card strong{font-size:1.15rem!important;letter-spacing:-.02em}
+.tp-sports-card small{color:var(--tp-muted)!important;line-height:1.6!important}
+.pina-poster-row,.tp-home-shorts-row{gap:14px!important}
+.pina-category-row{gap:10px!important}
+.pina-category-row a,.pina-feature-links>a,.cats>a{
+  border:1px solid var(--tp-line)!important;border-radius:14px!important;
+  background:linear-gradient(145deg,rgba(25,33,55,.88),rgba(13,18,32,.94))!important;
+  transition:transform .18s ease,border-color .18s ease!important;
+}
+.pina-category-row a:hover,.pina-feature-links>a:hover,.cats>a:hover{transform:translateY(-2px)!important;border-color:rgba(69,217,232,.45)!important}
+.tp-global-discoveries-grid,.tp-nigeria-trends-list{gap:12px!important}
+.return-panel,.return-card{border-radius:18px!important}
+.daily-pulse-card{min-height:220px!important;border-radius:19px!important}
+.related{padding-block:28px!important;color:var(--tp-muted)!important}
+.discover-page{padding-bottom:70px!important}
+.discover-search{padding-top:clamp(38px,6vw,70px)!important;padding-bottom:22px!important}
+.discover-search .kicker{color:var(--tp-cyan)!important;letter-spacing:.16em!important;text-transform:uppercase!important;font-weight:850!important}
+.discover-search .page-h{font-size:clamp(2.7rem,7vw,5rem)!important;letter-spacing:-.065em!important;line-height:.98!important;margin:.18em 0!important}
+.discover-search .sub{max-width:680px!important;font-size:1.05rem!important;line-height:1.7!important}
+.discover-search-panel{margin-top:24px!important;padding:12px!important;border-radius:20px!important}
+.discover-search-form{display:grid!important;grid-template-columns:auto minmax(0,1fr) minmax(150px,.42fr) auto!important;align-items:center!important;gap:10px!important}
+.discover-search-icon{color:var(--tp-cyan)!important;font-size:1.5rem!important;padding-left:7px}
+.discover-search-form input{min-width:0!important;min-height:48px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.discover-search-form select{min-height:48px!important}
+.discover-search-form .btn{min-height:48px!important;padding-inline:22px!important}
+.discover-status{margin:9px 8px 2px!important;color:var(--tp-muted)!important;font-size:.82rem!important}
+.discover-quick-picks,.discover-results-section,.discover-browse{margin-top:28px!important}
+.discover-results-heading{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:14px!important;margin-bottom:14px!important}
+.discover-results-heading h2{font-size:clamp(1.35rem,2.6vw,1.9rem)!important;letter-spacing:-.04em!important}
+.discover-results-heading>span{color:var(--tp-muted)!important;font-size:.82rem!important}
+.discover-pick-grid{gap:12px!important}
+.discover-pick-grid button{min-height:128px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;gap:5px!important;padding:17px!important;text-align:left!important;border:1px solid var(--tp-line)!important;border-radius:17px!important;background:linear-gradient(145deg,#1c2540,#11182a)!important;color:var(--tp-text)!important}
+.discover-pick-grid button>span{font-size:1.55rem!important;margin-bottom:auto}
+.discover-pick-grid button b{font-size:1rem!important}
+.discover-pick-grid button small{color:var(--tp-muted)!important}
+.discover-pick-grid button:hover{transform:translateY(-3px)!important;border-color:rgba(69,217,232,.5)!important}
+.discover-results{min-height:120px!important}
+.discover-empty,.empty{border:1px dashed rgba(174,190,235,.22)!important;border-radius:16px!important;background:rgba(18,24,42,.5)!important;color:var(--tp-muted)!important;padding:24px!important}
+.discover-browse .cats{gap:10px!important}
+.discover-browse .cats a{padding:12px 14px!important}
+.discover-page .note{margin-top:18px!important;color:var(--tp-muted)!important}
+@media(max-width:760px){
+ .pina-welcome-top{align-items:flex-start!important;flex-direction:column!important}
+ .pina-watchlist-link{align-self:flex-start}
+ .pina-search{grid-template-columns:auto minmax(0,1fr)!important}
+ .pina-search button{grid-column:1/-1;width:100%}
+ .pina-featured{grid-template-columns:1fr!important}
+ .pina-featured-art{display:none!important}
+ .pina-section-head{align-items:flex-start!important;flex-direction:column!important}
+ .pina-section-head>a{align-self:flex-start}
+ .discover-search-form{grid-template-columns:auto minmax(0,1fr)!important}
+ .discover-search-form select,.discover-search-form .btn{grid-column:1/-1;width:100%}
+ .discover-search-form select{min-width:0}
+ .discover-results-heading{align-items:flex-start!important;flex-direction:column!important;gap:4px!important}
+ .discover-pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:420px){
+ .discover-pick-grid{grid-template-columns:1fr!important}
+ .pina-welcome h1{font-size:2.55rem!important}
+}
