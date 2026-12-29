@@ -150,7 +150,7 @@ test('SportScore date fixtures preserve date filtering and women’s competition
   const requests = await mockSportScore(page);
   await page.goto('/football.html', { waitUntil: 'domcontentloaded' });
 
-  await page.getByRole('button', { name: 'Today', exact: true }).click();
+  await page.getByRole('tab', { name: 'Today', exact: true }).click();
   await expect(page.locator('#fixtures')).toContainText('FA Women');
   const fixtureRequest = requests.find(url => url.pathname === '/api/v1/fixtures/');
   expect(fixtureRequest).toBeTruthy();
