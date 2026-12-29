@@ -8,16 +8,27 @@
  const status = (message,error=false) => { $("status").textContent=message; $("status").className="status"+(error?" error":""); };
  async function api(route,params={}) {
    const url=new URL(FN); url.searchParams.set("route",route); Object.entries(params).forEach(([k,v])=>{if(v!==undefined&&v!==null&&v!=="")url.searchParams.set(k,v)});
-   const res=await fetch(url,{headers:{apikey:API_KEY}});
-   const body=await res.json().catch(()=>({}));
-   if(!res.ok) throw new Error(body.error||body.message||"Football service request failed ("+res.status+")");
-   if(body.errors&&Object.keys(body.errors).length) throw new Error(JSON.stringify(body.errors));
-   return body.response||[];
+   const controller=new AbortController();
+   const timeout=setTimeout(()=>controller.abort(),12000);
+   let res;
+   try {
+    res=await fetch(url,{headers:{apikey:API_KEY},signal:controller.signal});
+   } catch(err) {
+    if(err?.name==="AbortError") throw new Error("Football data request timed out. Please try again.");
+    throw new Error("Unable to connect to the football data service. Check your connection and try again.");
+   } finally {
+    clearTimeout(timeout);
+   }
+   const body=await res.json().catch(()=>null);
+   if(!res.ok) throw new Error(body?.error||body?.message||"Football service request failed ("+res.status+")");
+   if(body?.errors&&Object.keys(body.errors).length) throw new Error(JSON.stringify(body.errors));
+   if(!body||!Array.isArray(body.response)) throw new Error("The football service returned an unexpected response. Please try again.");
+   return body.response;
  }
  const safe = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  function isWomensMatch(m) {
   const league=String(m.league?.name||"");
-  return /women|womens|female|femen[ií]|feminin|frauen|ladies|girls|\\bwsl\\b|\\bnwsl\\b|\\bd1f\\b|liga f|serie a fem|bundesliga women|uwcl/i.test(league);
+  return /women|womens|female|femen[ií]|feminin|frauen|ladies|girls|\bwsl\b|\bnwsl\b|\bd1f\b|liga f|serie a fem|bundesliga women|uwcl/i.test(league);
  }
  function visibleMatches() {
   return matches.filter(m=>gender==="all"||(gender==="women"?isWomensMatch(m):!isWomensMatch(m)));
@@ -25,7 +36,7 @@
  function renderFixtures() {
   const shown=visibleMatches();
   $("match-count").textContent=shown.length+" matches";
-  $("fixtures").innerHTML=shown.length?shown.map(m=>{const f=m.fixture||{},t=m.teams||{},g=m.goals||{},league=m.league||{};const live=["1H","HT","2H","ET","P","LIVE"].includes(f.status?.short);return '<button class="fixture '+(selected===f.id?'selected':'')+'" data-id="'+f.id+'"><div class="fixture-top"><span>'+safe(league.name)+' · '+safe(league.country)+'</span><span>'+(live?'● LIVE · ':'')+safe(f.status?.long||f.status?.short||"Scheduled")+' '+safe(f.status?.elapsed?f.status.elapsed+"'":"")+'</span></div><div class="teams"><span class="team"><img src="'+safe(t.home?.logo)+'" alt=""><span class="team-name">'+safe(t.home?.name)+'</span></span><span class="score">'+(g.home??"-")+' : '+(g.away??"-")+'</span><span class="team away"><span class="team-name">'+safe(t.away?.name)+'</span><img src="'+safe(t.away?.logo)+'" alt=""></span></div></button>'}).join(""):'<div class="empty">No matches found for this selection.</div>';
+  $("fixtures").innerHTML=shown.length?shown.map(m=>{const f=m.fixture||{},t=m.teams||{},g=m.goals||{},league=m.league||{};const live=["1H","HT","2H","ET","P","LIVE"].includes(f.status?.short);return '<button class="fixture '+(selected===f.id?'selected':'')+'" data-id="'+safe(f.id)+'"><div class="fixture-top"><span>'+safe(league.name)+' · '+safe(league.country)+'</span><span>'+(live?'● LIVE · ':'')+safe(f.status?.long||f.status?.short||"Scheduled")+' '+safe(f.status?.elapsed?f.status.elapsed+"'":"")+'</span></div><div class="teams"><span class="team"><img src="'+safe(t.home?.logo)+'" alt=""><span class="team-name">'+safe(t.home?.name)+'</span></span><span class="score">'+safe(g.home??"-")+' : '+safe(g.away??"-")+'</span><span class="team away"><span class="team-name">'+safe(t.away?.name)+'</span><img src="'+safe(t.away?.logo)+'" alt=""></span></div></button>'}).join(""):'<div class="empty">No matches found for this selection.</div>';
   document.querySelectorAll(".fixture").forEach(b=>b.addEventListener("click",()=>loadEvents(Number(b.dataset.id))));
  }
  async function loadEvents(id) {
@@ -33,16 +44,39 @@
   try {const list=await api("fixtures/events",{fixture:id});$("events-hint").textContent=list.length?list.length+" recorded events":"No events have been recorded for this match yet."; $("events").innerHTML=list.length?list.map(e=>'<div class="event"><span class="minute">'+safe(e.time?.elapsed??"—")+(e.time?.extra?"+"+safe(e.time.extra):"")+'’</span><div><strong>'+safe(e.type)+" · "+safe(e.detail)+'</strong><small>'+safe(e.team?.name||"")+(e.player?.name?" · "+safe(e.player.name):"")+(e.assist?.name?" · Assist: "+safe(e.assist.name):"")+'</small></div></div>').join(""):'<p class="empty">No goals, cards or substitutions recorded yet.</p>'}
   catch(err){$("events-hint").textContent="";$("events").innerHTML='<p class="empty">'+safe(err.message)+'</p>'}
  }
+ let loadSequence=0;
  async function load() {
+  const currentLoad=++loadSequence;
   selected=null;$("events-title").textContent="Select a match";$("events-hint").textContent="Choose any fixture to view goals, cards and substitutions.";$("events").innerHTML='<p class="empty">No match selected.</p>';
   $("fixture-title").textContent=view==="live"?"Live matches":view==="today"?"Today's fixtures":"Fixtures on "+$("match-date").value;
   $("fixtures").innerHTML='<div class="empty">Loading matches…</div>';status("Loading football data…");
-  try {const data=view==="live"?await api("fixtures",{live:"all"}):await api("fixtures",{date:$("match-date").value,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone});matches=data;renderFixtures();status("Updated just now · Match data provided by API-Football.");}
-  catch(err){matches=[];renderFixtures();status(err.message+" Check that API_FOOTBALL_KEY is configured in Supabase.",true);}
+  try {
+   const data=view==="live"?await api("fixtures",{live:"all"}):await api("fixtures",{date:$("match-date").value,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone});
+   if(currentLoad!==loadSequence)return;
+   matches=data;renderFixtures();status("Updated just now · Match data provided by API-Football.");
+  } catch(err) {
+   if(currentLoad!==loadSequence)return;
+   matches=[];renderFixtures();status(err.message||"Football data could not be loaded. Please try again.",true);
+  }
  }
- document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));view=b.dataset.view;if(view==="date"&&!$("match-date").value)$("match-date").value=localDate;load()}));
- document.querySelectorAll(".gender-tab").forEach(b=>b.addEventListener("click",()=>{gender=b.dataset.gender;document.querySelectorAll(".gender-tab").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});renderFixtures();}));
- $("match-date").addEventListener("change",()=>{if(view!=="live"){view="date";document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.view==="date"));load()}});
+ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-selected",String(active));});
+  view=b.dataset.view;
+  if(view==="today")$("match-date").value=localDate;
+  if(view==="date"&&!$("match-date").value)$("match-date").value=localDate;
+  load();
+ }));
+ document.querySelectorAll(".gender-tab").forEach(b=>b.addEventListener("click",()=>{
+  gender=b.dataset.gender;
+  selected=null;$("events-title").textContent="Select a match";$("events-hint").textContent="Choose any fixture to view goals, cards and substitutions.";$("events").innerHTML='<p class="empty">No match selected.</p>';
+  document.querySelectorAll(".gender-tab").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});
+  renderFixtures();
+ }));
+ $("match-date").addEventListener("change",()=>{
+  view="date";
+  document.querySelectorAll(".tab").forEach(x=>{const active=x.dataset.view==="date";x.classList.toggle("active",active);x.setAttribute("aria-selected",String(active));});
+  load();
+ });
  $("refresh").addEventListener("click",load);
  load();
 })();
