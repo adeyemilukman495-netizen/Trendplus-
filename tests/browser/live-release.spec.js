@@ -11,7 +11,7 @@ const tabs = [
 
 const pages = [
   './', './discover.html', './shorts.html', './community.html',
-  './football.html', './profile.html', './trending.html', './rising.html'
+  './football.html', './earn.html', './profile.html', './trending.html', './rising.html'
 ];
 
 test('live GitHub Pages release passes 390x844 navigation, console and performance checks', async ({ page, baseURL }) => {
@@ -127,5 +127,42 @@ test('live mobile navigation opens all six destinations', async ({ page }) => {
     await nav.locator('a').nth(i).click();
     await page.waitForURL(url => url.pathname === tabs[i].path);
     await expect(page.locator('nav.tp-bottom-nav')).toBeVisible();
+  }
+});
+
+
+test('live desktop layout fits a 1365x900 viewport across the main sections', async ({ page }) => {
+  await page.setViewportSize({ width: 1365, height: 900 });
+  const desktopPages = [...pages, './earn.html'];
+
+  for (const path of desktopPages) {
+    const response = await page.goto(path, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    expect(response && response.status(), path).toBe(200);
+    await page.waitForTimeout(250);
+
+    const geometry = await page.evaluate(() => {
+      const visibleNavs = [...document.querySelectorAll('header nav, .shorts-main-nav, .wa-main-nav, .profile-main-nav')]
+        .filter(element => {
+          const style = getComputedStyle(element);
+          return style.display !== 'none' && style.visibility !== 'hidden';
+        })
+        .map(element => {
+          const rect = element.getBoundingClientRect();
+          return { left: rect.left, right: rect.right };
+        });
+      return {
+        viewportWidth: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        bodyWidth: document.body.scrollWidth,
+        visibleNavs
+      };
+    });
+
+    expect(geometry.documentWidth, path).toBeLessThanOrEqual(geometry.viewportWidth + 1);
+    expect(geometry.bodyWidth, path).toBeLessThanOrEqual(geometry.viewportWidth + 1);
+    for (const nav of geometry.visibleNavs) {
+      expect(nav.left, path).toBeGreaterThanOrEqual(0);
+      expect(nav.right, path).toBeLessThanOrEqual(geometry.viewportWidth + 1);
+    }
   }
 });
