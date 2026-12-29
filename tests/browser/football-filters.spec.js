@@ -43,12 +43,12 @@ test('Football filters correctly recognise NWSL and women’s competitions and l
   await expect(page.locator('#status')).toContainText('Updated just now');
   await expect(page.locator('.fixture')).toHaveCount(3);
 
-  await page.getByRole('button', { name: 'Women’s' }).click();
+  await page.getByRole('button', { name: 'Women’s', exact: true }).click();
   await expect(page.locator('.fixture')).toHaveCount(2);
   await expect(page.locator('#fixtures')).toContainText('NWSL');
   await expect(page.locator('#fixtures')).toContainText('FA Women');
 
-  await page.getByRole('button', { name: 'Men’s' }).click();
+  await page.getByRole('button', { name: 'Men’s', exact: true }).click();
   await expect(page.locator('.fixture')).toHaveCount(1);
   await expect(page.locator('#fixtures')).toContainText('Premier League');
 
