@@ -26,10 +26,16 @@ for (const [name, path] of pages) {
       const layout = await page.evaluate(() => ({
         viewport: window.innerWidth,
         document: document.documentElement.scrollWidth,
+        offenders: [...document.querySelectorAll('body *')].map(el => {
+          const r = el.getBoundingClientRect();
+          const cs = getComputedStyle(el);
+          return {tag:el.tagName, id:el.id, className:typeof el.className==='string'?el.className:'', right:Math.round(r.right), left:Math.round(r.left), width:Math.round(r.width), position:cs.position, overflowX:cs.overflowX};
+        }).filter(x => x.right > window.innerWidth + 1 && x.width > 0)
+          .sort((a,b)=>b.right-a.right).slice(0,12),
       }));
       expect(
         layout.document,
-        `${name} has horizontal overflow at ${viewport.width}px`
+        `${name} has horizontal overflow at ${viewport.width}px: ${JSON.stringify(layout.offenders)}`
       ).toBeLessThanOrEqual(layout.viewport + 1);
     }
   });
