@@ -78,8 +78,3 @@ test('all seven navigation destinations open the matching page from mobile navig
     await expect(page.locator('nav.tp-bottom-nav')).toBeVisible();
   }
 });
-));
-    }
-    await expect(page.locator('nav.tp-bottom-nav')).toBeVisible();
-  }
-});
