@@ -7,6 +7,24 @@
  const today = new Date(); const localDate = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
  $("match-date").value = localDate;
  let view="live", selected=null, matches=[], gender="all";
+ const filterHome=$("filter-home"),filterAway=$("filter-away"),filterTime=$("filter-time");
+ const matchHour=m=>{const d=new Date(m.fixture?.date||"");return Number.isNaN(d.getTime())?null:d.getHours()};
+ function populateTeamFilters(){
+  const previousHome=filterHome.value,previousAway=filterAway.value,teams=new Map();
+  matches.forEach(m=>[m.teams?.home,m.teams?.away].forEach(t=>{if(t?.id!=null&&t?.name)teams.set(String(t.id),t.name)}));
+  const options=[...teams.entries()].sort((a,b)=>a[1].localeCompare(b[1])).map(([id,name])=>'<option value="'+safe(id)+'">'+safe(name)+'</option>').join("");
+  filterHome.innerHTML='<option value="">Any home team</option>'+options;
+  filterAway.innerHTML='<option value="">Any away team</option>'+options;
+  filterHome.value=teams.has(previousHome)?previousHome:"";
+  filterAway.value=teams.has(previousAway)?previousAway:"";
+ }
+ function timeMatches(m){
+  const bucket=filterTime.value;if(bucket==="all")return true;
+  const hour=matchHour(m);if(hour===null)return false;
+  return bucket==="morning"?hour>=6&&hour<12:bucket==="afternoon"?hour>=12&&hour<17:bucket==="evening"?hour>=17&&hour<21:hour>=21||hour<6;
+ }
+ function clearMatchFilters(){filterHome.value="";filterAway.value="";filterTime.value="all";renderFixtures();}
+
  const status = (message,error=false) => { $("status").textContent=message; $("status").className="status"+(error?" error":""); };
  async function api(route,params={}) {
    const url=new URL(FN); url.searchParams.set("route",route); Object.entries(params).forEach(([k,v])=>{if(v!==undefined&&v!==null&&v!=="")url.searchParams.set(k,v)});
@@ -33,7 +51,7 @@
   return /women|womens|female|femen[ií]|feminin|frauen|ladies|girls|\bwsl\b|\bnwsl\b|\bd1f\b|liga f|serie a fem|bundesliga women|uwcl/i.test(league);
  }
  function visibleMatches() {
-  return matches.filter(m=>gender==="all"||(gender==="women"?isWomensMatch(m):!isWomensMatch(m)));
+  return matches.filter(m=>(gender==="all"||(gender==="women"?isWomensMatch(m):!isWomensMatch(m)))&&(!filterHome.value||String(m.teams?.home?.id)===filterHome.value)&&(!filterAway.value||String(m.teams?.away?.id)===filterAway.value)&&timeMatches(m));
  }
  function renderFixtures() {
   const shown=visibleMatches();
@@ -74,7 +92,7 @@
   try {
    const data=ACTIVE_PROVIDER==="sportscore"?(view==="live"?await SPORT_SCORE.getLive():await SPORT_SCORE.getFixtures($("match-date").value)): (view==="live"?await api("fixtures",{live:"all"}):await api("fixtures",{date:$("match-date").value,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone}));
    if(currentLoad!==loadSequence)return;
-   matches=data;renderFixtures();status("Updated just now · Match data provided by SportScore.");
+   matches=data;populateTeamFilters();renderFixtures();status("Updated just now · Match data provided by SportScore.");
   } catch(err) {
    if(currentLoad!==loadSequence)return;
    matches=[];renderFixtures();status(err.message||"Football data could not be loaded. Please try again.",true);
@@ -98,6 +116,10 @@
   document.querySelectorAll(".tab").forEach(x=>{const active=x.dataset.view==="date";x.classList.toggle("active",active);x.setAttribute("aria-selected",String(active));});
   load();
  });
+ filterHome.addEventListener("change",()=>{selected=null;renderFixtures()});
+ filterAway.addEventListener("change",()=>{selected=null;renderFixtures()});
+ filterTime.addEventListener("change",()=>{selected=null;renderFixtures()});
+ $("clear-match-filters").addEventListener("click",clearMatchFilters);
  $("refresh").addEventListener("click",load);
  load();
 })();
