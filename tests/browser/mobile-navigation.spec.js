@@ -16,42 +16,30 @@ const pages = [
 
 test('six-destination tile navigation is consistent and fits a 390px mobile viewport on every main page', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-
   for (const path of pages) {
     await page.goto(path, { waitUntil: 'domcontentloaded' });
     const nav = page.locator('nav.tp-bottom-nav');
     await expect(nav).toBeVisible();
-
     const links = nav.locator('a');
     await expect(links).toHaveCount(6);
     await expect(nav.locator('small')).toHaveText(tabs.map(tab => tab.label));
-
-    for (let i = 0; i < tabs.length; i++) {
-      await expect(links.nth(i)).toHaveAttribute('href', tabs[i].href);
-    }
-
+    for (let i = 0; i < tabs.length; i++) await expect(links.nth(i)).toHaveAttribute('href', tabs[i].href);
     const geometry = await nav.evaluate(element => {
       const rect = element.getBoundingClientRect();
       const linkRects = [...element.querySelectorAll('a')].map(link => {
         const box = link.getBoundingClientRect();
         return { left: box.left, right: box.right };
       });
+      const style = getComputedStyle(element);
       return {
-        fixed: getComputedStyle(element).position === 'fixed',
-        columns: getComputedStyle(element).gridTemplateColumns.split(' ').length,
-        rows: getComputedStyle(element).gridTemplateRows.split(' ').length,
-        left: rect.left,
-        right: rect.right,
-        bottom: rect.bottom,
-        width: rect.width,
-        clientWidth: element.clientWidth,
-        scrollWidth: element.scrollWidth,
-        linkRects,
-        viewportWidth: window.innerWidth,
-        viewportHeight: window.innerHeight
+        fixed: style.position === 'fixed',
+        columns: style.gridTemplateColumns.split(' ').length,
+        rows: style.gridTemplateRows.split(' ').length,
+        left: rect.left, right: rect.right, bottom: rect.bottom,
+        clientWidth: element.clientWidth, scrollWidth: element.scrollWidth,
+        linkRects, viewportWidth: innerWidth, viewportHeight: innerHeight
       };
     });
-
     expect(geometry.fixed, path).toBeTruthy();
     expect(geometry.columns, path).toBe(4);
     expect(geometry.rows, path).toBe(2);
@@ -73,15 +61,7 @@ test('all six primary navigation destinations open the matching page from mobile
     const nav = page.locator('nav.tp-bottom-nav');
     await expect(nav).toBeVisible();
     await nav.locator('a').nth(tabs.indexOf(tab)).click();
-    await expect(page).toHaveURL(new RegExp(tab.path.replace(/[.*+?^${}()|[\]\\]/g, '\\\\    if (tab.label === 'Earn') {
-      await expect(page).toHaveURL(/welcome\.html\?next=%2Fearn\.html$/);
-    } else {
-      await expect(page).toHaveURL(new RegExp(tab.path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));
-    }
-    await expect(page.locator('nav.tp-bottom-nav')).toBeVisible();') + '
-  }
-});
-));
+    await expect(page).toHaveURL(url => url.pathname === tab.path);
     await expect(page.locator('nav.tp-bottom-nav')).toBeVisible();
   }
 });
