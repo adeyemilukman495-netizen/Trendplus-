@@ -27,3 +27,5 @@ body[data-page="points"] .points-page{padding-inline:clamp(12px,3vw,28px)!import
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 @media(max-width:760px){body[data-page="discover"] nav.tp-bottom-nav{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important}}
+
+@media(max-width:760px){.tp-bottom-nav>a>span{filter:grayscale(1) brightness(0)!important}}
