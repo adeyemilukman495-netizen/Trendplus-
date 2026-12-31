@@ -377,3 +377,73 @@ body[data-page="discover"] .discover-category-rail{max-width:100%!important;over
   body[data-page="discover"] .discover-category-rail::-webkit-scrollbar{display:none!important}
   body[data-page="discover"] .discover-category-rail>a{flex:0 0 auto!important}
 }
+
+
+/* Football match finder — team-vs-team and local kick-off time controls. */
+body:has(.shell) .match-filters{
+  flex:1 1 100%;min-width:0;margin-top:4px;padding:18px;
+  border:1px solid rgba(167,139,250,.22);border-radius:17px;
+  background:linear-gradient(135deg,rgba(112,87,202,.12),rgba(30,54,92,.12)),#0d1223;
+}
+body:has(.shell) .match-filter-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+body:has(.shell) .match-filter-heading>div{display:grid;gap:3px}
+body:has(.shell) .filter-kicker{font-size:.62rem;letter-spacing:.16em;font-weight:900;color:var(--pc-blue-bright)}
+body:has(.shell) .match-filter-heading strong{font-size:1.02rem;letter-spacing:-.02em}
+body:has(.shell) .filter-clear{min-height:34px;padding:6px 11px;border:1px solid var(--pc-line);border-radius:9px;background:rgba(255,255,255,.04);color:var(--pc-muted);font-size:.75rem}
+body:has(.shell) .match-filter-fields{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) minmax(170px,.8fr);gap:10px;align-items:end}
+body:has(.shell) .match-filter-fields label{display:grid;gap:6px;min-width:0;color:var(--pc-muted);font-size:.72rem;font-weight:750}
+body:has(.shell) .match-filter-fields select{width:100%;min-width:0;min-height:44px;padding:0 11px;font-size:.83rem}
+body:has(.shell) .versus-mark{align-self:center;justify-self:center;padding:7px 5px;border-radius:8px;background:rgba(167,139,250,.13);color:var(--pc-violet);font-size:.68rem;font-weight:950}
+body:has(.shell) .filter-help{margin:11px 0 0;color:var(--pc-muted);font-size:.7rem;line-height:1.5}
+@media(max-width:760px){
+ body:has(.shell) .match-filters{padding:13px;margin-top:7px}
+ body:has(.shell) .match-filter-fields{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px}
+ body:has(.shell) .match-filter-fields label:last-child{grid-column:1/-1}
+ body:has(.shell) .match-filter-fields select{font-size:.78rem}
+ body:has(.shell) .match-filter-heading strong{font-size:.95rem}
+}
+/* Community — make discovery the first clear action and give the room list a calmer hierarchy. */
+body[data-feature="community"] .wa-layout{
+  grid-template-columns:minmax(300px,370px) minmax(0,1fr)!important;
+  grid-template-rows:minmax(590px,72vh)!important;
+  gap:0!important;background:linear-gradient(145deg,#10172c,#0a0e1b)!important;
+}
+body[data-feature="community"] .wa-sidebar{
+  padding:20px!important;background:rgba(10,14,28,.72)!important;
+  border-right:1px solid var(--pc-line)!important;
+}
+body[data-feature="community"] .wa-sidebar-heading{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 13px!important}
+body[data-feature="community"] .wa-sidebar-heading h1{font-size:1.55rem!important;letter-spacing:-.045em!important}
+body[data-feature="community"] .wa-chat-mark{color:var(--pc-blue-bright)!important}
+body[data-feature="community"] .wa-search{display:flex;align-items:center;gap:9px;padding:0 12px!important;min-height:46px;border:1px solid var(--pc-line)!important;border-radius:13px!important;background:#0b1020!important}
+body[data-feature="community"] .wa-search input{border:0!important;background:transparent!important;box-shadow:none!important;min-width:0}
+body[data-feature="community"] .wa-filter-chips{display:flex;gap:7px;overflow-x:auto;max-width:100%;padding:12px 0 9px;scrollbar-width:thin}
+body[data-feature="community"] .wa-filter-chip{flex:0 0 auto;padding:8px 11px!important;border:1px solid var(--pc-line)!important;border-radius:999px!important;background:#11182b!important;color:var(--pc-muted)!important;font-size:.7rem!important}
+body[data-feature="community"] .wa-filter-chip.active{background:rgba(142,112,255,.2)!important;color:#fff!important;border-color:rgba(167,139,250,.4)!important}
+body[data-feature="community"] .wa-community-actions{padding:8px 0 12px!important}
+body[data-feature="community"] .wa-community-actions .wa-create-button{width:100%;min-height:44px;border-radius:12px!important}
+body[data-feature="community"] .wa-room-list{display:grid;align-content:start;gap:5px;padding-right:3px}
+body[data-feature="community"] .wa-room{display:flex;align-items:center;gap:11px;width:100%;min-width:0;padding:11px!important;border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;text-align:left}
+body[data-feature="community"] .wa-room:hover{background:rgba(255,255,255,.045)!important;border-color:var(--pc-line)!important}
+body[data-feature="community"] .wa-room-avatar{flex:0 0 44px;width:44px;height:44px;border:1px solid rgba(167,139,250,.25);background:linear-gradient(145deg,#28234a,#152944)!important;color:#d9d0ff!important}
+body[data-feature="community"] .wa-room-copy{display:grid;gap:4px;flex:1;min-width:0}
+body[data-feature="community"] .wa-room-copy b{font-size:.84rem!important;color:var(--pc-text)!important}
+body[data-feature="community"] .wa-room-copy small{font-size:.7rem!important;color:var(--pc-muted)!important}
+body[data-feature="community"] .wa-room-count{font-size:.65rem!important;color:var(--pc-blue-bright)!important}
+body[data-feature="community"] .wa-welcome{display:flex!important;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:clamp(24px,4vw,48px)!important;background:radial-gradient(ellipse at 50% 0,rgba(91,120,232,.13),transparent 48%),transparent!important}
+body[data-feature="community"] .wa-welcome>h2{max-width:600px;text-align:center;font-size:clamp(1.7rem,3vw,2.6rem)!important;letter-spacing:-.055em!important}
+body[data-feature="community"] .wa-welcome>p{text-align:center;max-width:600px;line-height:1.6}
+body[data-feature="community"] .community-starter-grid{width:100%;max-width:720px}
+body[data-feature="community"] .community-starter-grid button{border-color:var(--pc-line)!important;background:linear-gradient(145deg,#171f39,#10172b)!important}
+body[data-feature="community"] .community-starter-grid button b{color:var(--pc-blue-bright)!important}
+body[data-feature="community"] .wa-chat-panel{background:#0b1020!important}
+body[data-feature="community"] .wa-chat-head{padding:12px 18px!important}
+body[data-feature="community"] .wa-chat-messages{max-width:900px;margin-inline:auto}
+@media(max-width:700px){
+ body[data-feature="community"] .wa-layout{display:block!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important}
+ body[data-feature="community"] .wa-sidebar{padding:14px 12px!important;border-right:0!important}
+ body[data-feature="community"] .wa-room-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:5px!important}
+ body[data-feature="community"] .wa-welcome{display:flex!important;min-height:340px!important;padding:24px 12px!important}
+ body[data-feature="community"] .community-starter-grid{grid-template-columns:1fr!important}
+ body[data-feature="community"] .wa-app.chat-open .wa-welcome{display:none!important}
+}
