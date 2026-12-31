@@ -11,7 +11,7 @@ if(!document.getElementById('tp-logo-brand-style')){
 const page=file.replace(/\.html?$/,'');
 const active={
  'index':'home','':'home','discover':'discover','shorts':'shorts','community':'community',
- 'messages':'community','members':'community','football':'football','earn':'earn','points':'earn','challenge':'profile','leaderboard':'profile',
+ 'messages':'community','members':'community','football':'football','earn':'profile','points':'profile','challenge':'profile','leaderboard':'profile',
  'profile':'profile','watchlist':'profile','reviews':'profile',
  'trending':'discover','rising':'discover','battles':'discover','history':'discover','catalog':'discover',
  'movies':'discover','tv-series':'discover','anime':'discover','k-drama':'discover','c-drama':'discover','j-drama':'discover',
