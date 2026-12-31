@@ -447,3 +447,44 @@ body[data-feature="community"] .wa-chat-messages{max-width:900px;margin-inline:a
  body[data-feature="community"] .community-starter-grid{grid-template-columns:1fr!important}
  body[data-feature="community"] .wa-app.chat-open .wa-welcome{display:none!important}
 }
+
+
+/* Football compact match controls — quiet typography, icon-led filter disclosure. */
+body:has(.shell) .hero{padding:clamp(18px,3vw,30px)!important}
+body:has(.shell) .hero h1{font-size:clamp(1.65rem,4vw,2.65rem)!important;line-height:1.08!important;letter-spacing:-.055em!important}
+body:has(.shell) .hero .eyebrow{font-size:.62rem!important;letter-spacing:.13em!important}
+body:has(.shell) .hero p:not(.eyebrow){font-size:.88rem!important;line-height:1.55!important}
+body:has(.shell) .toolbar{display:flex!important;align-items:center!important;gap:10px!important;padding:12px!important}
+body:has(.shell) .toolbar .tabs{gap:5px!important}
+body:has(.shell) .toolbar .tab,body:has(.shell) .gender-tab{min-height:34px!important;padding:7px 11px!important;font-size:.76rem!important;font-weight:650!important;letter-spacing:0!important}
+body:has(.shell) .filter-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-height:36px!important;padding:7px 11px!important;border:1px solid var(--pc-line)!important;border-radius:11px!important;background:rgba(255,255,255,.045)!important;color:var(--pc-text)!important;font-size:.76rem!important;font-weight:650!important;white-space:nowrap!important}
+body:has(.shell) .filter-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+body:has(.shell) .filter-toggle[aria-expanded=true]{background:rgba(142,112,255,.16)!important;border-color:var(--pc-line-strong)!important}
+body:has(.shell) .match-filters[hidden]{display:none!important}
+body:has(.shell) .match-filters{flex:1 0 100%;padding:14px!important;margin-top:2px!important;border:1px solid var(--pc-line)!important;border-radius:15px!important;background:rgba(13,17,32,.96)!important}
+body:has(.shell) .match-filter-heading strong{font-size:.88rem!important;letter-spacing:-.02em!important}
+body:has(.shell) .filter-kicker{font-size:.58rem!important;letter-spacing:.12em!important}
+body:has(.shell) .match-filter-fields label{font-size:.68rem!important;font-weight:650!important;gap:6px!important}
+body:has(.shell) .match-filter-fields select{min-height:38px!important;padding:8px 10px!important;font-size:.76rem!important}
+body:has(.shell) .filter-help{font-size:.68rem!important;line-height:1.45!important}
+body:has(.shell) .filter-clear{font-size:.68rem!important;padding:7px 9px!important}
+body:has(.shell) .refresh{min-height:36px!important;padding:7px 11px!important;font-size:.74rem!important}
+body:has(.shell) .section-heading h2{font-size:1.15rem!important;letter-spacing:-.035em!important}
+body:has(.shell) .competition-heading h3{font-size:.83rem!important;letter-spacing:-.015em!important}
+body:has(.shell) .fixture{padding:11px 12px!important}
+body:has(.shell) .fixture-top{font-size:.62rem!important}
+body:has(.shell) .team-name{font-size:.78rem!important;font-weight:650!important}
+body:has(.shell) .score{font-size:1rem!important;font-weight:750!important}
+body:has(.shell) .status,.disclaimer{font-size:.7rem!important;line-height:1.5!important}
+@media(max-width:760px){
+ body:has(.shell) .toolbar{gap:7px!important;flex-wrap:wrap!important}
+ body:has(.shell) .toolbar .tabs{order:0;flex:1 1 auto}
+ body:has(.shell) .filter-toggle{order:1;margin-left:auto}
+ body:has(.shell) .gender-tabs{order:2;display:flex!important;flex-wrap:nowrap!important;max-width:100%;overflow-x:auto}
+ body:has(.shell) .date-control{order:3;font-size:.68rem!important}
+ body:has(.shell) .refresh{order:4;margin-left:auto}
+ body:has(.shell) .match-filters{order:5}
+ body:has(.shell) .match-filter-fields{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ body:has(.shell) .versus-mark{display:none!important}
+ body:has(.shell) .hero-mark{font-size:2.3rem!important}
+}
