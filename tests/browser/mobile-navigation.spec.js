@@ -6,7 +6,7 @@ const tabs = [
   { label: 'Shorts', href: './shorts.html', path: '/shorts.html' },
   { label: 'Community', href: './community.html', path: '/community.html' },
   { label: 'Football', href: './football.html', path: '/football.html' },
-  { label: 'Earn', href: './earn.html', path: '/welcome.html\\?next=%2Fearn.html' },
+  { label: 'Earn', href: './earn.html', path: '/welcome.html' },
   { label: 'Profile', href: './profile.html', path: '/profile.html' }
 ];
 
@@ -70,7 +70,15 @@ test('all seven navigation destinations open the matching page from mobile navig
     const nav = page.locator('nav.tp-bottom-nav');
     await expect(nav).toBeVisible();
     await nav.locator('a').nth(tabs.indexOf(tab)).click();
-    await expect(page).toHaveURL(new RegExp(tab.path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));
+    if (tab.label === 'Earn') {
+      await expect(page).toHaveURL(/\\/welcome\\.html\\?next=%2Fearn\\.html$/);
+    } else {
+      await expect(page).toHaveURL(new RegExp(tab.path.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\await expect(page).toHaveURL(new RegExp(tab.path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));') + '
+    await expect(page.locator('nav.tp-bottom-nav')).toBeVisible();
+  }
+});
+));
+    }
     await expect(page.locator('nav.tp-bottom-nav')).toBeVisible();
   }
 });
