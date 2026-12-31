@@ -95,3 +95,5 @@ header.top .bar{min-height:62px!important}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+/* Keep the Discover page's legacy navigation rules from overriding the shared fixed mobile rail. */
+@media(max-width:760px){body[data-page="discover"] nav.tp-bottom-nav{position:fixed!important;top:auto!important;left:0!important;right:0!important;bottom:0!important;width:100%!important}}
