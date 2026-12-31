@@ -4,7 +4,8 @@ test.use({ viewport: { width: 390, height: 844 } });
 
 test('homepage fits a 390px phone viewport without page-level horizontal overflow', async ({ page }) => {
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('h1')).toContainText('watching today');
+  await expect(page.locator('#ps-home-title')).toHaveText('Your pulse, your people.');
+  await expect(page.getByRole('heading', { name: 'What are you watching today?' })).toBeVisible();
   const toggle = page.locator('.site-menu-toggle');
   await expect(toggle).toBeVisible();
   await expect(page.locator('header.top nav')).toBeHidden();

@@ -35,11 +35,11 @@ test('legacy points URL forwards visitors to the complete Earn & Points page', a
   expect(html).toContain('href="./earn.html"');
 });
 
-test('mobile navigation order is Home, Discover, Shorts, Community, Football, Earn, Profile', async ({ page }) => {
+test('mobile navigation order is Home, Discover, Shorts, Community, Football, Profile', async ({ page }) => {
   await page.setContent('<header class="top"><div class="bar"><nav aria-label="Main"><ul><li><a href="./">Home</a></li></ul></nav></div></header>');
   await page.addScriptTag({ path: require.resolve('../../navigation.js') });
   await expect(page.locator('.tp-bottom-nav a')).toHaveText([
-    '🏠Home','🔍Discover','▶️Shorts','👥Community','⚽Football','✦Earn','👤Profile'
+    '🏠Home','🔍Discover','▶️Shorts','👥Community','⚽Football','👤Profile'
   ]);
   await expect(page.locator('header.top nav')).toContainText('Shorts');
 });
@@ -58,6 +58,6 @@ test('leaderboard routes points actions to Earn & Points and keeps the Football 
   expect(html).not.toContain('href="./points.html"');
   expect(html).toContain('href="./earn.html"');
   expect(html).toContain('href="./football.html"');
-  expect(html).toContain('<small>Earn</small>');
+  expect(html).not.toContain('<small>Earn</small>');
   expect((html.match(/class="leader-tabs"/g) || []).length).toBe(1);
 });
