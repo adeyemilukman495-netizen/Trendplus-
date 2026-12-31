@@ -120,6 +120,8 @@
  filterAway.addEventListener("change",()=>{selected=null;renderFixtures()});
  filterTime.addEventListener("change",()=>{selected=null;renderFixtures()});
  $("clear-match-filters").addEventListener("click",clearMatchFilters);
+ const filterToggle=$("toggle-match-filters"),filterPanel=$("match-filters");
+ filterToggle.addEventListener("click",()=>{const open=filterToggle.getAttribute("aria-expanded")!=="true";filterToggle.setAttribute("aria-expanded",String(open));filterToggle.setAttribute("aria-label",open?"Close match filters":"Open match filters");filterPanel.hidden=!open;});
  $("refresh").addEventListener("click",load);
  load();
 })();
