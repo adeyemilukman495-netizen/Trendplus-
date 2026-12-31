@@ -357,3 +357,23 @@ body[data-page="discover"] .discover-pick-grid,
 body[data-page="discover"] .discover-results,
 body[data-page="discover"] .discover-search-panel{min-width:0!important;max-width:100%!important}
 body[data-page="discover"] .discover-category-rail{max-width:100%!important;overscroll-behavior-inline:contain}
+
+/* Discover mobile overflow: preserve visually-hidden labels and contain the chip rail. */
+@media(max-width:760px){
+  body[data-page="discover"] .discover-search-form>.sr-only{
+    position:absolute!important;width:1px!important;height:1px!important;
+    padding:0!important;margin:-1px!important;overflow:hidden!important;
+    clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;
+    white-space:nowrap!important;border:0!important;
+  }
+  body[data-page="discover"] .discover-category-rail{
+    display:flex!important;flex-wrap:nowrap!important;
+    width:calc(100% - 24px)!important;max-width:calc(100% - 24px)!important;
+    min-width:0!important;box-sizing:border-box!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    overscroll-behavior-x:contain!important;
+    scrollbar-width:none!important;
+  }
+  body[data-page="discover"] .discover-category-rail::-webkit-scrollbar{display:none!important}
+  body[data-page="discover"] .discover-category-rail>a{flex:0 0 auto!important}
+}
