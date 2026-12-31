@@ -71,7 +71,7 @@ test('all seven navigation destinations open the matching page from mobile navig
     await expect(nav).toBeVisible();
     await nav.locator('a').nth(tabs.indexOf(tab)).click();
     if (tab.label === 'Earn') {
-      await expect(page).toHaveURL(/\\/welcome\\.html\\?next=%2Fearn\\.html$/);
+      await expect(page).toHaveURL(/welcome\.html\?next=%2Fearn\.html$/);
     } else {
       await expect(page).toHaveURL(new RegExp(tab.path.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\await expect(page).toHaveURL(new RegExp(tab.path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));') + '
     await expect(page.locator('nav.tp-bottom-nav')).toBeVisible();
