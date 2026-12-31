@@ -6,6 +6,7 @@ const tabs = [
   { label: 'Shorts', href: './shorts.html', path: '/shorts.html' },
   { label: 'Community', href: './community.html', path: '/community.html' },
   { label: 'Football', href: './football.html', path: '/football.html' },
+  { label: 'Earn', href: './earn.html', path: '/welcome.html' },
   { label: 'Profile', href: './profile.html', path: '/profile.html' }
 ];
 
@@ -14,7 +15,7 @@ const pages = [
   '/football.html', '/profile.html', '/trending.html', '/rising.html'
 ];
 
-test('six-tab navigation is consistent and fits a 390px mobile viewport on every main page', async ({ page }) => {
+test('seven-tab navigation is consistent and fits a 390px mobile viewport on every main page', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
 
   for (const path of pages) {
@@ -23,7 +24,7 @@ test('six-tab navigation is consistent and fits a 390px mobile viewport on every
     await expect(nav).toBeVisible();
 
     const links = nav.locator('a');
-    await expect(links).toHaveCount(6);
+    await expect(links).toHaveCount(7);
     await expect(nav.locator('small')).toHaveText(tabs.map(tab => tab.label));
 
     for (let i = 0; i < tabs.length; i++) {
@@ -62,14 +63,18 @@ test('six-tab navigation is consistent and fits a 390px mobile viewport on every
   }
 });
 
-test('all six navigation destinations open the matching page from mobile navigation', async ({ page }) => {
+test('all seven navigation destinations open the matching page from mobile navigation', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const tab of tabs) {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     const nav = page.locator('nav.tp-bottom-nav');
     await expect(nav).toBeVisible();
     await nav.locator('a').nth(tabs.indexOf(tab)).click();
-    await expect(page).toHaveURL(new RegExp(tab.path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));
+    if (tab.label === 'Earn') {
+      await expect(page).toHaveURL(/welcome\.html\?next=%2Fearn\.html$/);
+    } else {
+      await expect(page).toHaveURL(new RegExp(tab.path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));
+    }
     await expect(page.locator('nav.tp-bottom-nav')).toBeVisible();
   }
 });
