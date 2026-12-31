@@ -3,7 +3,7 @@ body[data-feature="community"]{background:#090d1c!important;color:#f7f7ff!import
 body[data-feature="community"] .wa-app{max-width:1240px!important;padding-top:0!important}
 body[data-feature="community"] .community-cinematic-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);align-items:center;gap:20px;min-height:310px;margin:22px 0 0;padding:34px clamp(22px,4vw,54px);overflow:hidden;border:1px solid rgba(150,125,255,.22);border-radius:26px;background:radial-gradient(ellipse at 78% 25%,rgba(117,63,255,.32),transparent 45%),radial-gradient(ellipse at 8% 100%,rgba(31,111,224,.2),transparent 45%),linear-gradient(125deg,#151638 0%,#0b1028 55%,#101c3d 100%);box-shadow:0 22px 60px rgba(0,0,0,.28)}
 body[data-feature="community"] .community-cinematic-copy{position:relative;z-index:2;min-width:0}
-body[data-feature="community"] .community-cinematic-eyebrow,.community-section-kicker,.community-prompt-label{color:#9b8cff;font-size:.68rem;font-weight:900;letter-spacing:.2em}
+body[data-feature="community"] .community-cinematic-eyebrow,body[data-feature="community"] .community-section-kicker,body[data-feature="community"] .community-prompt-label{color:#9b8cff;font-size:.68rem;font-weight:900;letter-spacing:.2em}
 body[data-feature="community"] .community-cinematic-hero h1{margin:12px 0 14px;color:#fff;font-size:clamp(2.5rem,5.6vw,4.6rem);font-weight:900;letter-spacing:-.065em;line-height:.94}
 body[data-feature="community"] .community-cinematic-hero h1 em{color:#a78bfa;font-style:normal}
 body[data-feature="community"] .community-cinematic-hero p{max-width:490px;color:#c5c9e5;font-size:.96rem;line-height:1.65}
@@ -37,6 +37,7 @@ body[data-feature="community"] .wa-topbar{border-bottom-color:rgba(160,160,220,.
 body[data-feature="community"] .tp-bottom-nav{border-top:1px solid rgba(160,160,220,.16)!important;background:rgba(8,13,31,.94)!important;backdrop-filter:blur(18px)}
 @media(max-width:700px){
  body[data-feature="community"] .wa-app{padding-left:12px!important;padding-right:12px!important}
+ body[data-feature="community"] .wa-app.chat-open .community-cinematic-hero,body[data-feature="community"] .wa-app.chat-open .community-cinematic-tabs{display:none!important}
  body[data-feature="community"] .community-cinematic-hero{grid-template-columns:minmax(0,1fr);gap:4px;min-height:0;margin-top:12px;padding:24px 19px 16px;border-radius:20px}
  body[data-feature="community"] .community-cinematic-hero h1{font-size:clamp(2.35rem,11vw,3.4rem)}
  body[data-feature="community"] .community-cinematic-hero p{font-size:.88rem;max-width:34ch}
