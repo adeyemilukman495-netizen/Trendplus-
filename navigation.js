@@ -24,7 +24,6 @@ const items=[
  ['shorts','▶️','Shorts','./shorts.html'],
  ['community','👥','Community','./community.html'],
  ['football','⚽','Football','./football.html'],
- ['earn','✦','Earn','./earn.html'],
  ['profile','👤','Profile','./profile.html']
 ];
 const nav=document.createElement('nav');
