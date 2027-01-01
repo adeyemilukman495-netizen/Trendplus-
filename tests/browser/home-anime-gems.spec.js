@@ -66,12 +66,13 @@ test('Home anime, latest updates and hidden gems render recent poster-backed tit
     const article = decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop());
     const key = article.toLowerCase().replace(/[^a-z]/g, '');
     const old = ['oppenheimerfilm', 'barbiefilm', 'avengersendgame', 'thebatmanfilm', 'thegodfather', 'thedarkknightfilm', 'inception', 'interstellarfilm', 'avatar2009film', 'topgunmaverick', 'parasite2019film', 'everythingeverywhereallatonce', 'rrrfilm', 'baahubalithebeginning', 'thewanderingearth', 'crouchingtigerhiddendragon', 'cityofgod2002film', 'lifeisbeautiful', 'spidermanacrossthespiderverse', 'thesupermariobrosmovie', 'atribecalledjudah', 'gangsoflagos', 'kingofboys', 'omoghettothesaga', 'firstlovejapanesetvseries', 'aliceinborderlandtvseries', 'midnightdinerjapanesetvseries', '3idiots', 'jawan', 'pathaanfilm', 'animal2023indianfilm', 'dangalfilm', 'sholay', 'bigbuckbunny', 'sintel', 'tearsofsteel', 'elephantsdream', 'spring2019film', 'glasshalf', 'coffeerun', 'charge2022film'].includes(key);
-    const year = old ? '2022' : '2025';
+    const year = old ? '2022' : '2026';
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify({
         extract: 'A ' + year + ' entertainment release.',
+        thumbnail: { source: 'https://cdn.example.test/poster-' + article + '.jpg' },
         content_urls: { desktop: { page: 'https://en.wikipedia.org/wiki/' + article } }
       })
     });
