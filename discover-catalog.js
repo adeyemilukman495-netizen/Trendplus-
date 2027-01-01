@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch(_){return ''}};
-const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
+const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 const state={items:[],filters:{year:'',country:'',genre:'',age:'',kind:''}};
 const get=async url=>{const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok)throw Error('Catalogue unavailable');return r.json()};
 const animeItem=(a,kind)=>({title:a.title_english||a.title,poster:a.images?.jpg?.large_image_url||a.images?.jpg?.image_url,year:String(a.year||a.aired?.prop?.from?.year||''),country:'Japan',genre:(a.genres||[]).map(x=>x.name),age:(String(a.rating||'').match(/^(G|PG-13|PG|R|R\+|TV-14|TV-MA|TV-PG|TV-Y7|TV-Y)/i)||[])[0]||'Not rated',rating:a.score,kind,summary:clean(a.synopsis),url:a.url});
