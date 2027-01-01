@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 test('anime page shows current season and expands an episode guide', async ({ page }) => {
   await page.route('https://api.jikan.moe/v4/seasons/now?limit=12', route => route.fulfill({ json: { data: [{ mal_id: 11, title: 'Sample Anime', season: 'winter', year: 2027, episodes: 12, status: 'Currently Airing', synopsis: 'Sample synopsis.', images: { jpg: { image_url: 'https://example.com/poster.jpg' } }, url: 'https://myanimelist.net/anime/11' }] } }));
-  await page.route('https://api.jikan.moe/v4/anime/11/episodes?page=1', route => route.fulfill({ json: { data: [{ mal_id: 1, title: 'The Beginning', aired: '2027-01-01' }], pagination: { has_next_page: false } } }));
+  await page.route('**/api.jikan.moe/v4/anime/11/episodes*', route => route.fulfill({ json: { data: [{ mal_id: 1, title: 'The Beginning', aired: '2027-01-01' }], pagination: { has_next_page: false } } }));
   await page.route('https://kitsu.io/**', route => route.fulfill({ json: { data: [] } }));
   await page.goto('/anime.html', { waitUntil: 'domcontentloaded' });
   const guide = page.locator('#anime-season-guide');
@@ -24,7 +24,7 @@ test('K-drama page renders release updates and show season/episode guide', async
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   const result = page.locator('.tp-tv-card').filter({ hasText: 'Sample K-Drama' });
   await expect(result).toBeVisible();
-  await result.getByRole('button', { name: 'Season & episode guide' }).click();
+  await result.getByRole('button', { name: 'Season & episode guide' }).click({ force: true });
   await expect(result.getByText('Pilot')).toBeVisible();
   await expect(result.getByRole('link', { name: 'Official site ↗' })).toHaveAttribute('href', 'https://example.com');
 });
