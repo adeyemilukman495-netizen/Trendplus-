@@ -2,11 +2,12 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch(_){return ''}};
-const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
+const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 const norm=s=>String(s||'').normalize('NFKD').replace(/[^a-z0-9]/gi,'').toLowerCase();
 const ids=['dc-anime','dc-anime-movies','dc-movies','dc-cdrama','dc-kdrama','dc-jdrama','dc-hidden-gems','dc-nollywood','dc-bollywood'];
 const groups={'Anime':'dc-anime','Anime Movies':'dc-anime-movies','Movies':'dc-movies','C-Drama':'dc-cdrama','K-Drama':'dc-kdrama','J-Drama':'dc-jdrama','Hidden Gems':'dc-hidden-gems','Nollywood':'dc-nollywood','Bollywood':'dc-bollywood'};
-const state={items:[],filters:{year:'',country:'',genre:'',age:'',kind:''},status:{},errors:{}};\nids.forEach(id=>state.status[id]='loading');
+const state={items:[],filters:{year:'',country:'',genre:'',age:'',kind:''},status:{},errors:{}};
+ids.forEach(id=>state.status[id]='loading');
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function get(url){
  let last;
@@ -26,7 +27,7 @@ async function get(url){
  throw last||Error('Catalogue unavailable');
 }
 function animeItem(a,kind){
- const rating=String(a.rating||'').match(/^(PG-13|PG|R\+|R|TV-14|TV-MA|TV-PG|TV-Y7|TV-Y|G)(?:\\s|$)/i);
+ const rating=String(a.rating||'').match(/^(PG-13|PG|R\+|R|TV-14|TV-MA|TV-PG|TV-Y7|TV-Y|G)(?:\s|$)/i);
  return {title:a.title_english||a.title,poster:a.images?.jpg?.large_image_url||a.images?.jpg?.image_url||'',year:String(a.year||a.aired?.prop?.from?.year||''),country:'Japan',genre:(a.genres||[]).map(x=>x.name).filter(Boolean),age:rating?rating[1].toUpperCase():'Not provided',rating:a.score,kind,summary:clean(a.synopsis),url:a.url,members:a.members||0};
 }
 function tvItem(show,kind){
