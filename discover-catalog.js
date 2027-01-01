@@ -90,7 +90,7 @@ async function wikiMovie(title,article){
  const poster=data.thumbnail?.source||data.originalimage?.source||'';
  if(!poster||data.type!=='standard')return null;
  const extract=clean(data.extract);
- const year=(extract.match(/\\b(?:19|20)\\d{2}\\b/)||[])[0]||'';
+ const year=(extract.match(/\b(?:19|20)\\d{2}\b/)||[])[0]||'';
  return {title,poster,year,country:'',genre:[],age:'Not provided',rating:null,kind:'Movies',summary:extract,url:data.content_urls?.desktop?.page||data.content_urls?.mobile?.page||'',source:'Wikipedia'};
 }
 async function loadMovies(){
