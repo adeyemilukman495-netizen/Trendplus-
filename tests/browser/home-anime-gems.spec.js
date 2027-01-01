@@ -109,7 +109,7 @@ test('Home falls back to current and upcoming Jikan anime when Kitsu is unavaila
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route('https://kitsu.io/api/edge/anime**', route => route.fulfill({ status: 503, json: { error: 'unavailable' } }));
   await page.route('https://api.jikan.moe/v4/anime?*', route => {
-    const items = [1,2,3,4].map(id => makeAnime(92000+id, '2027 Anime Fallback '+id, '2027', 30000+id, 8.2));
+    const items = [1,2,3,4].map(id => ({ mal_id: 92000+id, title: '2027 Anime Fallback '+id, title_english: '2027 Anime Fallback '+id, year: 2027, members: 30000+id, score: 8.2, aired: { from: '2027-02-01', prop: { from: { year: 2027 } } }, images: { jpg: { large_image_url: 'https://cdn.example.test/fallback-'+id+'.jpg' } }, genres: [{ name: 'Action' }], synopsis: 'Current anime fallback test.', url: 'https://myanimelist.net/anime/'+(92000+id) }));
     return route.fulfill({ json: { data: items } });
   });
   await page.route('https://api.jikan.moe/v4/seasons/**', route => route.fulfill({ json: { data: [] } }));
