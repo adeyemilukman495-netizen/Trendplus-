@@ -39,11 +39,12 @@ function installCatalogueMocks(page, { animeFailure=false, wrongShows=false } = 
       attributes: {
         titles: { en: 'Sample Anime' }, canonicalTitle: 'Sample Anime',
         slug: 'sample-anime', startDate: '2026-10-01',
+        relationships: { genres: { data: [{ type: 'genres', id: 'action' }] } },
         posterImage: { large: 'https://img.test/kitsu-sample.jpg' },
-        averageRating: '88.0', userCount: 120000,
+        averageRating: '88.0', userCount: 120000, ageRating: 'PG-13',
         synopsis: 'Verified 2026 anime synopsis.'
       }
-    }] })
+    }], included: [{ id: 'action', type: 'genres', attributes: { name: 'Action' } }] })
   }));
   page.route('https://api.jikan.moe/v4/seasons/now?*', route => {
     if (animeFailure) return route.fulfill({ status: 503, json: { error: 'temporary' } });
