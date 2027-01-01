@@ -170,7 +170,7 @@ test('Discover rejects partial title matches and shows do-not-guess fallbacks', 
 test('a failed anime provider does not block the other Discover collections or filter controls', async ({ page }) => {
   installCatalogueMocks(page, { animeFailure: true });
   await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#dc-anime')).toContainText('Anime catalogue could not load', { timeout: 20000 });
+  await expect(page.locator('#dc-anime')).toContainText('anime catalogue could not load', { timeout: 20000 });
   await expect(page.locator('#dc-cdrama .dc-poster-card')).toHaveCount(1, { timeout: 20000 });
   await expect(page.locator('#dc-filter-toggle')).toBeVisible();
   await page.locator('#dc-filter-toggle').click();
