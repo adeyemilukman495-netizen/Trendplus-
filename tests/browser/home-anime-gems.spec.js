@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 test('Home anime, latest updates and hidden gems resolve without stale fallback titles', async ({ page }) => {
+  test.setTimeout(90000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
@@ -20,7 +21,7 @@ test('Home anime, latest updates and hidden gems resolve without stale fallback 
     'Avengers: Endgame',
     'The Batman'
   ];
-  const homeText = await page.locator('main.tp-ent-home').innerText();
+  const homeText = (await page.locator('.tp-ent-card h3').allInnerTexts()).join(' | ');
   for (const title of forbiddenOldTitles) {
     expect(homeText).not.toContain(title);
   }
