@@ -29,7 +29,7 @@ function wikiItem(page,kind){
  return {title:page.title,poster:page.thumbnail?.source||'',year,country:kind==='Nollywood'?'Nigeria':kind==='Bollywood'?'India':'',genre:[],age:'Not provided',rating:null,kind,summary:extract.slice(0,220),url:'https://en.wikipedia.org/?curid='+page.pageid};
 }
 function card(x){
- const poster=safe(x.poster),meta=[x.year,x.country,x.genre.slice(0,2).join(' · ')].filter(Boolean).join(' • '),rating=Number(x.rating);
+ const poster=safe(x.poster),meta=[x.releaseDate,x.year,x.country,x.genre.slice(0,2).join(' · ')].filter(Boolean).join(' • '),rating=Number(x.rating);
  const image=poster?'<img loading="lazy" decoding="async" src="'+esc(poster)+'" alt="Poster or artwork for '+esc(x.title)+'" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'dc-no-poster\',textContent:\'Artwork unavailable\'}))">':'<div class="dc-no-poster">Artwork unavailable</div>';
  const href=safe(x.url)||'https://www.google.com/search?q='+encodeURIComponent(x.title+' trailer and details');
  return '<article class="dc-poster-card" data-title="'+esc(x.title)+'"><a class="dc-poster-link" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="Explore '+esc(x.title)+'">'+image+(Number.isFinite(rating)&&rating>0?'<span class="dc-rating">★ '+rating.toFixed(1)+'</span>':'')+'</a><div class="dc-poster-info"><h4>'+esc(x.title)+'</h4><p>'+esc(meta||x.kind)+'</p><small>'+(x.age!=='Not provided'?'Age: '+esc(x.age):'Age rating not provided by source')+'</small></div></article>';
@@ -110,7 +110,7 @@ async function wikiSearch(title,kind,id){
  const pages=Object.values(data.query?.pages||{});
  const target=norm(title);
  const exact=pages.find(page=>norm(page.title)===target||norm(page.title).startsWith(target)&&target.length>8);
- if(!exact||!exact.thumbnail?.source)return null;
+ if(!exact)return null;
  return wikiItem(exact,kind);
 }
 async function loadWikiCollection(kind,titles,id){
@@ -118,7 +118,8 @@ async function loadWikiCollection(kind,titles,id){
  await pool(titles,async details=>{
   try{
    const item=await wikiSearch(details.title,kind,id);
-   if(item&&!found.some(x=>norm(x.title)===norm(item.title)))found.push({...item,year:String(details.year),releaseDate:details.date,country:details.country||'',genre:details.genre||[]});
+   const record=item||{title:details.title,poster:'',age:'Not provided',rating:null,summary:'',url:''};
+   if(!found.some(x=>norm(x.title)===norm(details.title)))found.push({...record,title:details.title,year:String(details.year),releaseDate:details.date,country:details.country||'',genre:details.genre||[],kind});
   }catch(_){}
  },3);
  found.sort((a,b)=>String(b.releaseDate).localeCompare(String(a.releaseDate)));
