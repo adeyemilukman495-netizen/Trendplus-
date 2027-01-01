@@ -28,7 +28,7 @@ async function get(url){
 }
 function animeItem(a,kind){
  const rating=String(a.rating||'').match(/^(PG-13|PG|R\+|R|TV-14|TV-MA|TV-PG|TV-Y7|TV-Y|G)(?:\s|$)/i);
- return {title:a.title_english||a.title,poster:a.images?.jpg?.large_image_url||a.images?.jpg?.image_url||'',year:String(a.year||a.aired?.prop?.from?.year||''),country:'Japan',genre:(a.genres||[]).map(x=>x.name).filter(Boolean),age:rating?rating[1].toUpperCase():'Not provided',rating:a.score,kind,summary:clean(a.synopsis),url:a.url,members:a.members||0};
+ return {title:a.title_english||a.title,poster:a.images?.webp?.large_image_url||a.images?.jpg?.large_image_url||a.images?.jpg?.image_url||'',year:String(a.year||a.aired?.prop?.from?.year||''),country:'Japan',genre:(a.genres||[]).map(x=>x.name).filter(Boolean),age:rating?rating[1].toUpperCase():'Not provided',rating:a.score,kind,summary:clean(a.synopsis),url:a.url,members:a.members||0};
 }
 function tvItem(show,kind){
  return {title:show.name,poster:show.image?.original||show.image?.medium||'',year:(show.premiered||'').slice(0,4),country:show.network?.country?.name||show.webChannel?.country?.name||'',genre:show.genres||[],age:'Not provided',rating:show.rating?.average,kind,summary:clean(show.summary),url:show.url};
@@ -38,7 +38,7 @@ function wikiItem(page,kind){
 }
 function card(x){
  const poster=safe(x.poster),meta=[x.releaseDate,x.year,x.country,(x.genre||[]).slice(0,2).join(' · ')].filter(Boolean).join(' • '),rating=Number(x.rating);
- const image=poster?'<img loading="lazy" decoding="async" src="'+esc(poster)+'" alt="Poster or artwork for '+esc(x.title)+'" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'dc-no-poster\',textContent:\'Artwork unavailable\'}))">':'<div class="dc-no-poster">Artwork unavailable</div>';
+ const image=poster?'<img loading="lazy" decoding="async" src="'+esc(poster)+'" alt="Poster or artwork for '+esc(x.title)+'" onerror="this.closest(\'.dc-poster-card\')?.remove();const rail=this.closest(\'.dc-poster-rail\');if(rail&&!rail.querySelector(\'.dc-poster-card\'))rail.innerHTML=\'<p class=&quot;dc-empty&quot;>No verified poster artwork is available in this collection right now.</p>\'">':'<div class="dc-no-poster">Artwork unavailable</div>';
  const href=safe(x.url)||'https://www.google.com/search?q='+encodeURIComponent(x.title+' trailer and details');
  return '<article class="dc-poster-card" data-title="'+esc(x.title)+'"><a class="dc-poster-link" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="Explore '+esc(x.title)+'">'+image+(Number.isFinite(rating)&&rating>0?'<span class="dc-rating">★ '+rating.toFixed(1)+'</span>':'')+'</a><div class="dc-poster-info"><h4>'+esc(x.title)+'</h4><p>'+esc(meta||x.kind)+'</p><small>'+(x.age!=='Not provided'?'Age: '+esc(x.age):'Age rating not provided by source')+'</small></div></article>';
 }
@@ -66,7 +66,7 @@ function matches(x){
 function render(){
  Object.entries(groups).forEach(([kind,id])=>{
   const root=$(id);if(!root)return;
-  const items=state.items.filter(x=>x.kind===kind&&matches(x));
+  const items=state.items.filter(x=>x.kind===kind&&!!safe(x.poster)&&matches(x));
   if(items.length){root.innerHTML=items.map(card).join('');return}
   const active=Object.values(state.filters).some(Boolean);
   const message=state.status[id]==='loading'?'Loading this collection…':state.errors[id]|| (active?'No titles in this collection match all selected filters. Try clearing one filter.':'No titles are available in this collection right now.');
@@ -99,19 +99,34 @@ async function pool(items,worker,limit=2){
 }
 async function loadAnime(){
  const id='dc-anime';state.status[id]='loading';render();
+ let anime=[],hidden=[];
  try{
-  const data=await get('https://api.jikan.moe/v4/seasons/now?limit=24');
-  const anime=(data.data||[]).map(a=>animeItem(a,'Anime'));
-  updateCollection(id,anime,anime.length?'':'No current-season anime were returned by the source.');
-  const hidden=anime.filter(x=>x.members<350000&&Number(x.rating)>=7.5).slice(0,12).map(x=>({...x,kind:'Hidden Gems'}));
-  updateCollection('dc-hidden-gems',hidden,hidden.length?'':'No current-season hidden gems met the rating and popularity criteria.');
- }catch(_){updateCollection(id,[],'Anime catalogue could not load. Check your connection and tap Refresh.');updateCollection('dc-hidden-gems',[],'Hidden gems are unavailable because the anime source did not respond.')}
+  const url='https://kitsu.io/api/edge/anime?filter%5BseasonYear%5D=2026&sort=-startDate&page%5Blimit%5D=40';
+  const response=await fetch(url,{headers:{Accept:'application/vnd.api+json'}});
+  if(!response.ok)throw Error('Kitsu HTTP '+response.status);
+  const payload=await response.json();
+  const rows=Array.isArray(payload.data)?payload.data:[];
+  const mapped=rows.map(row=>{
+   const a=row.attributes||{},date=String(a.startDate||''),year=Number(date.slice(0,4));
+   return {title:a.titles?.en||a.titles?.en_jp||a.canonicalTitle||'',poster:a.posterImage?.large||a.posterImage?.medium||a.coverImage?.large||'',year:String(year||''),country:'Japan',genre:['Anime'],age:'Not provided',rating:Number(a.averageRating)||null,kind:'Anime',summary:clean(a.synopsis||a.description),url:'https://kitsu.io/anime/'+encodeURIComponent(a.slug||row.id),members:Number(a.userCount)||0,startDate:date};
+  }).filter(x=>x.title&&x.year==='2026'&&safe(x.poster));
+  anime=mapped.slice().sort((a,b)=>String(b.startDate).localeCompare(String(a.startDate)));
+  hidden=mapped.filter(x=>x.members>0&&x.members<=250000&&Number(x.rating)>=6.8)
+   .sort((a,b)=>Number(b.rating)-Number(a.rating)||Number(a.members)-Number(b.members));
+  if(hidden.length<4)hidden=mapped.filter(x=>x.members>0&&x.members<=500000&&Number(x.rating)>=6.2)
+   .sort((a,b)=>Number(b.rating)-Number(a.rating)||Number(a.members)-Number(b.members));
+  updateCollection(id,anime,'No 2026 anime with verified poster artwork are available from the catalogue right now.');
+  updateCollection('dc-hidden-gems',hidden.map(x=>({...x,kind:'Hidden Gems'})),'No 2026 hidden-gem anime currently meet the rating, audience and poster-artwork checks.');
+ }catch(_){
+  updateCollection(id,[],'The 2026 anime catalogue could not load. Check your connection and refresh.');
+  updateCollection('dc-hidden-gems',[],'2026 hidden gems are unavailable because the anime catalogue did not respond.');
+ }
  const movieId='dc-anime-movies';state.status[movieId]='loading';render();
  try{
   await sleep(1200);
   const data=await get('https://api.jikan.moe/v4/anime?type=movie&order_by=start_date&sort=desc&limit=24');
-  const movies=(data.data||[]).filter(x=>x.type==='Movie').map(x=>animeItem(x,'Anime Movies'));
-  updateCollection(movieId,movies,movies.length?'':'No anime films were returned by the source.');
+  const movies=(data.data||[]).filter(x=>x.type==='Movie').map(x=>animeItem(x,'Anime Movies')).filter(x=>safe(x.poster));
+  updateCollection(movieId,movies,movies.length?'':'No anime films with verified poster artwork were returned by the source.');
  }catch(_){updateCollection(movieId,[],'Anime film catalogue could not load. Check your connection and tap Refresh.')}
 }
 async function tvSearch(title,kind,expectedCountry){
@@ -119,6 +134,7 @@ async function tvSearch(title,kind,expectedCountry){
  const show=(rows||[]).map(x=>x.show).find(s=>s&&norm(s.name)===norm(title));
  if(!show)return null;
  const item=tvItem(show,kind);
+ if(!safe(item.poster))return null;
  if(expectedCountry&&item.country.toLowerCase()!==expectedCountry.toLowerCase())return null;
  return item;
 }
@@ -135,18 +151,18 @@ async function wikiSearch(title){
 async function loadWikiCollection(kind,titles,id){
  state.status[id]='loading';render();const found=[];
  await pool(titles,async details=>{
-  const fallback={title:details.title,poster:'',age:'Not provided',rating:null,summary:'Public artwork and description are temporarily unavailable.',url:''};
   try{
    const page=await wikiSearch(details.title);
-   const record=page?wikiItem(page,kind):fallback;
+   if(!page?.thumbnail?.source)return;
+   const record=wikiItem(page,kind);
+   if(!safe(record.poster))return;
    found.push({...record,title:details.title,year:String(details.year),releaseDate:details.date,country:details.country||record.country,genre:details.genre||[],kind});
   }catch(_){
-   // Keep the curated release visible when the metadata provider is unavailable.
-   found.push({...fallback,title:details.title,year:String(details.year),releaseDate:details.date,country:details.country||'',genre:details.genre||[],kind});
+   // Omit the title rather than showing a card without verified artwork.
   }
  },2);
  found.sort((a,b)=>String(b.releaseDate).localeCompare(String(a.releaseDate)));
- updateCollection(id,found,found.length?'':kind+' catalogue could not verify matching titles right now. Try again later.');
+ updateCollection(id,found,found.length?'':kind+' has no titles with verified poster artwork right now. Try again later.');
 }
 function init(){
  const toggle=$('dc-filter-toggle'),panel=$('dc-filter-panel');
