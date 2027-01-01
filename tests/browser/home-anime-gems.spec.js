@@ -37,7 +37,8 @@ test('Home anime, latest updates and hidden gems render recent poster-backed tit
 
   await page.route('https://en.wikipedia.org/api/rest_v1/page/summary/**', async route => {
     const article = decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop());
-    const old = ['Oppenheimer_(film)', 'Barbie_(film)', 'Avengers:_Endgame', 'The_Batman_(film)'].includes(article);
+    const key = article.toLowerCase().replace(/[^a-z]/g, '');
+    const old = ['oppenheimerfilm', 'barbiefilm', 'avengersendgame', 'thebatmanfilm'].includes(key);
     const year = old ? '2022' : '2025';
     await route.fulfill({
       status: 200,
