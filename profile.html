@@ -177,6 +177,40 @@ input:focus,select:focus,textarea:focus{
 </style><link rel="stylesheet" href="./tp-design.css?v=20261205-final"><link rel="stylesheet" href="./tp-redesign.css?v=20261230-mobile-nav-width"><link rel="stylesheet" href="./tp-redesign.css?v=20261230-mobile-nav-width"><link rel="stylesheet" href="./profile-redesign.css?v=20261229-phase7"><link rel="stylesheet" href="./pulse-cinema.css?v=20261230-pulse-cinema1">
 <link rel="stylesheet" href="./pulse-social.css?v=20261231-verify4">
 <link rel="stylesheet" href="./tiktok-smart.css?v=20270101-black-nav2">
+
+<style id="tp-pulse-hybrid-profile">
+/* Pulse Hybrid: YouTube-style channel cover + TikTok-style creator identity and content tabs. */
+body[data-feature="profile"] .tiktok-profile-panel{width:100%;max-width:900px;margin-inline:auto;padding:0 clamp(12px,2.5vw,24px)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:22px!important;background:linear-gradient(180deg,#12131b 0%,#090a10 55%)!important;box-shadow:0 20px 55px rgba(0,0,0,.24)!important;overflow:hidden!important}
+body[data-feature="profile"] .tp-profile-cover{position:relative;isolation:isolate;display:flex;min-height:clamp(112px,19vw,176px);align-items:flex-end;justify-content:space-between;gap:12px;margin:0 calc(clamp(12px,2.5vw,24px)*-1);padding:18px clamp(16px,3vw,30px);overflow:hidden;background:radial-gradient(ellipse at 78% 18%,rgba(84,201,255,.36),transparent 34%),radial-gradient(ellipse at 20% 100%,rgba(146,116,255,.48),transparent 52%),linear-gradient(115deg,#171329 0%,#171c35 52%,#101923 100%);border-bottom:1px solid rgba(255,255,255,.1)}
+body[data-feature="profile"] .tp-profile-cover:before,body[data-feature="profile"] .tp-profile-cover:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(255,255,255,.13);border-radius:50%;transform:rotate(-24deg)}
+body[data-feature="profile"] .tp-profile-cover:before{width:290px;height:170px;right:8%;top:-105px;box-shadow:0 0 0 18px rgba(255,255,255,.025),0 0 0 38px rgba(255,255,255,.02)}
+body[data-feature="profile"] .tp-profile-cover:after{width:180px;height:110px;right:24%;bottom:-82px;border-color:rgba(146,116,255,.42)}
+body[data-feature="profile"] .tp-profile-cover span{color:#d9d5ff;font-size:.66rem;font-weight:850;letter-spacing:.17em}
+body[data-feature="profile"] .tp-profile-cover b{color:rgba(255,255,255,.72);font-size:clamp(1rem,3vw,1.55rem);font-weight:900;letter-spacing:.14em}
+body[data-feature="profile"] .tiktok-profile-top{position:relative;align-items:center;gap:18px;margin-top:-30px;padding:0 4px 16px}
+body[data-feature="profile"] .tiktok-avatar{width:clamp(82px,12vw,108px);height:clamp(82px,12vw,108px);flex-basis:clamp(82px,12vw,108px);border:4px solid #11131b!important;box-shadow:0 0 0 2px #8b5cf6,0 8px 24px rgba(0,0,0,.4)!important;background:linear-gradient(135deg,#a78bfa,#54c9ff)!important}
+body[data-feature="profile"] .tiktok-profile-identity{padding-top:34px}
+body[data-feature="profile"] .tiktok-profile-identity h1{font-size:clamp(1.25rem,3vw,1.75rem)!important}
+body[data-feature="profile"] .tiktok-profile-identity>p{color:#aeb4c5!important;font-size:.82rem}
+body[data-feature="profile"] .tiktok-profile-actions{margin-top:11px}
+body[data-feature="profile"] .tiktok-profile-actions button{min-height:38px;border-radius:10px!important;border-color:#34364a!important;background:#202231!important}
+body[data-feature="profile"] .tiktok-profile-actions .tiktok-edit-button{background:linear-gradient(110deg,#7654ed,#476fe8)!important;border-color:transparent!important;color:#fff!important}
+body[data-feature="profile"] .tiktok-profile-actions .tiktok-settings-button{width:40px}
+body[data-feature="profile"] .tiktok-profile-stats{gap:clamp(14px,4vw,32px);padding:15px 4px!important;border-top:1px solid rgba(255,255,255,.08)!important}
+body[data-feature="profile"] .tiktok-profile-stats div{gap:5px}
+body[data-feature="profile"] .tiktok-profile-stats b{font-size:1.08rem!important}
+body[data-feature="profile"] .tiktok-profile-stats span{font-size:.78rem!important;color:#aeb4c5!important}
+body[data-feature="profile"] .tiktok-profile-bio{padding:0 4px;margin:0 0 18px!important;color:#d7d9e3!important;line-height:1.6}
+body[data-feature="profile"] .tiktok-profile-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important;margin-inline:-4px;padding-inline:4px;background:rgba(9,10,16,.96)!important;border-color:rgba(255,255,255,.1)!important}
+body[data-feature="profile"] .tiktok-profile-tabs a{min-width:0;font-size:.82rem!important;color:#aeb4c5!important}
+body[data-feature="profile"] .tiktok-profile-tabs a.active{color:#fff!important;border-color:#9274ff!important}
+body[data-feature="profile"] .tiktok-profile-content{padding-top:12px!important}
+body[data-feature="profile"] .tiktok-video-grid{gap:8px!important}
+body[data-feature="profile"] .tiktok-video-tile{min-height:clamp(140px,23vw,220px)!important;border:1px solid rgba(255,255,255,.08);border-radius:12px!important;background:linear-gradient(145deg,#29253e,#11131c)!important}
+body[data-feature="profile"] .tiktok-profile-empty{max-width:480px;margin:18px auto;padding:30px 18px;border:1px dashed rgba(255,255,255,.16);border-radius:16px;background:rgba(255,255,255,.025)}
+@media(max-width:560px){body[data-feature="profile"] .tiktok-profile-panel{padding-inline:12px!important;border-radius:17px!important}body[data-feature="profile"] .tp-profile-cover{min-height:112px;margin-inline:-12px;padding:14px 15px}body[data-feature="profile"] .tiktok-profile-top{align-items:flex-start;gap:10px;margin-top:-27px;padding:0 2px 13px}body[data-feature="profile"] .tiktok-avatar{width:76px;height:76px;flex-basis:76px;font-size:1.8rem}body[data-feature="profile"] .tiktok-profile-identity{padding-top:34px}body[data-feature="profile"] .tiktok-profile-identity h1{font-size:1.12rem!important}body[data-feature="profile"] .tiktok-profile-identity>p{font-size:.72rem}body[data-feature="profile"] .tiktok-profile-actions{gap:6px;margin-top:8px}body[data-feature="profile"] .tiktok-profile-actions button{min-height:34px;padding:6px 9px;font-size:.72rem}body[data-feature="profile"] .tiktok-profile-actions .tiktok-settings-button{width:34px}body[data-feature="profile"] .tiktok-profile-stats{justify-content:space-around;gap:5px;padding:12px 0!important}body[data-feature="profile"] .tiktok-profile-stats div{flex-direction:column;align-items:center;gap:0}body[data-feature="profile"] .tiktok-profile-stats span{font-size:.69rem!important}body[data-feature="profile"] .tiktok-profile-tabs a{gap:4px;font-size:.74rem!important}body[data-feature="profile"] .tiktok-video-grid{gap:4px!important}body[data-feature="profile"] .tiktok-video-tile{min-height:128px!important;padding:8px!important}}
+@media(max-width:360px){body[data-feature="profile"] .tp-profile-cover b{font-size:.9rem}body[data-feature="profile"] .tiktok-profile-actions{gap:4px}body[data-feature="profile"] .tiktok-profile-actions button{padding-inline:7px;font-size:.68rem}}
+</style>
 </head><body data-feature="profile"><div class="tp-side-stream-frame" aria-hidden="true"><i class="tp-edge-left"></i><i class="tp-edge-right"></i></div><header class="profile-topbar"><a class="brand" href="./">✦ TrendPulse</a><nav class="profile-main-nav" aria-label="Main navigation"><a href="./">Home</a><a href="./discover.html">Discover</a><a href="./shorts.html">Shorts</a><a href="./community.html">Community</a><a href="./football.html">Football</a><a href="./profile.html" aria-current="page">Profile</a></nav></header><main class="wrap profile-page"><section id="profile-auth" class="auth-screen">
   <a class="auth-brand" href="./" aria-label="TrendPulse home"><span>✦</span> TrendPulse</a>
   <div class="auth-card">
@@ -206,6 +240,7 @@ input:focus,select:focus,textarea:focus{
   </div>
 </section>
 <section id="profile-panel" class="panel tiktok-profile-panel" hidden>
+ <div class="tp-profile-cover" aria-hidden="true"><span>YOUR CREATOR SPACE</span><b>TRENDPULSE</b></div>
  <div class="tiktok-profile-top"><div class="tiktok-avatar" id="profile-avatar">T</div><div class="tiktok-profile-identity"><h1 id="profile-display-name">TrendPulse member</h1><p id="profile-handle">@member</p><div class="tiktok-profile-actions"><button type="button" class="tiktok-edit-button" id="jump-to-edit">Edit profile</button><button type="button" class="tiktok-share-button" id="profile-share">Share profile</button><button type="button" class="tiktok-settings-button" id="profile-settings-toggle" aria-label="Settings and privacy" aria-controls="profile-settings" aria-expanded="false" title="Settings and privacy">☰</button><button id="profile-signout" class="secondary" type="button">Sign out</button></div></div></div>
  <div class="tiktok-profile-stats"><div><b id="profile-follower-count">0</b><span>Followers</span></div><div><b id="profile-following-count">0</b><span>Following</span></div><div><b id="profile-likes-count">0</b><span>Likes</span></div></div>
  <p class="tiktok-profile-bio" id="profile-bio-text">Add a bio to introduce yourself.</p>
