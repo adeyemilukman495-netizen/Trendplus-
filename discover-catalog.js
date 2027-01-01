@@ -75,7 +75,7 @@ function render(){
  if($('dc-filter-count'))$('dc-filter-count').textContent=String(active);
  if($('dc-filter-status'))$('dc-filter-status').textContent=active?state.items.filter(matches).length+' matching titles across '+new Set(state.items.filter(matches).map(x=>x.kind)).size+' categories.':'Filters apply across every collection. '+state.items.length+' titles loaded so far.';
 }
-function updateCollection(id,items,error){
+function applyFilters(){['year','country','genre','age','kind'].forEach(k=>{const el=$('dc-'+k);state.filters[k]=el?el.value:''});render()}\nfunction renderActiveFilters(){\n const actions=document.querySelector('.dc-filter-actions');if(!actions)return;\n let bar=$('dc-active-filters');if(!bar){bar=document.createElement('div');bar.id='dc-active-filters';bar.className='dc-active-filters';bar.setAttribute('aria-label','Active filters');actions.after(bar)}\n const labels={year:'Year',country:'Country',genre:'Genre',age:'Age',kind:'Category'};\n const active=Object.entries(state.filters).filter(([,value])=>value);bar.replaceChildren();bar.hidden=!active.length;\n active.forEach(([key,value])=>{const chip=document.createElement('span');chip.className='dc-active-chip';chip.textContent=labels[key]+': '+value;const remove=document.createElement('button');remove.type='button';remove.setAttribute('aria-label','Remove '+labels[key]+' filter');remove.textContent='×';remove.addEventListener('click',()=>{state.filters[key]='';const select=$('dc-'+key);if(select)select.value='';render()});chip.append(remove);bar.append(chip)});\n}\nfunction updateCollection(id,items,error){
  if(items?.length)state.items.push(...items);
  state.status[id]='done';
  if(error)state.errors[id]=error;
@@ -138,7 +138,7 @@ async function loadWikiCollection(kind,titles,id){
 function init(){
  const toggle=$('dc-filter-toggle'),panel=$('dc-filter-panel');
  toggle?.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open))});
- $('dc-apply')?.addEventListener('click',()=>{['year','country','genre','age','kind'].forEach(k=>{const el=$('dc-'+k);state.filters[k]=el?el.value:''});render()});
+ $('dc-apply')?.addEventListener('click',applyFilters);\n ['year','country','genre','age','kind'].forEach(k=>$('dc-'+k)?.addEventListener('change',applyFilters));
  $('dc-reset')?.addEventListener('click',()=>{['year','country','genre','age','kind'].forEach(k=>{const el=$('dc-'+k);if(el)el.value='';state.filters[k]=''});render()});
  populateFilters();render();
  const jobs=[
