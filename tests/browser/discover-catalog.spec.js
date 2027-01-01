@@ -112,7 +112,7 @@ test('year, country, genre, age rating and category filters are populated from l
   installCatalogueMocks(page);
   await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#dc-anime .dc-poster-card')).toHaveCount(1, { timeout: 20000 });
-  await expect(page.locator('#dc-filter-status')).toContainText('verified titles loaded');
+  await expect(page.locator('#dc-filter-status')).toContainText('titles loaded so far');
 
   await page.locator('#dc-filter-toggle').click();
   await expect(page.locator('#dc-filter-panel')).toBeVisible();
@@ -156,4 +156,30 @@ test('a failed anime provider does not block the other Discover collections or f
   await expect(page.locator('#dc-filter-toggle')).toBeVisible();
   await page.locator('#dc-filter-toggle').click();
   await expect(page.locator('#dc-filter-panel')).toBeVisible();
+});
+
+
+test('Discover renders completed categories without waiting for slower collections', async ({ page }) => {
+  installCatalogueMocks(page);
+  await page.route('https://en.wikipedia.org/w/api.php?*', async route => {
+    await new Promise(resolve => setTimeout(resolve, 5000));
+    return route.fulfill({ json: { query: { pages: {} } } });
+  });
+  await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#dc-anime .dc-poster-card')).toHaveCount(1, { timeout: 12000 });
+  await expect(page.locator('#dc-anime-movies')).toContainText('Loading this collection');
+  await expect(page.locator('#dc-filter-toggle')).toBeVisible();
+});
+
+test('Discover filters apply immediately and individual filter chips can be removed', async ({ page }) => {
+  installCatalogueMocks(page);
+  await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#dc-anime .dc-poster-card')).toHaveCount(1, { timeout: 20000 });
+  await page.locator('#dc-filter-toggle').click();
+  await page.locator('#dc-kind').selectOption('Anime');
+  await expect(page.locator('#dc-filter-count')).toHaveText('1');
+  await expect(page.locator('#dc-active-filters')).toContainText('Category: Anime');
+  await page.getByRole('button', { name: 'Remove Category filter' }).click();
+  await expect(page.locator('#dc-filter-count')).toHaveText('0');
+  await expect(page.locator('#dc-active-filters')).toBeHidden();
 });
