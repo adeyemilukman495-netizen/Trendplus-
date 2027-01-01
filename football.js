@@ -6,7 +6,7 @@
  const $ = id => document.getElementById(id);
  const today = new Date(); const localDate = new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
  $("match-date").value = localDate;
- let view="live", selected=null, matches=[], gender="all";
+ let view="today", selected=null, matches=[], gender="all";
  const filterHome=$("filter-home"),filterAway=$("filter-away"),filterTime=$("filter-time");
  const matchHour=m=>{const d=new Date(m.fixture?.date||"");return Number.isNaN(d.getTime())?null:d.getHours()};
  function populateTeamFilters(){
@@ -79,9 +79,24 @@
   document.querySelectorAll(".fixture").forEach(b=>b.addEventListener("click",()=>loadEvents(String(b.dataset.id))));
  }
  async function loadEvents(id) {
-  selected=id;renderFixtures();$("events-title").textContent="Match timeline";$("events-hint").textContent="Loading match events…";$("events").innerHTML='<p class="empty">Loading events…</p>';
-  try {const list=ACTIVE_PROVIDER==="sportscore"?(await SPORT_SCORE.getMatch(id)).events:await api("fixtures/events",{fixture:id});$("events-hint").textContent=list.length?list.length+" recorded events":"No events have been recorded for this match yet."; $("events").innerHTML=list.length?list.map(e=>'<div class="event"><span class="minute">'+safe(e.time?.elapsed??"—")+(e.time?.extra?"+"+safe(e.time.extra):"")+'’</span><div><strong>'+safe(e.type)+" · "+safe(e.detail)+'</strong><small>'+safe(e.team?.name||"")+(e.player?.name?" · "+safe(e.player.name):"")+(e.assist?.name?" · Assist: "+safe(e.assist.name):"")+'</small></div></div>').join(""):'<p class="empty">No goals, cards or substitutions recorded yet.</p>'}
-  catch(err){$("events-hint").textContent="";$("events").innerHTML='<p class="empty">'+safe(err.message)+'</p>'}
+  selected=String(id);
+  renderFixtures();
+  const chosen=matches.find(m=>String(m.fixture?.id)===selected);
+  const home=chosen?.teams?.home?.name||"Home team";
+  const away=chosen?.teams?.away?.name||"Away team";
+  $("events-title").textContent=home+" vs "+away;
+  $("events-hint").textContent="Loading match details…";
+  $("events").innerHTML='<p class="empty">Loading match details…</p>';
+  try {
+   const detail=ACTIVE_PROVIDER==="sportscore"?await SPORT_SCORE.getMatch(selected):{events:await api("fixtures/events",{fixture:selected})};
+   const list=Array.isArray(detail.events)?detail.events:[];
+   $("events-hint").textContent=list.length?list.length+" recorded events":"Match details loaded. No events have been recorded yet.";
+   $("events").innerHTML=list.length?list.map(e=>'<div class="event"><span class="minute">'+safe(e.time?.elapsed??"—")+(e.time?.extra?"+"+safe(e.time.extra):"")+'’</span><div><strong>'+safe(e.type||"Match event")+" · "+safe(e.detail||"")+'</strong><small>'+safe(e.team?.name||"")+(e.player?.name?" · "+safe(e.player.name):"")+(e.assist?.name?" · Assist: "+safe(e.assist.name):"")+'</small></div></div>').join(""):'<p class="empty">Match details loaded. No goals, cards or substitutions are available yet.</p>';
+  } catch(err) {
+   $("events-hint").textContent="Could not load match details.";
+   status("Match selected, but its timeline could not load: "+(err.message||"Please try again."),true);
+   $("events").innerHTML='<p class="empty">'+safe(err.message||"Match details unavailable. Try Refresh.")+'</p>';
+  }
  }
  let loadSequence=0;
  async function load() {
