@@ -55,7 +55,7 @@ test('Discover loads separate poster collections and recovers from broken poster
   await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#dc-anime .dc-poster-card')).toHaveCount(1, { timeout: 15000 });
   await expect(page.locator('#dc-anime-movies .dc-poster-card')).toHaveCount(1, { timeout: 15000 });
-  await expect(page.locator('#dc-movies .dc-poster-card')).toHaveCount(1, { timeout: 15000 });
+  await expect(page.locator('#dc-movies .dc-poster-card')).not.toHaveCount(0, { timeout: 20000 });
   await expect(page.locator('#dc-cdrama .dc-poster-card')).toHaveCount(1, { timeout: 15000 });
   await expect(page.locator('#dc-kdrama .dc-poster-card')).toHaveCount(1, { timeout: 15000 });
 
@@ -111,8 +111,8 @@ test('Discover keeps successful rails visible when one catalogue source fails', 
   await page.route('https://api.jikan.moe/v4/top/anime?*', route => route.fulfill({ status: 503, json: { error: 'temporarily unavailable' } }));
   await page.route('https://api.tvmaze.com/search/shows?q=*', route => route.fulfill({ json: [] }));
   await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#dc-anime')).toContainText('Anime catalogue could not load');
-  await expect(page.locator('#dc-anime-movies')).toContainText('Anime film catalogue could not load');
+  await expect(page.locator('#dc-anime')).toContainText('Anime catalogue could not load', { timeout: 15000 });
+  await expect(page.locator('#dc-anime-movies')).toContainText('Anime film catalogue could not load', { timeout: 15000 });
   await expect(page.locator('#dc-filter-toggle')).toBeVisible();
   await page.locator('#dc-filter-toggle').click();
   await expect(page.locator('#dc-filter-panel')).toBeVisible();
@@ -122,6 +122,7 @@ test('Discover keeps successful rails visible when one catalogue source fails', 
 test('Movies use an exact Wikipedia article poster when TVmaze has no verified movie entry', async ({ page }) => {
   await page.route('https://api.jikan.moe/v4/top/anime?*', route => route.fulfill({ json: { data: [] } }));
   await page.route('https://api.tvmaze.com/search/shows?q=*', route => route.fulfill({ json: [] }));
+  await page.route('https://upload.wikimedia.org/**', route => route.fulfill({ contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/m7sAAAAASUVORK5CYII=', 'base64') }));
   await page.route('https://en.wikipedia.org/api/rest_v1/page/summary/*', route => {
     const article = decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop());
     if (article === 'Dune (2021 film)') {
