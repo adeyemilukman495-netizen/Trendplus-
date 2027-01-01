@@ -181,3 +181,14 @@ test('Football page displays required SportScore attribution', async ({ page }) 
   await expect(attribution).toBeVisible();
   await expect(attribution).toHaveAttribute('href', 'https://sportscore.com/');
 });
+
+test('Football opens on the full selected day fixtures, not only currently live teams', async ({ page }) => {
+  const requests = await mockSportScore(page);
+  await page.goto('/football.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('tab', { name: 'Today', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#fixtures')).toContainText('Arsenal');
+  await expect(page.locator('#fixtures')).toContainText('Chelsea');
+  const fixtureRequest = requests.find(url => url.pathname === '/api/v1/fixtures/');
+  expect(fixtureRequest).toBeTruthy();
+  expect(fixtureRequest.searchParams.get('date')).toMatch(/^\\d{4}-\\d{2}-\\d{2}$/);
+});
