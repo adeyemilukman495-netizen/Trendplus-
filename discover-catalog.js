@@ -164,13 +164,14 @@ async function tvSearch(title,kind,expectedCountry){
  if(!show)return null;
  const item=tvItem(show,kind);
  if(!safe(item.poster))return null;
- if(expectedCountry&&item.country.toLowerCase()!==expectedCountry.toLowerCase())return null;
+ if(expectedCountry){if(!item.country)item.country=expectedCountry;if(item.country.toLowerCase()!==expectedCountry.toLowerCase())return null;}
  return item;
 }
 async function loadTV(kind,titles,country,id){
  state.status[id]='loading';render();const found=[];
  await pool(titles,async title=>{try{const item=await tvSearch(title,kind,country);if(item&&!found.some(x=>norm(x.title)===norm(item.title)))found.push(item)}catch(_){}},2);
- updateCollection(id,found,found.length?'':kind+' has no exact, country-verified matches right now. Try again later.');
+ const minYear=new Date().getFullYear()-2;const recent=found.filter(item=>Number(item.year)>=minYear&&safe(item.poster));
+ updateCollection(id,recent,recent.length?'':kind+' has no recent, country-verified titles with poster artwork right now. Older titles are intentionally excluded.');
 }
 async function wikiSearch(title){
  const url='https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('intitle:"'+title+'"')+'&gsrlimit=6&prop=pageimages%7Cextracts&piprop=thumbnail&pithumbsize=500&exintro=1&explaintext=1&format=json&origin=*';
@@ -182,7 +183,7 @@ async function loadWikiCollection(kind,titles,id){
  await pool(titles,async details=>{
   try{
    const page=await wikiSearch(details.title);
-   if(!page?.thumbnail?.source||! /\b2026\b/.test(page.extract||''))return;
+   if(!page?.thumbnail?.source||Number(details.year)<new Date().getFullYear()-1||Number(details.year)>new Date().getFullYear())return;
    const record=wikiItem(page,kind);
    if(!safe(record.poster))return;
    found.push({...record,title:details.title,year:String(details.year),releaseDate:details.date,country:details.country||record.country,genre:details.genre||[],kind});
@@ -202,9 +203,9 @@ function init(){
  populateFilters();render();
  const jobs=[
   loadAnime(),
-  loadTV('C-Drama',['The Double','The Legend of Shen Li','Blossoms in Adversity','Are You the One','Love Between Fairy and Devil','Hidden Love','The Untamed'],'China','dc-cdrama'),
-  loadTV('K-Drama',['When Life Gives You Tangerines','Weak Hero','Moving','Lovely Runner','Queen of Tears','A Shop for Killers','Squid Game','The Glory'],'South Korea','dc-kdrama'),
-  loadTV('J-Drama',['First Love','Alice in Borderland','House of Ninjas','The Makanai','Midnight Diner'],'Japan','dc-jdrama'),
+  loadTV('C-Drama',['The First Frost','The Legend of Zang Hai','The Prisoner of Beauty','Love in the Clouds','The Blossoming Love','Flourished Peony','The Immortal Ascension','Speed and Love'],'China','dc-cdrama'),
+  loadTV('K-Drama',['100 Days of Deception','The Judge Returns','To My Beloved Thief','Spring Fever','Can This Love Be Translated?','No Tail to Tell','Undercover Miss Hong','Recipe for Love','When Life Gives You Tangerines','Weak Hero Class 2','Study Group','Bon Appétit, Your Majesty'],'South Korea','dc-kdrama'),
+  loadTV('J-Drama',['Asura','Alice in Borderland: Season 3','Gannibal Season 2','Glass Heart','Last Samurai Standing','The Hot Spot','Tokyo Salad Bowl','Who Saw the Peacock Dance in the Jungle?'],'Japan','dc-jdrama'),
   loadWikiCollection('Movies',[
    {title:'Godzilla Minus Zero',date:'2026-11-03',year:2026,country:'Japan',genre:['Science Fiction']},{title:'The Cat in the Hat',date:'2026-10-31',year:2026,country:'United States',genre:['Animation']},{title:'Wildwood',date:'2026-10-22',year:2026,country:'United States',genre:['Animation']},{title:'Clayface',date:'2026-10-19',year:2026,country:'United States',genre:['Drama']},{title:'You Can See Everything',date:'2026-10-16',year:2026,country:'United States',genre:['Documentary']},{title:'La Bola Negra',date:'2026-09-25',year:2026,country:'Spain',genre:['Drama']},{title:'The Odyssey',date:'2026-07-15',year:2026,country:'United States',genre:['Adventure']},{title:'The Invite',date:'2026-06-25',year:2026,country:'United States',genre:['Comedy']},{title:'Toy Story 5',date:'2026-06-17',year:2026,country:'United States',genre:['Animation']},{title:'Backrooms',date:'2026-05-27',year:2026,country:'United States',genre:['Horror']},{title:'Obsession',date:'2026-05-13',year:2026,country:'United States',genre:['Horror']},{title:'Project Hail Mary',date:'2026-03-15',year:2026,country:'United States',genre:['Science Fiction']},{title:'Fatherland',date:'2026-06-19',year:2026,country:'Poland',genre:['Drama']}
   ],'dc-movies'),
