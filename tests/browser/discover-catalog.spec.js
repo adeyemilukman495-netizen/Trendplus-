@@ -59,7 +59,7 @@ function installCatalogueMocks(page, { animeFailure=false, wrongShows=false } = 
     const query = new URL(route.request().url()).searchParams.get('gsrsearch') || '';
     const match = query.match(/^intitle:"(.+)"$/);
     const title = match?.[1] || '';
-    const allowed = ['The Odyssey', 'La Bola Negra', 'The Four: No One Fights Alone', 'King'];
+    const allowed = ['Godzilla Minus Zero', 'The Cat in the Hat', 'The Odyssey', 'La Bola Negra', 'The Four: No One Fights Alone', 'King'];
     if (!allowed.includes(title)) return route.fulfill({ json: { query: { pages: {} } } });
     const id = allowed.indexOf(title)+301;
     return route.fulfill({ json: { query: { pages: {
@@ -96,10 +96,10 @@ test('film collections show verified 2026 releases in newest-first order', async
   await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
 
   const movieCards = page.locator('#dc-movies .dc-poster-card');
-  await expect(movieCards.filter({ hasText: 'The Odyssey' })).toBeVisible({ timeout: 20000 });
-  await expect(movieCards.filter({ hasText: 'La Bola Negra' })).toBeVisible({ timeout: 20000 });
-  await expect(movieCards.first()).toContainText('La Bola Negra');
-  await expect(movieCards.nth(1)).toContainText('The Odyssey');
+  await expect(movieCards.filter({ hasText: 'Godzilla Minus Zero' })).toBeVisible({ timeout: 20000 });
+  await expect(movieCards.filter({ hasText: 'The Cat in the Hat' })).toBeVisible({ timeout: 20000 });
+  await expect(movieCards.first()).toContainText('Godzilla Minus Zero');
+  await expect(movieCards.nth(1)).toContainText('The Cat in the Hat');
   await expect(page.locator('#dc-nollywood .dc-poster-card').first()).toContainText('Bestie');
   await expect(page.locator('#dc-nollywood .dc-poster-card').first().locator('.dc-no-poster')).toBeVisible();
   await expect(page.locator('#dc-nollywood .dc-poster-card').first()).toContainText('2026-12-16');
