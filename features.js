@@ -23,10 +23,28 @@ async function draw(){try{
 draw();
 }
 function reviews(){
-const form=$('#review-form'),root=$('#content');
-async function draw(){try{const items=await backend.getReviews();root.innerHTML=items.length?items.map(x=>'<article class="card"><b>'+esc(x.title)+'</b> <span class="stars">'+('★'.repeat(x.rating))+('☆'.repeat(5-x.rating))+'</span><p>'+esc(x.profiles?.display_name||'Member')+': '+esc(x.content)+'</p><small class="muted">'+new Date(x.created_at).toLocaleString()+'</small></article>').join(''):'<div class="empty">No community reviews yet.</div>'}catch(e){root.innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
+const form=$('#review-form'),root=$('#content'),summary=$('#review-summary'),filter=$('#review-filter'),sort=$('#review-sort'),recommendations=$('#review-recommendations');
+let allReviews=[];
+const stars=n=>'★'.repeat(Math.max(0,Math.min(5,Number(n)||0)))+'☆'.repeat(5-Math.max(0,Math.min(5,Number(n)||0)));
+function render(){
+ const category=filter?.value||'all',mode=sort?.value||'recent';
+ const rows=allReviews.filter(x=>category==='all'||String(x.media_type||'').toLowerCase()===category.toLowerCase());
+ rows.sort((a,b)=>mode==='top'?(Number(b.rating)-Number(a.rating)||new Date(b.created_at)-new Date(a.created_at)):new Date(b.created_at)-new Date(a.created_at));
+ if(summary){
+  const avg=allReviews.length?allReviews.reduce((n,x)=>n+Number(x.rating||0),0)/allReviews.length:0;
+  const titles=new Set(allReviews.map(x=>String(x.title||'').toLowerCase())).size;
+  summary.innerHTML='<div class="tp-review-stat"><b>'+allReviews.length+'</b><span>Community reviews</span></div><div class="tp-review-stat"><b>'+(avg?avg.toFixed(1)+'/5':'—')+'</b><span>Average rating</span></div><div class="tp-review-stat"><b>'+titles+'</b><span>Titles reviewed</span></div>';
+ }
+ if(recommendations){
+  const groups=new Map();allReviews.forEach(x=>{const key=String(x.title||'').trim().toLowerCase();if(!key)return;const row=groups.get(key)||{title:x.title,type:x.media_type,count:0,total:0};row.count++;row.total+=Number(x.rating)||0;groups.set(key,row)});
+  const top=[...groups.values()].filter(x=>x.count>0).sort((a,b)=>(b.total/b.count)-(a.total/a.count)||b.count-a.count).slice(0,4);
+  recommendations.innerHTML=top.length?'<h3>Community recommendations</h3><div class="tp-review-grid">'+top.map(x=>'<article class="tp-review-card"><b>'+esc(x.title)+'</b><p class="tp-review-stars">'+stars(Math.round(x.total/x.count))+'</p><small>'+esc(x.type||'Entertainment')+' · '+(x.total/x.count).toFixed(1)+'/5 · '+x.count+' review'+(x.count===1?'':'s')+'</small></article>').join('')+'</div>':'<h3>Community recommendations</h3><p class="muted">Recommendations will appear here as members review films, anime and dramas.</p>';
+ }
+ root.innerHTML=rows.length?rows.map(x=>'<article class="tp-review-card"><header><div><b>'+esc(x.title)+'</b><small> · '+esc(x.media_type||'Entertainment')+'</small></div><span class="tp-review-stars" aria-label="'+Number(x.rating)+' out of 5 stars">'+stars(x.rating)+'</span></header><p>'+esc(x.content)+'</p><small>'+esc(x.profiles?.display_name||'TrendPulse member')+' · '+new Date(x.created_at).toLocaleString()+'</small></article>').join(''):'<div class="empty">'+(allReviews.length?'No reviews in this category yet.':'No community reviews yet. Be the first to share a recommendation.')+'</div>';
+}
+async function draw(){try{allReviews=await backend.getReviews()||[];render()}catch(e){root.innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
 form.onsubmit=async e=>{e.preventDefault();try{await backend.createReview({title:$('#title').value.trim(),media_type:$('#type').value,rating:+$('#rating').value,content:$('#review').value.trim()});form.reset();await draw()}catch(err){alert(err.message)}};
-draw();
+filter?.addEventListener('change',render);sort?.addEventListener('change',render);draw();
 }
 function posts(){
 const root=$('#community-root'),roomList=$('#community-room-list'),chat=$('#community-chat'),welcome=$('#community-welcome');
