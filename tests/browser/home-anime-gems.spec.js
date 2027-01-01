@@ -103,3 +103,22 @@ test('Home anime, latest updates and hidden gems render recent poster-backed tit
     if (match) expect(Number(match[0])).toBeGreaterThanOrEqual(2023);
   }
 });
+
+
+test('Home falls back to current and upcoming Jikan anime when Kitsu is unavailable', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route('https://kitsu.io/api/edge/anime**', route => route.fulfill({ status: 503, json: { error: 'unavailable' } }));
+  await page.route('https://api.jikan.moe/v4/anime?*', route => {
+    const items = [1,2,3,4].map(id => ({ mal_id: 92000+id, title: '2027 Anime Fallback '+id, title_english: '2027 Anime Fallback '+id, year: 2027, members: 30000+id, score: 8.2, aired: { from: '2027-02-01', prop: { from: { year: 2027 } } }, images: { jpg: { large_image_url: 'https://cdn.example.test/fallback-'+id+'.jpg' } }, genres: [{ name: 'Action' }], synopsis: 'Current anime fallback test.', url: 'https://myanimelist.net/anime/'+(92000+id) }));
+    return route.fulfill({ json: { data: items } });
+  });
+  await page.route('https://api.jikan.moe/v4/seasons/**', route => route.fulfill({ json: { data: [] } }));
+  await page.route('https://api.tvmaze.com/search/shows**', route => route.fulfill({ json: [] }));
+  await page.route('https://en.wikipedia.org/api/rest_v1/page/summary/**', route => route.fulfill({ json: { extract: 'A 2026 film.', thumbnail: { source: 'https://cdn.example.test/poster.jpg' } } }));
+  await page.route('https://cdn.example.test/**', route => route.fulfill({ status: 200, contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/m7sAAAAASUVORK5CYII=', 'base64') }));
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  for (const id of ['tp-ent-anime', 'tp-ent-gems', 'tp-ent-latest']) {
+    await expect(page.locator('#'+id+' .tp-ent-card')).toHaveCount(4, { timeout: 25000 });
+    await expect(page.locator('#'+id)).not.toContainText(/Loading|could not be loaded/i);
+  }
+});
