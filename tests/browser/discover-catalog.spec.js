@@ -31,7 +31,9 @@ const show = (id, name, country, year, genre='Drama') => ({
   url: 'https://www.tvmaze.com/shows/'+id+'/'+id
 });
 function installCatalogueMocks(page, { animeFailure=false, wrongShows=false } = {}) {
-  page.route('https://kitsu.io/api/edge/anime**', route => route.fulfill({
+  page.route('https://kitsu.io/api/edge/anime**', route => {
+    if (animeFailure) return route.fulfill({ status: 503, json: { error: 'temporary' } });
+    return route.fulfill({
     status: 200,
     contentType: 'application/vnd.api+json',
     body: JSON.stringify({ data: [{
@@ -45,7 +47,8 @@ function installCatalogueMocks(page, { animeFailure=false, wrongShows=false } = 
       },
       relationships: { genres: { data: [{ type: 'genres', id: 'action' }] } }
     }], included: [{ id: 'action', type: 'genres', attributes: { name: 'Action' } }] })
-  }));
+  });
+  });
   page.route('https://api.jikan.moe/v4/seasons/now?*', route => {
     if (animeFailure) return route.fulfill({ status: 503, json: { error: 'temporary' } });
     return route.fulfill({ json: { data: [anime] } });
