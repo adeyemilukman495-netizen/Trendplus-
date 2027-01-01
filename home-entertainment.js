@@ -36,14 +36,23 @@ async function loadAnime(){
  const current=await request('seasons/now?limit=18');
  await new Promise(r=>setTimeout(r,1300));
  const upcoming=await request('seasons/upcoming?limit=18');
- await new Promise(r=>setTimeout(r,1300));
- let gemsRaw=await request('anime?order_by=score&sort=desc&min_score=7.5&max_members=250000&start_date=2023-01-01&limit=25&sfw=true');
- if(!gemsRaw.length){await new Promise(r=>setTimeout(r,1300));gemsRaw=await request('top/anime?filter=bypopularity&limit=25')}
  const currentRecent=recentAnime(current.concat(upcoming));
- const gemPool=recentAnime(gemsRaw.concat(current,upcoming));
- const gems=gemPool.filter(a=>a.members>0&&a.members<=250000&&Number(a.score)>=7).sort((a,b)=>Number(b.score)-Number(a.score));
+ let gemPool=currentRecent.slice();
+ let gems=gemPool.filter(a=>a.members>0&&a.members<=250000&&Number(a.score)>=7).sort((a,b)=>Number(b.score)-Number(a.score));
+ if(gems.length<6){
+  await new Promise(r=>setTimeout(r,1300));
+  const recentRated=await request('anime?order_by=score&sort=desc&min_score=7.5&max_members=250000&start_date=2023-01-01&limit=25&sfw=true');
+  gemPool=recentAnime(gemPool.concat(recentRated));
+  gems=gemPool.filter(a=>a.members>0&&a.members<=250000&&Number(a.score)>=7).sort((a,b)=>Number(b.score)-Number(a.score));
+ }
+ if(gems.length<6){
+  await new Promise(r=>setTimeout(r,1300));
+  const popular=await request('top/anime?filter=bypopularity&limit=25');
+  gemPool=recentAnime(gemPool.concat(popular));
+  gems=gemPool.filter(a=>a.members>0&&a.members<=500000&&Number(a.score)>=7).sort((a,b)=>Number(b.score)-Number(a.score));
+ }
  const widerGems=gemPool.filter(a=>a.members>0&&a.members<=500000&&Number(a.score)>=7).sort((a,b)=>Number(b.score)-Number(a.score));
- const anime=recentAnime(current.concat(upcoming,gemsRaw)).sort((a,b)=>Number(b.year||0)-Number(a.year||0)||Number(b.score||0)-Number(a.score||0));
+ const anime=currentRecent.sort((a,b)=>Number(b.year||0)-Number(a.year||0)||Number(b.score||0)-Number(a.score||0));
  const latest=currentRecent.sort((a,b)=>String(b.aired?.from||'').localeCompare(String(a.aired?.from||''))||Number(b.year||0)-Number(a.year||0));
  render('tp-ent-anime',anime.slice(0,12).map(animeItem),'Recent anime could not be loaded from the live catalogue. Please retry in a moment.');
  render('tp-ent-gems',(gems.length?gems:widerGems).slice(0,12).map(animeItem),'No recent high-rated, lower-audience anime are available right now. The list will refresh when the catalogue responds.');
