@@ -26,7 +26,7 @@ test('six-destination tile navigation is consistent and fits a 390px mobile view
     await expect(nav.locator('a[href*="earn"]')).toHaveCount(0);
     const navColors = await nav.evaluate(element => ({
       background: getComputedStyle(element).backgroundColor,
-      tile: getComputedStyle(element.querySelector('a')).backgroundColor,
+      tile: getComputedStyle(element.querySelector('a:nth-child(2)')).backgroundColor,
       label: getComputedStyle(element.querySelector('small')).color
     }));
     expect(navColors.background, path).toBe('rgb(5, 5, 5)');
