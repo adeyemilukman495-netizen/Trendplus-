@@ -31,16 +31,21 @@ const show = (id, name, country, year, genre='Drama') => ({
   url: 'https://www.tvmaze.com/shows/'+id+'/'+id
 });
 function installCatalogueMocks(page, { animeFailure=false, wrongShows=false } = {}) {
-  page.route('https://api.jikan.moe/v4/top/anime?*', route => {
-    const url = new URL(route.request().url());
+  page.route('https://api.jikan.moe/v4/seasons/now?*', route => {
     if (animeFailure) return route.fulfill({ status: 503, json: { error: 'temporary' } });
-    return route.fulfill({ json: { data: url.searchParams.get('type') === 'movie' ? [animeMovie] : [anime] } });
+    return route.fulfill({ json: { data: [anime] } });
   });
-  page.route('https://api.jikan.moe/v4/anime?*', route => route.fulfill({ json: { data: [{
-    ...anime, mal_id: 103, title: 'Hidden Gem Anime', title_english: 'Hidden Gem Anime',
-    members: 25000, score: 8.4, year: 2022,
-    images: { jpg: { large_image_url: 'https://img.test/hidden.jpg' } }
-  }] } }));
+  page.route('https://api.jikan.moe/v4/anime?*', route => {
+    const url = new URL(route.request().url());
+    if (url.searchParams.get('type') === 'movie') {
+      return route.fulfill({ json: { data: [animeMovie] } });
+    }
+    return route.fulfill({ json: { data: [{
+      ...anime, mal_id: 103, title: 'Hidden Gem Anime', title_english: 'Hidden Gem Anime',
+      members: 25000, score: 8.4, year: 2022,
+      images: { jpg: { large_image_url: 'https://img.test/hidden.jpg' } }
+    }] } });
+  });
   page.route('https://api.tvmaze.com/search/shows?q=*', route => {
     const q = new URL(route.request().url()).searchParams.get('q');
     const records = {
@@ -54,7 +59,7 @@ function installCatalogueMocks(page, { animeFailure=false, wrongShows=false } = 
     const query = new URL(route.request().url()).searchParams.get('gsrsearch') || '';
     const match = query.match(/^intitle:"(.+)"$/);
     const title = match?.[1] || '';
-    const allowed = ['Dune: Part Two', 'The Black Book (2023 film)', '12th Fail'];
+    const allowed = ['The Odyssey', 'La Bola Negra', 'The Four: No One Fights Alone', 'King'];
     if (!allowed.includes(title)) return route.fulfill({ json: { query: { pages: {} } } });
     const id = allowed.indexOf(title)+301;
     return route.fulfill({ json: { query: { pages: {
@@ -70,13 +75,13 @@ test('all nine Discover poster rails load exact titles and valid poster artwork'
   const expected = [
     ['#dc-anime', 'Sample Anime'],
     ['#dc-anime-movies', 'Sample Anime Film'],
-    ['#dc-movies', 'Dune: Part Two'],
+    ['#dc-movies', 'The Odyssey'],
     ['#dc-cdrama', 'The Double'],
     ['#dc-kdrama', 'When Life Gives You Tangerines'],
     ['#dc-jdrama', 'First Love'],
     ['#dc-hidden-gems', 'Sample Anime'],
-    ['#dc-nollywood', 'The Black Book (2023 film)'],
-    ['#dc-bollywood', '12th Fail']
+    ['#dc-nollywood', 'The Four: No One Fights Alone'],
+    ['#dc-bollywood', 'King']
   ];
   for (const [selector, title] of expected) {
     const card = page.locator(selector+' .dc-poster-card').filter({ hasText: title });
@@ -84,6 +89,21 @@ test('all nine Discover poster rails load exact titles and valid poster artwork'
     await expect(card.locator('img')).toHaveAttribute('src', /^https:\/\/img\.test\//);
   }
   await expect(page.locator('#dc-anime .dc-poster-card img').first()).toHaveJSProperty('complete', true);
+});
+
+test('film collections show verified 2026 releases in newest-first order', async ({ page }) => {
+  installCatalogueMocks(page);
+  await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
+
+  const movieCards = page.locator('#dc-movies .dc-poster-card');
+  await expect(movieCards.filter({ hasText: 'The Odyssey' })).toBeVisible({ timeout: 20000 });
+  await expect(movieCards.filter({ hasText: 'La Bola Negra' })).toBeVisible({ timeout: 20000 });
+  await expect(movieCards.first()).toContainText('La Bola Negra');
+  await expect(movieCards.nth(1)).toContainText('The Odyssey');
+  await expect(page.locator('#dc-nollywood .dc-poster-card').first()).toContainText('The Four: No One Fights Alone');
+  await expect(page.locator('#dc-bollywood .dc-poster-card').first()).toContainText('King');
+  await expect(page.locator('[data-collection="movies"] h3')).toContainText('Latest Movies');
+  await expect(page.locator('[data-collection="nollywood"] h3')).toContainText('Latest Nollywood Films');
 });
 
 test('year, country, genre, age rating and category filters are populated from loaded records', async ({ page }) => {
