@@ -135,11 +135,15 @@ async function wikiSearch(title){
 async function loadWikiCollection(kind,titles,id){
  state.status[id]='loading';render();const found=[];
  await pool(titles,async details=>{
+  const fallback={title:details.title,poster:'',age:'Not provided',rating:null,summary:'Public artwork and description are temporarily unavailable.',url:''};
   try{
    const page=await wikiSearch(details.title);
-   const record=page?wikiItem(page,kind):{title:details.title,poster:'',age:'Not provided',rating:null,summary:'Public artwork and description are not available yet.',url:''};
+   const record=page?wikiItem(page,kind):fallback;
    found.push({...record,title:details.title,year:String(details.year),releaseDate:details.date,country:details.country||record.country,genre:details.genre||[],kind});
-  }catch(_){}
+  }catch(_){
+   // Keep the curated release visible when the metadata provider is unavailable.
+   found.push({...fallback,title:details.title,year:String(details.year),releaseDate:details.date,country:details.country||'',genre:details.genre||[],kind});
+  }
  },2);
  found.sort((a,b)=>String(b.releaseDate).localeCompare(String(a.releaseDate)));
  updateCollection(id,found,found.length?'':kind+' catalogue could not verify matching titles right now. Try again later.');
