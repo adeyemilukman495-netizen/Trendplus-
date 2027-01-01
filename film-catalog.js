@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-const CACHE='tp-media-details-v2',TTL=3*864e5;
+const CACHE='tp-media-details-v3',TTL=3*864e5;
 const CATEGORIES=new Set(['movies','hollywood','international-movies','bollywood','nollywood','animation','anime','k-drama','c-drama','j-drama','tv-series']);
 const REGIONS=[['ng','Nigeria'],['us','United States'],['gb','United Kingdom'],['ca','Canada']];
 let cache={};
