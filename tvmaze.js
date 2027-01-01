@@ -3,7 +3,8 @@ const form=document.getElementById('tvmaze-form');if(!form)return;
 const input=document.getElementById('tvmaze-query'),results=document.getElementById('tvmaze-results'),status=document.getElementById('tvmaze-status');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-const region=()=>localStorage.getItem('tp-film-region')||'ng';\nconst regionSelect=section.querySelector('#drama-guide-region');if(regionSelect){regionSelect.value=region();regionSelect.addEventListener('change',()=>{localStorage.setItem('tp-film-region',regionSelect.value);const label=({ng:'Nigeria',us:'United States',gb:'United Kingdom',ca:'Canada'})[regionSelect.value];status.textContent='Streaming search region set to '+label+'. Search again to refresh watch links.'})}
+const region=()=>localStorage.getItem('tp-film-region')||'ng';
+const regionSelect=section.querySelector('#drama-guide-region');if(regionSelect){regionSelect.value=region();regionSelect.addEventListener('change',()=>{localStorage.setItem('tp-film-region',regionSelect.value);const label=({ng:'Nigeria',us:'United States',gb:'United Kingdom',ca:'Canada'})[regionSelect.value];status.textContent='Streaming search region set to '+label+'. Search again to refresh watch links.'})}
 const cat=(document.body.dataset.cat||'k-drama').toLowerCase();
 const country=cat==='c-drama'?'CN':'KR';
 const regionName=({ng:'Nigeria',us:'United States',gb:'United Kingdom',ca:'Canada'})[region()]||'Nigeria';
