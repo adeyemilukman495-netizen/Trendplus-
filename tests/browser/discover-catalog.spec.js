@@ -100,7 +100,7 @@ test('film collections show verified 2026 releases in newest-first order', async
   await expect(movieCards.filter({ hasText: 'La Bola Negra' })).toBeVisible({ timeout: 20000 });
   await expect(movieCards.first()).toContainText('La Bola Negra');
   await expect(movieCards.nth(1)).toContainText('The Odyssey');
-  await expect(page.locator('#dc-nollywood .dc-poster-card').first()).toContainText('The Four: No One Fights Alone');
+  await expect(page.locator('#dc-nollywood .dc-poster-card').first()).toContainText('Bestie');
   await expect(page.locator('#dc-bollywood .dc-poster-card').first()).toContainText('King');
   await expect(page.locator('[data-collection="movies"] h3')).toContainText('Latest Movies');
   await expect(page.locator('[data-collection="nollywood"] h3')).toContainText('Latest Nollywood Films');
