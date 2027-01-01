@@ -190,5 +190,5 @@ test('Football opens on the full selected day fixtures, not only currently live 
   await expect(page.locator('#fixtures')).toContainText('Chelsea');
   const fixtureRequest = requests.find(url => url.pathname === '/api/v1/fixtures/');
   expect(fixtureRequest).toBeTruthy();
-  expect(fixtureRequest.searchParams.get('date')).toMatch(/^\\d{4}-\\d{2}-\\d{2}$/);
+  expect(fixtureRequest.searchParams.get('date')).toMatch(/^\d{4}-\d{2}-\d{2}$/);
 });
