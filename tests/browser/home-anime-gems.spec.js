@@ -45,6 +45,19 @@ test('Home anime, latest updates and hidden gems render recent poster-backed tit
     });
   });
 
+  await page.route('https://cdn.example.test/**', route => route.fulfill({
+    status: 200, contentType: 'image/png',
+    body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/m7sAAAAASUVORK5CYII=', 'base64')
+  }));
+  await page.route('https://en.wikipedia.org/api/rest_v1/page/summary/**', route => {
+    const article = decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop());
+    return route.fulfill({ json: {
+      extract: 'A 2026 feature film.',
+      thumbnail: { source: 'https://cdn.example.test/poster-' + article + '.jpg' },
+      content_urls: { desktop: { page: 'https://en.wikipedia.org/wiki/' + article } }
+    }});
+  });
+
   await page.route('https://api.tvmaze.com/search/shows**', route =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' })
   );
@@ -53,12 +66,13 @@ test('Home anime, latest updates and hidden gems render recent poster-backed tit
     const article = decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop());
     const key = article.toLowerCase().replace(/[^a-z]/g, '');
     const old = ['oppenheimerfilm', 'barbiefilm', 'avengersendgame', 'thebatmanfilm', 'thegodfather', 'thedarkknightfilm', 'inception', 'interstellarfilm', 'avatar2009film', 'topgunmaverick', 'parasite2019film', 'everythingeverywhereallatonce', 'rrrfilm', 'baahubalithebeginning', 'thewanderingearth', 'crouchingtigerhiddendragon', 'cityofgod2002film', 'lifeisbeautiful', 'spidermanacrossthespiderverse', 'thesupermariobrosmovie', 'atribecalledjudah', 'gangsoflagos', 'kingofboys', 'omoghettothesaga', 'firstlovejapanesetvseries', 'aliceinborderlandtvseries', 'midnightdinerjapanesetvseries', '3idiots', 'jawan', 'pathaanfilm', 'animal2023indianfilm', 'dangalfilm', 'sholay', 'bigbuckbunny', 'sintel', 'tearsofsteel', 'elephantsdream', 'spring2019film', 'glasshalf', 'coffeerun', 'charge2022film'].includes(key);
-    const year = old ? '2022' : '2025';
+    const year = old ? '2022' : '2026';
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
       body: JSON.stringify({
         extract: 'A ' + year + ' entertainment release.',
+        thumbnail: { source: 'https://cdn.example.test/poster-' + article + '.jpg' },
         content_urls: { desktop: { page: 'https://en.wikipedia.org/wiki/' + article } }
       })
     });
@@ -72,6 +86,11 @@ test('Home anime, latest updates and hidden gems render recent poster-backed tit
     await expect(rail).not.toContainText(/Loading (anime|discoveries)|Searching for hidden gems/i);
     await expect(rail.locator('.tp-ent-card')).toHaveCount(4);
     await expect(rail.locator('img')).toHaveCount(4);
+  }
+
+  await expect(page.locator('#tp-ent-movies .tp-ent-card')).toHaveCount(13, { timeout: 30000 });
+  for (const meta of await page.locator('#tp-ent-movies .tp-ent-card-meta').allInnerTexts()) {
+    expect(meta).toContain('2026');
   }
 
   const forbiddenOldTitles = ['Oppenheimer', 'Barbie', 'Avengers: Endgame', 'The Batman'];

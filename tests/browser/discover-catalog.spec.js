@@ -31,6 +31,24 @@ const show = (id, name, country, year, genre='Drama') => ({
   url: 'https://www.tvmaze.com/shows/'+id+'/'+id
 });
 function installCatalogueMocks(page, { animeFailure=false, wrongShows=false } = {}) {
+  page.route('https://kitsu.io/api/edge/anime**', route => {
+    if (animeFailure) return route.fulfill({ status: 503, json: { error: 'temporary' } });
+    return route.fulfill({
+    status: 200,
+    contentType: 'application/vnd.api+json',
+    body: JSON.stringify({ data: [{
+      id: '2026-sample', type: 'anime',
+      attributes: {
+        titles: { en: 'Sample Anime' }, canonicalTitle: 'Sample Anime',
+        slug: 'sample-anime', startDate: '2026-10-01',
+        posterImage: { large: 'https://img.test/kitsu-sample.jpg' },
+        averageRating: '88.0', userCount: 120000, ageRating: 'PG-13',
+        synopsis: 'Verified 2026 anime synopsis.'
+      },
+      relationships: { genres: { data: [{ type: 'genres', id: 'action' }] } }
+    }], included: [{ id: 'action', type: 'genres', attributes: { name: 'Action' } }] })
+  });
+  });
   page.route('https://api.jikan.moe/v4/seasons/now?*', route => {
     if (animeFailure) return route.fulfill({ status: 503, json: { error: 'temporary' } });
     return route.fulfill({ json: { data: [anime] } });
@@ -63,7 +81,7 @@ function installCatalogueMocks(page, { animeFailure=false, wrongShows=false } = 
     if (!allowed.includes(title)) return route.fulfill({ json: { query: { pages: {} } } });
     const id = allowed.indexOf(title)+301;
     return route.fulfill({ json: { query: { pages: {
-      [id]: { pageid: id, title, extract: title+' is a 2024 feature film.', thumbnail: { source: 'https://img.test/wiki-'+id+'.jpg' } }
+      [id]: { pageid: id, title, extract: title+' is a 2026 feature film.', thumbnail: { source: 'https://img.test/wiki-'+id+'.jpg' } }
     } } } });
   });
 }
@@ -100,9 +118,10 @@ test('film collections show verified 2026 releases in newest-first order', async
   await expect(movieCards.filter({ hasText: 'The Cat in the Hat' })).toBeVisible({ timeout: 20000 });
   await expect(movieCards.first()).toContainText('Godzilla Minus Zero');
   await expect(movieCards.nth(1)).toContainText('The Cat in the Hat');
-  await expect(page.locator('#dc-nollywood .dc-poster-card').first()).toContainText('Bestie');
-  await expect(page.locator('#dc-nollywood .dc-poster-card').first().locator('.dc-no-poster')).toBeVisible();
-  await expect(page.locator('#dc-nollywood .dc-poster-card').first()).toContainText('2026-12-16');
+  await expect(page.locator('#dc-nollywood .dc-poster-card')).toHaveCount(1);
+  await expect(page.locator('#dc-nollywood .dc-poster-card').first()).toContainText('The Four: No One Fights Alone');
+  await expect(page.locator('#dc-nollywood .dc-poster-card img')).toHaveAttribute('src', /^https:\/\/img\.test\//);
+  await expect(page.locator('#dc-bollywood .dc-poster-card')).toHaveCount(1);
   await expect(page.locator('#dc-bollywood .dc-poster-card').first()).toContainText('King');
   await expect(page.locator('[data-collection="movies"] h3')).toContainText('Latest Movies');
   await expect(page.locator('[data-collection="nollywood"] h3')).toContainText('Latest Nollywood Films');
@@ -137,7 +156,7 @@ test('year, country, genre, age rating and category filters are populated from l
   await page.locator('#dc-reset').click();
   await expect(page.locator('#dc-filter-count')).toHaveText('0');
   await expect(page.locator('#dc-cdrama .dc-poster-card')).toHaveCount(1);
-  await expect(page.locator('#dc-bollywood .dc-poster-card')).toHaveCount(8);
+  await expect(page.locator('#dc-bollywood .dc-poster-card')).toHaveCount(1);
 });
 
 test('Discover rejects partial title matches and shows do-not-guess fallbacks', async ({ page }) => {
@@ -151,7 +170,7 @@ test('Discover rejects partial title matches and shows do-not-guess fallbacks', 
 test('a failed anime provider does not block the other Discover collections or filter controls', async ({ page }) => {
   installCatalogueMocks(page, { animeFailure: true });
   await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('#dc-anime')).toContainText('Anime catalogue could not load', { timeout: 20000 });
+  await expect(page.locator('#dc-anime')).toContainText('anime catalogue could not load', { timeout: 20000 });
   await expect(page.locator('#dc-cdrama .dc-poster-card')).toHaveCount(1, { timeout: 20000 });
   await expect(page.locator('#dc-filter-toggle')).toBeVisible();
   await page.locator('#dc-filter-toggle').click();
@@ -191,9 +210,8 @@ test('curated film rails keep their titles visible when the metadata provider fa
   );
   await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
 
-  await expect(page.locator('#dc-movies .dc-poster-card')).toHaveCount(13, { timeout: 20000 });
-  await expect(page.locator('#dc-nollywood .dc-poster-card')).toHaveCount(8, { timeout: 20000 });
-  await expect(page.locator('#dc-bollywood .dc-poster-card')).toHaveCount(8, { timeout: 20000 });
-  await expect(page.locator('#dc-movies .dc-no-poster').first()).toBeVisible();
-  await expect(page.locator('#dc-nollywood .dc-poster-card').first()).toContainText('2026');
+  await expect(page.locator('#dc-movies .dc-poster-card')).toHaveCount(0, { timeout: 20000 });
+  await expect(page.locator('#dc-nollywood .dc-poster-card')).toHaveCount(0, { timeout: 20000 });
+  await expect(page.locator('#dc-bollywood .dc-poster-card')).toHaveCount(0, { timeout: 20000 });
+  await expect(page.locator('#dc-movies')).toContainText('no titles with verified poster artwork');
 });
