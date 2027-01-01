@@ -1,0 +1,137 @@
+const { test, expect } = require('@playwright/test');
+
+test.beforeEach(async ({ page }) => {
+  // Discover's public catalogue is tested independently of Supabase sign-in.
+  await page.route('**/auth-gate.js*', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: "document.documentElement.classList.remove('tp-auth-checking');"
+  }));
+  await page.route('https://img.test/**', route => route.fulfill({
+    contentType: 'image/png',
+    body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/m7sAAAAASUVORK5CYII=', 'base64')
+  }));
+});
+
+const anime = {
+  mal_id: 101, title: 'Sample Anime', title_english: 'Sample Anime', type: 'TV',
+  year: 2026, members: 120000, score: 8.8, rating: 'PG-13 - Teens 13 or older',
+  synopsis: 'Verified anime synopsis.', genres: [{ name: 'Action' }, { name: 'Fantasy' }],
+  images: { jpg: { large_image_url: 'https://img.test/anime.jpg' } },
+  url: 'https://myanimelist.net/anime/101'
+};
+const animeMovie = {
+  ...anime, mal_id: 102, title: 'Sample Anime Film', title_english: 'Sample Anime Film',
+  type: 'Movie', year: 2024, members: 900000, score: 9.0, rating: 'R - 17+',
+  images: { jpg: { large_image_url: 'https://img.test/anime-film.jpg' } }
+};
+const show = (id, name, country, year, genre='Drama') => ({
+  id, name, type: 'Scripted', premiered: year+'-01-01', genres: [genre, 'Mystery'],
+  rating: { average: 8.2 }, network: { country: { name: country } },
+  image: { original: 'https://img.test/'+id+'.jpg' },
+  url: 'https://www.tvmaze.com/shows/'+id+'/'+id
+});
+function installCatalogueMocks(page, { animeFailure=false, wrongShows=false } = {}) {
+  page.route('https://api.jikan.moe/v4/top/anime?*', route => {
+    const url = new URL(route.request().url());
+    if (animeFailure) return route.fulfill({ status: 503, json: { error: 'temporary' } });
+    return route.fulfill({ json: { data: url.searchParams.get('type') === 'movie' ? [animeMovie] : [anime] } });
+  });
+  page.route('https://api.jikan.moe/v4/anime?*', route => route.fulfill({ json: { data: [{
+    ...anime, mal_id: 103, title: 'Hidden Gem Anime', title_english: 'Hidden Gem Anime',
+    members: 25000, score: 8.4, year: 2022,
+    images: { jpg: { large_image_url: 'https://img.test/hidden.jpg' } }
+  }] } }));
+  page.route('https://api.tvmaze.com/search/shows?q=*', route => {
+    const q = new URL(route.request().url()).searchParams.get('q');
+    const records = {
+      'The Double': show(201, wrongShows ? 'The Double Life' : 'The Double', 'China', '2024'),
+      'When Life Gives You Tangerines': show(202, 'When Life Gives You Tangerines', wrongShows ? 'China' : 'South Korea', '2025'),
+      'First Love': show(203, 'First Love', 'Japan', '2022')
+    };
+    return route.fulfill({ json: records[q] ? [{ show: records[q] }] : [] });
+  });
+  page.route('https://en.wikipedia.org/w/api.php?*', route => {
+    const query = new URL(route.request().url()).searchParams.get('gsrsearch') || '';
+    const match = query.match(/^intitle:"(.+)"$/);
+    const title = match?.[1] || '';
+    const allowed = ['Dune: Part Two', 'The Black Book (2023 film)', '12th Fail'];
+    if (!allowed.includes(title)) return route.fulfill({ json: { query: { pages: {} } } });
+    const id = allowed.indexOf(title)+301;
+    return route.fulfill({ json: { query: { pages: {
+      [id]: { pageid: id, title, extract: title+' is a 2024 feature film.', thumbnail: { source: 'https://img.test/wiki-'+id+'.jpg' } }
+    } } } });
+  });
+}
+
+test('all nine Discover poster rails load exact titles and valid poster artwork', async ({ page }) => {
+  installCatalogueMocks(page);
+  await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
+
+  const expected = [
+    ['#dc-anime', 'Sample Anime'],
+    ['#dc-anime-movies', 'Sample Anime Film'],
+    ['#dc-movies', 'Dune: Part Two'],
+    ['#dc-cdrama', 'The Double'],
+    ['#dc-kdrama', 'When Life Gives You Tangerines'],
+    ['#dc-jdrama', 'First Love'],
+    ['#dc-hidden-gems', 'Sample Anime'],
+    ['#dc-nollywood', 'The Black Book (2023 film)'],
+    ['#dc-bollywood', '12th Fail']
+  ];
+  for (const [selector, title] of expected) {
+    const card = page.locator(selector+' .dc-poster-card').filter({ hasText: title });
+    await expect(card).toBeVisible({ timeout: 20000 });
+    await expect(card.locator('img')).toHaveAttribute('src', /^https:\/\/img\.test\//);
+  }
+  await expect(page.locator('#dc-anime .dc-poster-card img').first()).toHaveJSProperty('complete', true);
+});
+
+test('year, country, genre, age rating and category filters are populated from loaded records', async ({ page }) => {
+  installCatalogueMocks(page);
+  await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#dc-anime .dc-poster-card')).toHaveCount(1, { timeout: 20000 });
+  await expect(page.locator('#dc-filter-status')).toContainText('verified titles loaded');
+
+  await page.locator('#dc-filter-toggle').click();
+  await expect(page.locator('#dc-filter-panel')).toBeVisible();
+  const options = async id => page.locator('#'+id+' option').allTextContents();
+  expect(await options('dc-year')).toEqual(expect.arrayContaining(['2026', '2025', '2024', '2022']));
+  expect(await options('dc-country')).toEqual(expect.arrayContaining(['Japan', 'China', 'South Korea', 'Nigeria', 'India']));
+  expect(await options('dc-genre')).toEqual(expect.arrayContaining(['Action', 'Drama', 'Mystery']));
+  expect(await options('dc-age')).toEqual(expect.arrayContaining(['PG-13', 'R', 'Not provided']));
+  expect(await options('dc-kind')).toEqual(expect.arrayContaining(['Anime', 'Anime Movies', 'Movies', 'C-Drama', 'K-Drama', 'J-Drama', 'Hidden Gems', 'Nollywood', 'Bollywood']));
+
+  await page.locator('#dc-year').selectOption('2026');
+  await page.locator('#dc-country').selectOption('Japan');
+  await page.locator('#dc-genre').selectOption('Action');
+  await page.locator('#dc-age').selectOption('PG-13');
+  await page.locator('#dc-kind').selectOption('Anime');
+  await page.locator('#dc-apply').click();
+  await expect(page.locator('#dc-anime .dc-poster-card')).toHaveCount(1);
+  await expect(page.locator('#dc-cdrama .dc-poster-card')).toHaveCount(0);
+  await expect(page.locator('#dc-filter-count')).toHaveText('5');
+  await expect(page.locator('#dc-filter-status')).toContainText('1 matching titles');
+
+  await page.locator('#dc-reset').click();
+  await expect(page.locator('#dc-filter-count')).toHaveText('0');
+  await expect(page.locator('#dc-cdrama .dc-poster-card')).toHaveCount(1);
+  await expect(page.locator('#dc-bollywood .dc-poster-card')).toHaveCount(1);
+});
+
+test('Discover rejects partial title matches and shows do-not-guess fallbacks', async ({ page }) => {
+  installCatalogueMocks(page, { wrongShows: true });
+  await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#dc-cdrama')).toContainText('no exact, country-verified matches', { timeout: 20000 });
+  await expect(page.locator('#dc-kdrama')).toContainText('no exact, country-verified matches', { timeout: 20000 });
+  await expect(page.locator('#dc-jdrama .dc-poster-card')).toHaveCount(1, { timeout: 20000 });
+});
+
+test('a failed anime provider does not block the other Discover collections or filter controls', async ({ page }) => {
+  installCatalogueMocks(page, { animeFailure: true });
+  await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#dc-anime')).toContainText('Anime catalogue could not load', { timeout: 20000 });
+  await expect(page.locator('#dc-cdrama .dc-poster-card')).toHaveCount(1, { timeout: 20000 });
+  await expect(page.locator('#dc-filter-toggle')).toBeVisible();
+  await page.locator('#dc-filter-toggle').click();
+  await expect(page.locator('#dc-filter-panel')).toBeVisible();
+});

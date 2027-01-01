@@ -1,27 +1,146 @@
 (()=>{'use strict';
-const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safe=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch(_){return ''}}, clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-const state={items:[],filters:{year:'',country:'',genre:'',age:'',kind:''}};
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function get(url,attempt=0){const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),11000);try{const r=await fetch(url,{headers:{Accept:'application/json'},signal:ctl.signal});if((r.status===429||r.status>=500)&&attempt<2){await sleep(1200*(attempt+1));return get(url,attempt+1)}if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(timer)}}
-const animeItem=(a,kind)=>({title:a.title_english||a.title,poster:a.images?.jpg?.large_image_url||a.images?.jpg?.image_url,year:String(a.year||a.aired?.prop?.from?.year||''),country:'Japan',genre:(a.genres||[]).map(x=>x.name),age:(String(a.rating||'').match(/^(G|PG-13|PG|R|R\+|TV-14|TV-MA|TV-PG|TV-Y7|TV-Y)/i)||[])[0]||'Not rated',rating:a.score,kind,summary:clean(a.synopsis),url:a.url,members:a.members||0});
-const tvItem=(s,kind)=>({title:s.name,poster:s.image?.original||s.image?.medium,year:(s.premiered||'').slice(0,4),country:s.network?.country?.name||s.webChannel?.country?.name||'',genre:s.genres||[],age:'Not rated',rating:s.rating?.average,kind,summary:clean(s.summary),url:s.url});
-const wikiItem=(p,kind)=>({title:p.title,poster:p.thumbnail?.source||'',year:(p.extract?.match(/\b(?:19|20)\d{2}\b/)||[])[0]||'',country:kind==='Nollywood'?'Nigeria':kind==='Bollywood'?'India':'',genre:[],age:'Not rated',kind,summary:clean(p.extract).slice(0,220),url:'https://en.wikipedia.org/?curid='+p.pageid});
-function card(x){const poster=safe(x.poster),meta=[x.year,x.country,x.genre.slice(0,2).join(' · ')].filter(Boolean).join(' • '),rating=Number(x.rating);return '<article class="dc-poster-card"><a class="dc-poster-link" href="'+esc(safe(x.url)||'https://www.google.com/search?q='+encodeURIComponent(x.title+' trailer'))+'" target="_blank" rel="noopener noreferrer" aria-label="Explore '+esc(x.title)+'">'+(poster?'<img loading="lazy" decoding="async" src="'+esc(poster)+'" alt="Poster or artwork for '+esc(x.title)+'" onerror="this.parentElement.innerHTML=\'<div class=&quot;dc-no-poster&quot;>Artwork unavailable</div>\'">':'<div class="dc-no-poster">Artwork unavailable</div>')+(Number.isFinite(rating)&&rating>0?'<span class="dc-rating">★ '+rating.toFixed(1)+'</span>':'')+'</a><div class="dc-poster-info"><h4>'+esc(x.title)+'</h4><p>'+esc(meta||x.kind)+'</p><small>'+(x.age&&x.age!=='Not rated'?'Age: '+esc(x.age):'Age rating not listed')+'</small></div></article>'}
-function fillSelect(id,values){const el=$(id);if(!el)return;const old=el.value,items=[...new Set(values.filter(Boolean))].sort((a,b)=>String(b).localeCompare(String(a),undefined,{numeric:true}));el.innerHTML='<option value="">'+({'dc-year':'All years','dc-country':'All countries','dc-genre':'All genres'}[id])+'</option>'+items.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');if(items.includes(old))el.value=old}
-function populateFilters(){fillSelect('dc-year',state.items.map(x=>x.year));fillSelect('dc-country',state.items.map(x=>x.country));fillSelect('dc-genre',state.items.flatMap(x=>x.genre))}
-function matches(x){const f=state.filters;return(!f.year||x.year===f.year)&&(!f.country||x.country===f.country)&&(!f.genre||x.genre.includes(f.genre))&&(!f.age||x.age===f.age)&&(!f.kind||x.kind===f.kind)}
-function render(){const groups={'Anime':'dc-anime','Anime Movies':'dc-anime-movies','Movies':'dc-movies','C-Drama':'dc-cdrama','K-Drama':'dc-kdrama','J-Drama':'dc-jdrama','Hidden Gems':'dc-hidden-gems','Nollywood':'dc-nollywood','Bollywood':'dc-bollywood'};Object.entries(groups).forEach(([kind,id])=>{const root=$(id);if(!root)return;const items=state.items.filter(x=>x.kind===kind&&matches(x));root.innerHTML=items.length?items.map(card).join(''):'<p class="dc-empty">This collection is temporarily unavailable. Try again shortly or explore another collection.</p>'});const active=Object.values(state.filters).filter(Boolean).length;if($('dc-filter-count'))$('dc-filter-count').textContent=active;if($('dc-filter-status'))$('dc-filter-status').textContent=active?state.items.filter(matches).length+' matching titles across the catalogue.':'Filters apply to every collection below.'}
-async function pool(items,worker,limit=2){let i=0;const runners=Array.from({length:limit},async()=>{while(i<items.length){const n=i++;await worker(items[n],n);await sleep(550)}});await Promise.all(runners)}
-async function loadAnime(){try{const d=await get('https://api.jikan.moe/v4/top/anime?filter=bypopularity&limit=24');state.items.push(...(d.data||[]).map(a=>animeItem(a,'Anime')));await sleep(1250);const m=await get('https://api.jikan.moe/v4/top/anime?type=movie&limit=18');state.items.push(...(m.data||[]).map(a=>animeItem(a,'Anime Movies')));const hidden=(d.data||[]).filter(a=>(a.members||0)<350000&&Number(a.score)>=7.5).slice(0,12);state.items.push(...hidden.map(a=>animeItem(a,'Hidden Gems')));await sleep(1250);try{const gems=await get('https://api.jikan.moe/v4/anime?order_by=members&sort=asc&min_score=7.5&limit=18');const extra=(gems.data||[]).map(a=>animeItem(a,'Hidden Gems'));state.items.push(...extra.filter(x=>!state.items.some(y=>y.title===x.title)))}catch(_){}}catch(e){console.warn('Anime catalogue:',e)}}
-async function tvSearch(title,kind){try{const rows=await get('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(title));const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');const exact=(rows||[]).map(x=>x.show).find(s=>norm(s.name)===norm(title));const candidate=exact||(rows||[]).map(x=>x.show).find(s=>norm(s.name).includes(norm(title))||norm(title).includes(norm(s.name))&&norm(s.name).length>4);return candidate?tvItem(candidate,kind):null}catch(e){return null}}
-async function loadTV(kind,titles){const found=[];await pool(titles,async title=>{const x=await tvSearch(title,kind);if(x&&!found.some(y=>y.title===x.title))found.push(x)});state.items.push(...found)}
-async function wikiSearch(title,kind){try{const url='https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(title+' film')+'&gsrlimit=1&prop=pageimages%7Cextracts&piprop=thumbnail&pithumbsize=500&exintro=1&explaintext=1&format=json&origin=*';const d=await get(url);const p=Object.values(d.query?.pages||{})[0];return p?wikiItem(p,kind):null}catch(_){return null}}
-async function loadFilms(){const titles=['Dune: Part Two','Oppenheimer','Barbie','Parasite (2019 film)','The Batman (film)','Everything Everywhere All at Once','Godzilla Minus One','The Wild Robot'];const found=[];await pool(titles,async t=>{const x=await wikiSearch(t,'Movies');if(x&&!found.some(y=>y.title===x.title))found.push(x)},3);state.items.push(...found)}
-async function loadAfrican(){const titles=['The Black Book (2023 film)','A Sunday Affair','King of Boys','Anikulapo','A Naija Christmas','The Wedding Party','Lionheart (2018 film)','The Milkmaid (2019 film)'];const found=[];await pool(titles,async t=>{const x=await wikiSearch(t,'Nollywood');if(x&&!found.some(y=>y.title===x.title))found.push(x)},3);state.items.push(...found)}
-async function loadBollywood(){const titles=['12th Fail','Laapataa Ladies','Jawan (film)','Pathaan','RRR','Dangal (film)','3 Idiots','Gangubai Kathiawadi'];const found=[];await pool(titles,async t=>{const x=await wikiSearch(t,'Bollywood');if(x&&!found.some(y=>y.title===x.title))found.push(x)},3);state.items.push(...found)}
-function init(){const toggle=$('dc-filter-toggle'),panel=$('dc-filter-panel');toggle?.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open))});$('dc-apply')?.addEventListener('click',()=>{['year','country','genre','age','kind'].forEach(k=>state.filters[k]=$('dc-'+k).value);render()});$('dc-reset')?.addEventListener('click',()=>{['year','country','genre','age','kind'].forEach(k=>{if($('dc-'+k))$('dc-'+k).value='';state.filters[k]=''});render()});
-const jobs=[loadAnime(),loadTV('C-Drama',['The Double','The Legend of Shen Li','Blossoms in Adversity','Are You the One','Love Between Fairy and Devil','Hidden Love','The Untamed']),loadTV('K-Drama',['When Life Gives You Tangerines','Weak Hero','Moving','Lovely Runner','Queen of Tears','A Shop for Killers','Squid Game','The Glory']),loadTV('J-Drama',['First Love','Alice in Borderland','House of Ninjas','The Makanai','Midnight Diner']),loadAfrican(),loadFilms(),loadBollywood()];
-Promise.allSettled(jobs).then(()=>{populateFilters();render();document.querySelectorAll('.dc-loading').forEach(n=>n.remove());const status=$('dc-filter-status');if(status)status.textContent=state.items.length+' titles loaded from public catalogues. Ratings and age classifications are shown only when supplied by a source.'})}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch(_){return ''}};
+const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+const state={items:[],filters:{year:'',country:'',genre:'',age:'',kind:''},errors:{}};
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const norm=s=>String(s||'').normalize('NFKD').replace(/[^a-z0-9]/gi,'').toLowerCase();
+async function get(url,attempt=0){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),11000);
+ try{
+  const response=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal});
+  if((response.status===429||response.status>=500)&&attempt<2){await sleep(900*(attempt+1));return get(url,attempt+1)}
+  if(!response.ok)throw Error('Catalogue request failed ('+response.status+')');
+  return await response.json();
+ }finally{clearTimeout(timer)}
+}
+function animeItem(a,kind){
+ const rating=String(a.rating||'').match(/^(G|PG-13|PG|R\+|R|TV-14|TV-MA|TV-PG|TV-Y7|TV-Y)(?:\s|$)/i);
+ return {title:a.title_english||a.title,poster:a.images?.jpg?.large_image_url||a.images?.jpg?.image_url||'',year:String(a.year||a.aired?.prop?.from?.year||''),country:'Japan',genre:(a.genres||[]).map(x=>x.name).filter(Boolean),age:rating?rating[1].toUpperCase():'Not provided',rating:a.score,kind,summary:clean(a.synopsis),url:a.url,members:a.members||0};
+}
+function tvItem(show,kind){
+ const country=show.network?.country?.name||show.webChannel?.country?.name||'';
+ return {title:show.name,poster:show.image?.original||show.image?.medium||'',year:(show.premiered||'').slice(0,4),country,genre:show.genres||[],age:'Not provided',rating:show.rating?.average,kind,summary:clean(show.summary),url:show.url};
+}
+function wikiItem(page,kind){
+ const extract=clean(page.extract);
+ const year=(extract.match(/\b(?:19|20)\d{2}\b/)||[])[0]||'';
+ return {title:page.title,poster:page.thumbnail?.source||'',year,country:kind==='Nollywood'?'Nigeria':kind==='Bollywood'?'India':'',genre:[],age:'Not provided',rating:null,kind,summary:extract.slice(0,220),url:'https://en.wikipedia.org/?curid='+page.pageid};
+}
+function card(x){
+ const poster=safe(x.poster),meta=[x.year,x.country,x.genre.slice(0,2).join(' · ')].filter(Boolean).join(' • '),rating=Number(x.rating);
+ const image=poster?'<img loading="lazy" decoding="async" src="'+esc(poster)+'" alt="Poster or artwork for '+esc(x.title)+'" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'dc-no-poster\',textContent:\'Artwork unavailable\'}))">':'<div class="dc-no-poster">Artwork unavailable</div>';
+ const href=safe(x.url)||'https://www.google.com/search?q='+encodeURIComponent(x.title+' trailer and details');
+ return '<article class="dc-poster-card" data-title="'+esc(x.title)+'"><a class="dc-poster-link" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="Explore '+esc(x.title)+'">'+image+(Number.isFinite(rating)&&rating>0?'<span class="dc-rating">★ '+rating.toFixed(1)+'</span>':'')+'</a><div class="dc-poster-info"><h4>'+esc(x.title)+'</h4><p>'+esc(meta||x.kind)+'</p><small>'+(x.age!=='Not provided'?'Age: '+esc(x.age):'Age rating not provided by source')+'</small></div></article>';
+}
+function fillSelect(id,values,placeholder){
+ const el=$(id);if(!el)return;
+ const old=el.value,items=[...new Set(values.filter(v=>v!==''&&v!=null).map(String))];
+ items.sort((a,b)=>id==='dc-year'?Number(b)-Number(a):a.localeCompare(b,undefined,{sensitivity:'base'}));
+ el.innerHTML='<option value="">'+esc(placeholder)+'</option>'+items.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
+ if(items.includes(old))el.value=old;
+}
+function populateFilters(){
+ fillSelect('dc-year',state.items.map(x=>x.year),'All years');
+ fillSelect('dc-country',state.items.map(x=>x.country),'All countries');
+ fillSelect('dc-genre',state.items.flatMap(x=>x.genre),'All genres');
+ fillSelect('dc-age',state.items.map(x=>x.age),'All age ratings');
+ fillSelect('dc-kind',state.items.map(x=>x.kind),'All categories');
+}
+function matches(x){
+ const f=state.filters;
+ return (!f.year||x.year===f.year)&&(!f.country||x.country===f.country)&&(!f.genre||x.genre.includes(f.genre))&&(!f.age||x.age===f.age)&&(!f.kind||x.kind===f.kind);
+}
+function render(){
+ const groups={'Anime':'dc-anime','Anime Movies':'dc-anime-movies','Movies':'dc-movies','C-Drama':'dc-cdrama','K-Drama':'dc-kdrama','J-Drama':'dc-jdrama','Hidden Gems':'dc-hidden-gems','Nollywood':'dc-nollywood','Bollywood':'dc-bollywood'};
+ Object.entries(groups).forEach(([kind,id])=>{
+  const root=$(id);if(!root)return;
+  const items=state.items.filter(x=>x.kind===kind&&matches(x));
+  root.innerHTML=items.length?items.map(card).join(''):'<p class="dc-empty">'+esc(state.errors[id]||'No verified titles match these filters in this collection. Clear a filter or try another category.')+'</p>';
+ });
+ const active=Object.values(state.filters).filter(Boolean).length;
+ if($('dc-filter-count'))$('dc-filter-count').textContent=String(active);
+ if($('dc-filter-status'))$('dc-filter-status').textContent=active?state.items.filter(matches).length+' matching titles across the catalogue.':'Filters apply to every collection below.';
+}
+async function pool(items,worker,limit=2){
+ let next=0;
+ const runners=Array.from({length:Math.min(limit,items.length)},async()=>{
+  while(true){const index=next++;if(index>=items.length)return;try{await worker(items[index],index)}catch(_){}await sleep(400)}
+ });
+ await Promise.all(runners);
+}
+async function loadAnime(){
+ try{
+  const top=await get('https://api.jikan.moe/v4/top/anime?filter=bypopularity&limit=24');
+  const anime=(top.data||[]).map(a=>animeItem(a,'Anime'));
+  state.items.push(...anime);
+  const hidden=anime.filter(x=>x.members<350000&&Number(x.rating)>=7.5).slice(0,12).map(x=>({...x,kind:'Hidden Gems'}));
+  state.items.push(...hidden);
+ }catch(_){state.errors['dc-anime']='Anime catalogue could not load. Refresh to retry.';state.errors['dc-hidden-gems']='Hidden gems could not load. Refresh to retry.'}
+ try{
+  await sleep(1100);
+  const movies=await get('https://api.jikan.moe/v4/top/anime?type=movie&limit=18');
+  state.items.push(...(movies.data||[]).filter(x=>x.type==='Movie').map(x=>animeItem(x,'Anime Movies')));
+ }catch(_){state.errors['dc-anime-movies']='Anime film catalogue could not load. Refresh to retry.'}
+ try{
+  await sleep(1100);
+  const gems=await get('https://api.jikan.moe/v4/anime?order_by=members&sort=asc&min_score=7.5&limit=18');
+  const extra=(gems.data||[]).map(x=>animeItem(x,'Hidden Gems')).filter(x=>!state.items.some(y=>y.title===x.title));
+  state.items.push(...extra);
+ }catch(_){}
+}
+async function tvSearch(title,kind,expectedCountry){
+ const rows=await get('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(title));
+ const show=(rows||[]).map(x=>x.show).find(s=>s&&norm(s.name)===norm(title));
+ if(!show)return null;
+ const item=tvItem(show,kind);
+ if(expectedCountry&&item.country.toLowerCase()!==expectedCountry.toLowerCase())return null;
+ return item;
+}
+async function loadTV(kind,titles,country,id){
+ const found=[];
+ await pool(titles,async title=>{try{const item=await tvSearch(title,kind,country);if(item&&!found.some(x=>norm(x.title)===norm(item.title)))found.push(item)}catch(_){}},2);
+ state.items.push(...found);
+ if(!found.length)state.errors[id]=kind+' catalogue has no exact, country-verified matches right now.';
+}
+async function wikiSearch(title,kind,id){
+ const url='https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('intitle:"'+title+'"')+'&gsrlimit=6&prop=pageimages%7Cextracts&piprop=thumbnail&pithumbsize=500&exintro=1&explaintext=1&format=json&origin=*';
+ const data=await get(url);
+ const pages=Object.values(data.query?.pages||{});
+ const target=norm(title);
+ const exact=pages.find(page=>norm(page.title)===target||norm(page.title).startsWith(target)&&target.length>8);
+ if(!exact||!exact.thumbnail?.source)return null;
+ return wikiItem(exact,kind);
+}
+async function loadWikiCollection(kind,titles,country,id){
+ const found=[];
+ await pool(titles,async title=>{try{const item=await wikiSearch(title,kind,id);if(item&&!found.some(x=>norm(x.title)===norm(item.title)))found.push({...item,country})}catch(_){}},3);
+ state.items.push(...found);
+ if(!found.length)state.errors[id]=kind+' posters could not be verified from the public catalogue right now.';
+}
+function init(){
+ const toggle=$('dc-filter-toggle'),panel=$('dc-filter-panel');
+ toggle?.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open))});
+ $('dc-apply')?.addEventListener('click',()=>{['year','country','genre','age','kind'].forEach(k=>{const el=$('dc-'+k);state.filters[k]=el?el.value:''});render()});
+ $('dc-reset')?.addEventListener('click',()=>{['year','country','genre','age','kind'].forEach(k=>{const el=$('dc-'+k);if(el)el.value='';state.filters[k]=''});render()});
+ const jobs=[
+  loadAnime(),
+  loadTV('C-Drama',['The Double','The Legend of Shen Li','Blossoms in Adversity','Are You the One','Love Between Fairy and Devil','Hidden Love','The Untamed'],'China','dc-cdrama'),
+  loadTV('K-Drama',['When Life Gives You Tangerines','Weak Hero','Moving','Lovely Runner','Queen of Tears','A Shop for Killers','Squid Game','The Glory'],'South Korea','dc-kdrama'),
+  loadTV('J-Drama',['First Love','Alice in Borderland','House of Ninjas','The Makanai','Midnight Diner'],'Japan','dc-jdrama'),
+  loadWikiCollection('Movies',['Dune: Part Two','Oppenheimer','Barbie (film)','Parasite (2019 film)','The Batman (film)','Everything Everywhere All at Once','Godzilla Minus One','The Wild Robot'],'','dc-movies'),
+  loadWikiCollection('Nollywood',['The Black Book (2023 film)','A Sunday Affair','King of Boys','Anikulapo','A Naija Christmas','The Wedding Party','Lionheart (2018 film)','The Milkmaid (2019 film)'],'Nigeria','dc-nollywood'),
+  loadWikiCollection('Bollywood',['12th Fail','Laapataa Ladies','Jawan (film)','Pathaan','RRR','Dangal (film)','3 Idiots','Gangubai Kathiawadi'],'India','dc-bollywood')
+ ];
+ Promise.allSettled(jobs).then(()=>{
+  for(const [id,kind] of [['dc-anime','Anime'],['dc-anime-movies','Anime Movies'],['dc-movies','Movies'],['dc-cdrama','C-Drama'],['dc-kdrama','K-Drama'],['dc-jdrama','J-Drama'],['dc-hidden-gems','Hidden Gems'],['dc-nollywood','Nollywood'],['dc-bollywood','Bollywood']]){
+   if(!state.items.some(x=>x.kind===kind)&&!state.errors[id])state.errors[id]=kind+' collection is temporarily unavailable.';
+  }
+  populateFilters();render();
+  document.querySelectorAll('.dc-loading').forEach(node=>node.remove());
+  if($('dc-filter-status'))$('dc-filter-status').textContent=state.items.length+' verified titles loaded. Missing ratings and catalogue fields are not guessed.';
+ });
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
