@@ -3,33 +3,41 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch(_){return ''}};
 const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-const state={items:[],filters:{year:'',country:'',genre:'',age:'',kind:''},errors:{}};
-const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const norm=s=>String(s||'').normalize('NFKD').replace(/[^a-z0-9]/gi,'').toLowerCase();
-async function get(url,attempt=0){
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),11000);
- try{
-  const response=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal});
-  if((response.status===429||response.status>=500)&&attempt<2){await sleep(900*(attempt+1));return get(url,attempt+1)}
-  if(!response.ok)throw Error('Catalogue request failed ('+response.status+')');
-  return await response.json();
- }finally{clearTimeout(timer)}
+const ids=['dc-anime','dc-anime-movies','dc-movies','dc-cdrama','dc-kdrama','dc-jdrama','dc-hidden-gems','dc-nollywood','dc-bollywood'];
+const groups={'Anime':'dc-anime','Anime Movies':'dc-anime-movies','Movies':'dc-movies','C-Drama':'dc-cdrama','K-Drama':'dc-kdrama','J-Drama':'dc-jdrama','Hidden Gems':'dc-hidden-gems','Nollywood':'dc-nollywood','Bollywood':'dc-bollywood'};
+const state={items:[],filters:{year:'',country:'',genre:'',age:'',kind:''},status:{},errors:{}};
+ids.forEach(id=>state.status[id]='loading');
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function get(url){
+ let last;
+ for(let attempt=0;attempt<3;attempt++){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+  try{
+   const response=await fetch(url,{headers:{Accept:'application/json'},signal:controller.signal});
+   if(response.status===429||response.status>=500){
+    const retry=response.headers.get('Retry-After');
+    if(attempt<2){await sleep(Math.min(5000,Math.max(1200,retry?Number(retry)*1000:1200*(attempt+1))));continue}
+   }
+   if(!response.ok)throw Error('HTTP '+response.status);
+   return await response.json();
+  }catch(error){last=error;if(attempt===2)throw error;if(error.name==='AbortError')await sleep(500)}
+  finally{clearTimeout(timer)}
+ }
+ throw last||Error('Catalogue unavailable');
 }
 function animeItem(a,kind){
- const rating=String(a.rating||'').match(/^(G|PG-13|PG|R\+|R|TV-14|TV-MA|TV-PG|TV-Y7|TV-Y)(?:\s|$)/i);
+ const rating=String(a.rating||'').match(/^(PG-13|PG|R\+|R|TV-14|TV-MA|TV-PG|TV-Y7|TV-Y|G)(?:\s|$)/i);
  return {title:a.title_english||a.title,poster:a.images?.jpg?.large_image_url||a.images?.jpg?.image_url||'',year:String(a.year||a.aired?.prop?.from?.year||''),country:'Japan',genre:(a.genres||[]).map(x=>x.name).filter(Boolean),age:rating?rating[1].toUpperCase():'Not provided',rating:a.score,kind,summary:clean(a.synopsis),url:a.url,members:a.members||0};
 }
 function tvItem(show,kind){
- const country=show.network?.country?.name||show.webChannel?.country?.name||'';
- return {title:show.name,poster:show.image?.original||show.image?.medium||'',year:(show.premiered||'').slice(0,4),country,genre:show.genres||[],age:'Not provided',rating:show.rating?.average,kind,summary:clean(show.summary),url:show.url};
+ return {title:show.name,poster:show.image?.original||show.image?.medium||'',year:(show.premiered||'').slice(0,4),country:show.network?.country?.name||show.webChannel?.country?.name||'',genre:show.genres||[],age:'Not provided',rating:show.rating?.average,kind,summary:clean(show.summary),url:show.url};
 }
 function wikiItem(page,kind){
- const extract=clean(page.extract);
- const year=(extract.match(/\b(?:19|20)\d{2}\b/)||[])[0]||'';
- return {title:page.title,poster:page.thumbnail?.source||'',year,country:kind==='Nollywood'?'Nigeria':kind==='Bollywood'?'India':'',genre:[],age:'Not provided',rating:null,kind,summary:extract.slice(0,220),url:'https://en.wikipedia.org/?curid='+page.pageid};
+ return {title:page.title,poster:page.thumbnail?.source||'',year:'',country:kind==='Nollywood'?'Nigeria':kind==='Bollywood'?'India':'',genre:[],age:'Not provided',rating:null,kind,summary:clean(page.extract).slice(0,220),url:'https://en.wikipedia.org/?curid='+page.pageid};
 }
 function card(x){
- const poster=safe(x.poster),meta=[x.releaseDate,x.year,x.country,x.genre.slice(0,2).join(' · ')].filter(Boolean).join(' • '),rating=Number(x.rating);
+ const poster=safe(x.poster),meta=[x.releaseDate,x.year,x.country,(x.genre||[]).slice(0,2).join(' · ')].filter(Boolean).join(' • '),rating=Number(x.rating);
  const image=poster?'<img loading="lazy" decoding="async" src="'+esc(poster)+'" alt="Poster or artwork for '+esc(x.title)+'" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'dc-no-poster\',textContent:\'Artwork unavailable\'}))">':'<div class="dc-no-poster">Artwork unavailable</div>';
  const href=safe(x.url)||'https://www.google.com/search?q='+encodeURIComponent(x.title+' trailer and details');
  return '<article class="dc-poster-card" data-title="'+esc(x.title)+'"><a class="dc-poster-link" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="Explore '+esc(x.title)+'">'+image+(Number.isFinite(rating)&&rating>0?'<span class="dc-rating">★ '+rating.toFixed(1)+'</span>':'')+'</a><div class="dc-poster-info"><h4>'+esc(x.title)+'</h4><p>'+esc(meta||x.kind)+'</p><small>'+(x.age!=='Not provided'?'Age: '+esc(x.age):'Age rating not provided by source')+'</small></div></article>';
@@ -39,56 +47,72 @@ function fillSelect(id,values,placeholder){
  const old=el.value,items=[...new Set(values.filter(v=>v!==''&&v!=null).map(String))];
  items.sort((a,b)=>id==='dc-year'?Number(b)-Number(a):a.localeCompare(b,undefined,{sensitivity:'base'}));
  el.innerHTML='<option value="">'+esc(placeholder)+'</option>'+items.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
- if(items.includes(old))el.value=old;
+ if(items.includes(old))el.value=old;else el.value='';
 }
 function populateFilters(){
- fillSelect('dc-year',state.items.map(x=>x.year),'All years');
- fillSelect('dc-country',state.items.map(x=>x.country),'All countries');
- fillSelect('dc-genre',state.items.flatMap(x=>x.genre),'All genres');
- fillSelect('dc-age',state.items.map(x=>x.age),'All age ratings');
- fillSelect('dc-kind',state.items.map(x=>x.kind),'All categories');
+ const years=Array.from({length:48},(_,i)=>String(2027-i));
+ const countries=['Argentina','Australia','Brazil','Canada','China','Egypt','France','Germany','Ghana','India','Indonesia','Italy','Japan','Kenya','Malaysia','Mexico','Nigeria','Pakistan','Philippines','Poland','South Africa','South Korea','Spain','Taiwan','Thailand','Turkey','Uganda','United Kingdom','United States','Vietnam'];
+ const genres=['Action','Adventure','Animation','Comedy','Crime','Documentary','Drama','Fantasy','Horror','Mystery','Romance','Science Fiction','Thriller'];
+ fillSelect('dc-year',[...years,...state.items.map(x=>x.year)],'All years');
+ fillSelect('dc-country',[...countries,...state.items.map(x=>x.country)],'All countries');
+ fillSelect('dc-genre',[...genres,...state.items.flatMap(x=>x.genre||[])],'All genres');
+ fillSelect('dc-age',['G','PG','PG-13','R','R+','TV-Y','TV-Y7','TV-PG','TV-14','TV-MA','Not provided',...state.items.map(x=>x.age)],'All age ratings');
+ fillSelect('dc-kind',Object.keys(groups),'All categories');
 }
 function matches(x){
  const f=state.filters;
- return (!f.year||x.year===f.year)&&(!f.country||x.country===f.country)&&(!f.genre||x.genre.includes(f.genre))&&(!f.age||x.age===f.age)&&(!f.kind||x.kind===f.kind);
+ return (!f.year||x.year===f.year)&&(!f.country||x.country===f.country)&&(!f.genre||(x.genre||[]).includes(f.genre))&&(!f.age||x.age===f.age)&&(!f.kind||x.kind===f.kind);
 }
 function render(){
- const groups={'Anime':'dc-anime','Anime Movies':'dc-anime-movies','Movies':'dc-movies','C-Drama':'dc-cdrama','K-Drama':'dc-kdrama','J-Drama':'dc-jdrama','Hidden Gems':'dc-hidden-gems','Nollywood':'dc-nollywood','Bollywood':'dc-bollywood'};
  Object.entries(groups).forEach(([kind,id])=>{
   const root=$(id);if(!root)return;
   const items=state.items.filter(x=>x.kind===kind&&matches(x));
-  root.innerHTML=items.length?items.map(card).join(''):'<p class="dc-empty">'+esc(state.errors[id]||'No verified titles match these filters in this collection. Clear a filter or try another category.')+'</p>';
+  if(items.length){root.innerHTML=items.map(card).join('');return}
+  const active=Object.values(state.filters).some(Boolean);
+  const message=state.status[id]==='loading'?'Loading this collection…':state.errors[id]|| (active?'No titles in this collection match all selected filters. Try clearing one filter.':'No titles are available in this collection right now.');
+  root.innerHTML='<p class="dc-empty">'+esc(message)+'</p>';
  });
  const active=Object.values(state.filters).filter(Boolean).length;
  if($('dc-filter-count'))$('dc-filter-count').textContent=String(active);
- if($('dc-filter-status'))$('dc-filter-status').textContent=active?state.items.filter(matches).length+' matching titles across the catalogue.':'Filters apply to every collection below.';
+ if($('dc-filter-status'))$('dc-filter-status').textContent=active?state.items.filter(matches).length+' matching titles across '+new Set(state.items.filter(matches).map(x=>x.kind)).size+' categories.':'Filters apply across every collection. '+state.items.length+' titles loaded so far.';
+ renderActiveFilters();
+}
+function applyFilters(){['year','country','genre','age','kind'].forEach(k=>{const el=$('dc-'+k);state.filters[k]=el?el.value:''});render()}
+function renderActiveFilters(){
+ const actions=document.querySelector('.dc-filter-actions');if(!actions)return;
+ let bar=$('dc-active-filters');if(!bar){bar=document.createElement('div');bar.id='dc-active-filters';bar.className='dc-active-filters';bar.setAttribute('aria-label','Active filters');actions.after(bar)}
+ const labels={year:'Year',country:'Country',genre:'Genre',age:'Age',kind:'Category'};
+ const active=Object.entries(state.filters).filter(([,value])=>value);bar.replaceChildren();bar.hidden=!active.length;
+ active.forEach(([key,value])=>{const chip=document.createElement('span');chip.className='dc-active-chip';chip.textContent=labels[key]+': '+value;const remove=document.createElement('button');remove.type='button';remove.setAttribute('aria-label','Remove '+labels[key]+' filter');remove.textContent='×';remove.addEventListener('click',()=>{state.filters[key]='';const select=$('dc-'+key);if(select)select.value='';render()});chip.append(remove);bar.append(chip)});
+}
+function updateCollection(id,items,error){
+ if(items?.length)state.items.push(...items);
+ state.status[id]='done';
+ if(error)state.errors[id]=error;
+ populateFilters();render();
 }
 async function pool(items,worker,limit=2){
  let next=0;
- const runners=Array.from({length:Math.min(limit,items.length)},async()=>{
-  while(true){const index=next++;if(index>=items.length)return;try{await worker(items[index],index)}catch(_){}await sleep(400)}
- });
- await Promise.all(runners);
+ await Promise.all(Array.from({length:Math.min(limit,items.length)},async()=>{
+  while(true){const index=next++;if(index>=items.length)return;try{await worker(items[index],index)}catch(_){}await sleep(350)}
+ }));
 }
 async function loadAnime(){
+ const id='dc-anime';state.status[id]='loading';render();
  try{
-  const top=await get('https://api.jikan.moe/v4/seasons/now?limit=24');
-  const anime=(top.data||[]).map(a=>animeItem(a,'Anime'));
-  state.items.push(...anime);
+  const data=await get('https://api.jikan.moe/v4/seasons/now?limit=24');
+  const anime=(data.data||[]).map(a=>animeItem(a,'Anime'));
+  updateCollection(id,anime,anime.length?'':'No current-season anime were returned by the source.');
   const hidden=anime.filter(x=>x.members<350000&&Number(x.rating)>=7.5).slice(0,12).map(x=>({...x,kind:'Hidden Gems'}));
-  state.items.push(...hidden);
- }catch(_){state.errors['dc-anime']='Anime catalogue could not load. Refresh to retry.';state.errors['dc-hidden-gems']='Hidden gems could not load. Refresh to retry.'}
+  updateCollection('dc-hidden-gems',hidden,hidden.length?'':'No current-season hidden gems met the rating and popularity criteria.');
+ }catch(_){updateCollection(id,[],'Anime catalogue could not load. Check your connection and tap Refresh.');updateCollection('dc-hidden-gems',[],'Hidden gems are unavailable because the anime source did not respond.')}
+ const movieId='dc-anime-movies';state.status[movieId]='loading';render();
  try{
-  await sleep(1100);
-  const movies=await get('https://api.jikan.moe/v4/anime?type=movie&order_by=start_date&sort=desc&limit=24');
-  state.items.push(...(movies.data||[]).filter(x=>x.type==='Movie').map(x=>animeItem(x,'Anime Movies')));
- }catch(_){state.errors['dc-anime-movies']='Anime film catalogue could not load. Refresh to retry.'}
- try{
-  await sleep(1100);
-  const gems=await get('https://api.jikan.moe/v4/anime?order_by=members&sort=asc&min_score=7.5&limit=18');
-  const extra=(gems.data||[]).map(x=>animeItem(x,'Hidden Gems')).filter(x=>!state.items.some(y=>y.title===x.title));
-  state.items.push(...extra);
- }catch(_){}
+  await sleep(1200);
+  const data=await get('https://api.jikan.moe/v4/anime?type=movie&order_by=start_date&sort=desc&limit=24');
+  const movies=(data.data||[]).filter(x=>x.type==='Movie').map(x=>animeItem(x,'Anime Movies'));
+  updateCollection(movieId,movies,movies.length?'':'No anime films were returned by the source.');
+ }catch(_){updateCollection(movieId,[],'Anime film catalogue could not load. Check your connection and tap Refresh.')}
 }
 async function tvSearch(title,kind,expectedCountry){
  const rows=await get('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(title));
@@ -99,86 +123,52 @@ async function tvSearch(title,kind,expectedCountry){
  return item;
 }
 async function loadTV(kind,titles,country,id){
- const found=[];
+ state.status[id]='loading';render();const found=[];
  await pool(titles,async title=>{try{const item=await tvSearch(title,kind,country);if(item&&!found.some(x=>norm(x.title)===norm(item.title)))found.push(item)}catch(_){}},2);
- state.items.push(...found);
- if(!found.length)state.errors[id]=kind+' catalogue has no exact, country-verified matches right now.';
+ updateCollection(id,found,found.length?'':kind+' has no exact, country-verified matches right now. Try again later.');
 }
-async function wikiSearch(title,kind,id){
+async function wikiSearch(title){
  const url='https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('intitle:"'+title+'"')+'&gsrlimit=6&prop=pageimages%7Cextracts&piprop=thumbnail&pithumbsize=500&exintro=1&explaintext=1&format=json&origin=*';
- const data=await get(url);
- const pages=Object.values(data.query?.pages||{});
- const target=norm(title);
- const exact=pages.find(page=>norm(page.title)===target||norm(page.title).startsWith(target)&&target.length>8);
- if(!exact)return null;
- return wikiItem(exact,kind);
+ const data=await get(url),pages=Object.values(data.query?.pages||{}),target=norm(title);
+ return pages.find(page=>norm(page.title)===target)||null;
 }
 async function loadWikiCollection(kind,titles,id){
- const found=[];
+ state.status[id]='loading';render();const found=[];
  await pool(titles,async details=>{
   try{
-   const item=await wikiSearch(details.title,kind,id);
-   const record=item||{title:details.title,poster:'',age:'Not provided',rating:null,summary:'',url:''};
-   if(!found.some(x=>norm(x.title)===norm(details.title)))found.push({...record,title:details.title,year:String(details.year),releaseDate:details.date,country:details.country||'',genre:details.genre||[],kind});
+   const page=await wikiSearch(details.title);
+   const record=page?wikiItem(page,kind):{title:details.title,poster:'',age:'Not provided',rating:null,summary:'Public artwork and description are not available yet.',url:''};
+   found.push({...record,title:details.title,year:String(details.year),releaseDate:details.date,country:details.country||record.country,genre:details.genre||[],kind});
   }catch(_){}
- },3);
+ },2);
  found.sort((a,b)=>String(b.releaseDate).localeCompare(String(a.releaseDate)));
- state.items.push(...found);
- if(!found.length)state.errors[id]=kind+' latest-film posters could not be verified from the public catalogue right now.';
+ updateCollection(id,found,found.length?'':kind+' catalogue could not verify matching titles right now. Try again later.');
 }
 function init(){
  const toggle=$('dc-filter-toggle'),panel=$('dc-filter-panel');
  toggle?.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open))});
- $('dc-apply')?.addEventListener('click',()=>{['year','country','genre','age','kind'].forEach(k=>{const el=$('dc-'+k);state.filters[k]=el?el.value:''});render()});
+ $('dc-apply')?.addEventListener('click',applyFilters);
+ ['year','country','genre','age','kind'].forEach(k=>$('dc-'+k)?.addEventListener('change',applyFilters));
  $('dc-reset')?.addEventListener('click',()=>{['year','country','genre','age','kind'].forEach(k=>{const el=$('dc-'+k);if(el)el.value='';state.filters[k]=''});render()});
+ populateFilters();render();
  const jobs=[
   loadAnime(),
   loadTV('C-Drama',['The Double','The Legend of Shen Li','Blossoms in Adversity','Are You the One','Love Between Fairy and Devil','Hidden Love','The Untamed'],'China','dc-cdrama'),
   loadTV('K-Drama',['When Life Gives You Tangerines','Weak Hero','Moving','Lovely Runner','Queen of Tears','A Shop for Killers','Squid Game','The Glory'],'South Korea','dc-kdrama'),
   loadTV('J-Drama',['First Love','Alice in Borderland','House of Ninjas','The Makanai','Midnight Diner'],'Japan','dc-jdrama'),
   loadWikiCollection('Movies',[
-   {title:'Godzilla Minus Zero',date:'2026-11-03',year:2026,country:'Japan',genre:['Science Fiction']},
-   {title:'The Cat in the Hat',date:'2026-10-31',year:2026,country:'United States',genre:['Animation']},
-   {title:'Wildwood',date:'2026-10-22',year:2026,country:'United States',genre:['Animation']},
-   {title:'Clayface',date:'2026-10-19',year:2026,country:'United States',genre:['Drama']},
-   {title:'You Can See Everything',date:'2026-10-16',year:2026,country:'United States',genre:['Documentary']},
-   {title:'La Bola Negra',date:'2026-09-25',year:2026,country:'Spain',genre:['Drama']},
-   {title:'The Odyssey',date:'2026-07-15',year:2026,country:'United States',genre:['Adventure']},
-   {title:'The Invite',date:'2026-06-25',year:2026,country:'United States',genre:['Comedy']},
-   {title:'Toy Story 5',date:'2026-06-17',year:2026,country:'United States',genre:['Animation']},
-   {title:'Backrooms',date:'2026-05-27',year:2026,country:'United States',genre:['Horror']},
-   {title:'Obsession',date:'2026-05-13',year:2026,country:'United States',genre:['Horror']},
-   {title:'Project Hail Mary',date:'2026-03-15',year:2026,country:'United States',genre:['Science Fiction']},
-   {title:'Fatherland',date:'2026-06-19',year:2026,country:'Poland',genre:['Drama']}
+   {title:'Godzilla Minus Zero',date:'2026-11-03',year:2026,country:'Japan',genre:['Science Fiction']},{title:'The Cat in the Hat',date:'2026-10-31',year:2026,country:'United States',genre:['Animation']},{title:'Wildwood',date:'2026-10-22',year:2026,country:'United States',genre:['Animation']},{title:'Clayface',date:'2026-10-19',year:2026,country:'United States',genre:['Drama']},{title:'You Can See Everything',date:'2026-10-16',year:2026,country:'United States',genre:['Documentary']},{title:'La Bola Negra',date:'2026-09-25',year:2026,country:'Spain',genre:['Drama']},{title:'The Odyssey',date:'2026-07-15',year:2026,country:'United States',genre:['Adventure']},{title:'The Invite',date:'2026-06-25',year:2026,country:'United States',genre:['Comedy']},{title:'Toy Story 5',date:'2026-06-17',year:2026,country:'United States',genre:['Animation']},{title:'Backrooms',date:'2026-05-27',year:2026,country:'United States',genre:['Horror']},{title:'Obsession',date:'2026-05-13',year:2026,country:'United States',genre:['Horror']},{title:'Project Hail Mary',date:'2026-03-15',year:2026,country:'United States',genre:['Science Fiction']},{title:'Fatherland',date:'2026-06-19',year:2026,country:'Poland',genre:['Drama']}
   ],'dc-movies'),
   loadWikiCollection('Nollywood',[
-   {title:'The Four: No One Fights Alone',date:'2026-12-11',year:2026,country:'Nigeria',genre:['Drama']},
-   {title:"The Secret Lives of Baba Segi's Wives",date:'2026-12-04',year:2026,country:'Nigeria',genre:['Drama']},
-   {title:'Bestie',date:'2026-12-16',year:2026,country:'Nigeria',genre:['Drama']},
-   {title:'Black Market',date:'2026-10-02',year:2026,country:'Nigeria',genre:['Thriller']},
-   {title:'Call of My Life',date:'2026-05-01',year:2026,country:'Nigeria',genre:['Romance','Comedy']},
-   {title:'Agbara Nla: The Return',date:'2026-10-01',year:2026,country:'Nigeria',genre:['Drama']},
-   {title:'Love and New Notes',date:'2026-02-01',year:2026,country:'Nigeria',genre:['Romance']},
-   {title:'The Return of Arinzo',date:'2026-04-03',year:2026,country:'Nigeria',genre:['Drama']}
+   {title:'The Four: No One Fights Alone',date:'2026-12-11',year:2026,country:'Nigeria',genre:['Drama']},{title:"The Secret Lives of Baba Segi's Wives",date:'2026-12-04',year:2026,country:'Nigeria',genre:['Drama']},{title:'Bestie',date:'2026-12-16',year:2026,country:'Nigeria',genre:['Drama']},{title:'Black Market',date:'2026-10-02',year:2026,country:'Nigeria',genre:['Thriller']},{title:'Call of My Life',date:'2026-05-01',year:2026,country:'Nigeria',genre:['Romance','Comedy']},{title:'Agbara Nla: The Return',date:'2026-10-01',year:2026,country:'Nigeria',genre:['Drama']},{title:'Love and New Notes',date:'2026-02-01',year:2026,country:'Nigeria',genre:['Romance']},{title:'The Return of Arinzo',date:'2026-04-03',year:2026,country:'Nigeria',genre:['Drama']}
   ],'dc-nollywood'),
   loadWikiCollection('Bollywood',[
-   {title:'King',date:'2026-12-24',year:2026,country:'India',genre:['Action']},
-   {title:'Chor Nikal Ke Bhaga 2',date:'2026-12-17',year:2026,country:'India',genre:['Thriller']},
-   {title:'Ramayana: Part 1',date:'2026-11-05',year:2026,country:'India',genre:['Fantasy']},
-   {title:'Drishyam: The Conclusion',date:'2026-10-02',year:2026,country:'India',genre:['Thriller']},
-   {title:'Mirzapur: The Movie',date:'2026-09-04',year:2026,country:'India',genre:['Crime']},
-   {title:'Toxic',date:'2026-08-26',year:2026,country:'India',genre:['Action']},
-   {title:'Awarapan 2',date:'2026-08-14',year:2026,country:'India',genre:['Action','Drama']},
-   {title:'Mardaani 3',date:'2026-01-30',year:2026,country:'India',genre:['Crime','Thriller']}
+   {title:'King',date:'2026-12-24',year:2026,country:'India',genre:['Action']},{title:'Chor Nikal Ke Bhaga 2',date:'2026-12-17',year:2026,country:'India',genre:['Thriller']},{title:'Ramayana: Part 1',date:'2026-11-05',year:2026,country:'India',genre:['Fantasy']},{title:'Drishyam: The Conclusion',date:'2026-10-02',year:2026,country:'India',genre:['Thriller']},{title:'Mirzapur: The Movie',date:'2026-09-04',year:2026,country:'India',genre:['Crime']},{title:'Toxic',date:'2026-08-26',year:2026,country:'India',genre:['Action']},{title:'Awarapan 2',date:'2026-08-14',year:2026,country:'India',genre:['Action','Drama']},{title:'Mardaani 3',date:'2026-01-30',year:2026,country:'India',genre:['Crime','Thriller']}
   ],'dc-bollywood')
  ];
  Promise.allSettled(jobs).then(()=>{
-  for(const [id,kind] of [['dc-anime','Anime'],['dc-anime-movies','Anime Movies'],['dc-movies','Movies'],['dc-cdrama','C-Drama'],['dc-kdrama','K-Drama'],['dc-jdrama','J-Drama'],['dc-hidden-gems','Hidden Gems'],['dc-nollywood','Nollywood'],['dc-bollywood','Bollywood']]){
-   if(!state.items.some(x=>x.kind===kind)&&!state.errors[id])state.errors[id]=kind+' collection is temporarily unavailable.';
-  }
+  ids.forEach(id=>{if(state.status[id]!=='done'&&!state.errors[id]){state.status[id]='done';state.errors[id]='This collection is temporarily unavailable. Refresh to retry.'}});
   populateFilters();render();
-  document.querySelectorAll('.dc-loading').forEach(node=>node.remove());
-  if($('dc-filter-status'))$('dc-filter-status').textContent=state.items.length+' verified titles loaded. Missing ratings and catalogue fields are not guessed.';
  });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
