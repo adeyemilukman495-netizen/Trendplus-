@@ -1,4 +1,4 @@
-// Regression coverage for the current points-only Earn page and six-tab navigation.
+// Regression coverage for the points-only Earn page and six-tab navigation.
 const { test, expect } = require('@playwright/test');
 
 test('Earn & Points page renders the controls required by its points controller', async ({ request }) => {
@@ -11,17 +11,17 @@ test('Earn & Points page renders the controls required by its points controller'
     'streak-message','streak-milestones','xp-level-name','xp-level-next',
     'xp-level-fill','xp-level-progress','xp-level-progress-label',
     'xp-level-total','xp-reward-grid','quiz-panel'
-  ]) {
-    expect(html, 'missing required points UI element: '+id).toContain('id="'+id+'"');
-  }
+  ]) expect(html, 'missing required points UI element: '+id).toContain('id="'+id+'"');
   for (const category of ['trend','screen','brain','expert']) {
     expect(html, 'missing daily challenge category: '+category).toContain('data-start="'+category+'"');
   }
 });
 
-test('homepage navigation exposes the Daily Duel destination', async ({ request }) => {
+test('homepage navigation exposes the six current platform destinations', async ({ request }) => {
   const html = await (await request.get('/index.html')).text();
-  expect(html).toContain('href="./challenge.html">Daily Duel</a>');
+  for (const destination of ['discover.html','shorts.html','community.html','football.html','profile.html']) {
+    expect(html, 'homepage is missing '+destination).toContain('href="./'+destination+'"');
+  }
 });
 
 test('Daily Duel offers a working route to Pulse Points', async ({ request }) => {
@@ -38,9 +38,7 @@ test('legacy points URL forwards visitors to the complete Earn & Points page', a
 test('mobile navigation order is Home, Discover, Shorts, Community, Football, Profile', async ({ page }) => {
   await page.setContent('<header class="top"><div class="bar"><nav aria-label="Main"><ul><li><a href="./">Home</a></li></ul></nav></div></header>');
   await page.addScriptTag({ path: require.resolve('../../navigation.js') });
-  await expect(page.locator('.tp-bottom-nav small')).toHaveText([
-    'Home','Discover','Shorts','Community','Football','Profile'
-  ]);
+  await expect(page.locator('.tp-bottom-nav small')).toHaveText(['Home','Discover','Shorts','Community','Football','Profile']);
   await expect(page.locator('.tp-bottom-nav .tp-nav-icon svg')).toHaveCount(6);
   await expect(page.locator('.tp-bottom-nav a[href="./earn.html"]')).toHaveCount(0);
   await expect(page.locator('header.top nav')).toContainText('Shorts');
