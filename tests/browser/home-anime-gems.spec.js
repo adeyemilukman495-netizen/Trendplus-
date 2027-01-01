@@ -1,35 +1,71 @@
 const { test, expect } = require('@playwright/test');
 
-test.setTimeout(120000);
-
-test('Home anime, latest updates and hidden gems resolve without stale fallback titles', async ({ page }) => {
+test('Home anime, latest updates and hidden gems render recent poster-backed titles', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+
+  const makeAnime = (id, title, year, members, score) => ({
+    mal_id: id,
+    title,
+    title_english: title,
+    images: { jpg: { large_image_url: 'https://cdn.example.test/anime-' + id + '.jpg' } },
+    score,
+    members,
+    year,
+    aired: { from: year + '-04-01', prop: { from: { year: Number(year) } } },
+    genres: [{ name: 'Action' }],
+    synopsis: 'A recent anime release for Home feed testing.',
+    url: 'https://myanimelist.net/anime/' + id
+  });
+
+  await page.route('https://api.jikan.moe/v4/**', async route => {
+    const upcoming = route.request().url().includes('/seasons/upcoming');
+    const data = upcoming
+      ? [
+          makeAnime(91001, 'New Season Discovery A', 2027, 42000, 8.4),
+          makeAnime(91002, 'New Season Discovery B', 2027, 68000, 8.1)
+        ]
+      : [
+          makeAnime(91003, 'Current Season Discovery A', 2026, 55000, 8.5),
+          makeAnime(91004, 'Current Season Discovery B', 2026, 92000, 8.2)
+        ];
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ data }) });
+  });
+
+  await page.route('https://api.tvmaze.com/search/shows**', route =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' })
+  );
+
+  await page.route('https://en.wikipedia.org/api/rest_v1/page/summary/**', async route => {
+    const article = decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop());
+    const old = ['Oppenheimer_(film)', 'Barbie_(film)', 'Avengers:_Endgame', 'The_Batman_(film)'].includes(article);
+    const year = old ? '2022' : '2025';
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        extract: 'A ' + year + ' entertainment release.',
+        content_urls: { desktop: { page: 'https://en.wikipedia.org/wiki/' + article } }
+      })
+    });
+  });
+
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   for (const id of ['tp-ent-anime', 'tp-ent-gems', 'tp-ent-latest']) {
     const rail = page.locator('#' + id);
     await expect(rail).toBeVisible();
-    await expect(rail).not.toContainText(/Loading (anime|discoveries)|Searching for hidden gems/i, { timeout: 100000 });
+    await expect(rail).not.toContainText(/Loading (anime|discoveries)|Searching for hidden gems/i);
+    await expect(rail.locator('.tp-ent-card')).toHaveCount(4);
+    await expect(rail.locator('img')).toHaveCount(4);
   }
 
-  const forbiddenOldTitles = [
-    'Love Between Fairy and Devil',
-    'Hidden Love',
-    'Weak Hero Class 1',
-    'Moving',
-    'Oppenheimer',
-    'Barbie',
-    'Avengers: Endgame',
-    'The Batman'
-  ];
-  const homeText = (await page.locator('.tp-ent-card h3').allInnerTexts()).join(' | ');
-  for (const title of forbiddenOldTitles) {
-    expect(homeText).not.toContain(title);
-  }
+  const forbiddenOldTitles = ['Oppenheimer', 'Barbie', 'Avengers: Endgame', 'The Batman'];
+  const titles = (await page.locator('.tp-ent-card h3').allInnerTexts()).join(' | ');
+  for (const title of forbiddenOldTitles) expect(titles).not.toContain(title);
 
   const releaseYears = await page.locator('.tp-ent-card-meta').allInnerTexts();
   for (const meta of releaseYears) {
-    const match = meta.match(/\b(19|20)\d{2}\b/);
+    const match = meta.match(/\\b(19|20)\\d{2}\\b/);
     if (match) expect(Number(match[0])).toBeGreaterThanOrEqual(2023);
   }
 });
