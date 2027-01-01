@@ -173,10 +173,9 @@
 
   async function getMatch(id, fetchImpl) {
     if (id === null || id === undefined || String(id).trim() === "") throw new Error("This match does not have a valid SportScore ID.");
-    const body = await request("/api/widget/match/", { sport: "football", id: String(id) }, fetchImpl);
-    const match = body && (body.match || (body.data && body.data.match) || body.data || body);
-    if (!match || typeof match !== "object" || (!match.home && !match.away && !Array.isArray(match.incidents))) throw new Error("SportScore could not find details for this match.");
-    return normalizeMatch(match);
+    const body = await request("/api/v1/match/", { sport: "football", id: String(id) }, fetchImpl);
+    if (!body.match) throw new Error("SportScore could not find details for this match.");
+    return normalizeMatch(body.match);
   }
 
   return {
