@@ -109,3 +109,28 @@ test('Discover keeps successful rails visible when one catalogue source fails', 
   await page.locator('#dc-filter-toggle').click();
   await expect(page.locator('#dc-filter-panel')).toBeVisible();
 });
+
+
+test('Movies use an exact Wikipedia article poster when TVmaze has no verified movie entry', async ({ page }) => {
+  await page.route('https://api.jikan.moe/v4/top/anime?*', route => route.fulfill({ json: { data: [] } }));
+  await page.route('https://api.tvmaze.com/search/shows?q=*', route => route.fulfill({ json: [] }));
+  await page.route('https://en.wikipedia.org/api/rest_v1/page/summary/*', route => {
+    const article = decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop());
+    if (article === 'Dune (2021 film)') {
+      return route.fulfill({ json: {
+        type: 'standard',
+        extract: 'Dune is a 2021 science fiction film.',
+        thumbnail: { source: 'https://upload.wikimedia.org/dune-poster.jpg' },
+        content_urls: { desktop: { page: 'https://en.wikipedia.org/wiki/Dune_(2021_film)' } }
+      }});
+    }
+    return route.fulfill({ json: { type: 'standard', extract: 'No poster available.' } });
+  });
+
+  await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
+  const movies = page.locator('#dc-movies .dc-poster-card');
+  await expect(movies).toHaveCount(1, { timeout: 20000 });
+  await expect(movies.locator('h4')).toHaveText('Dune');
+  await expect(movies.locator('img')).toHaveAttribute('src', 'https://upload.wikimedia.org/dune-poster.jpg');
+  await expect(movies.locator('a')).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Dune_(2021_film)');
+});
