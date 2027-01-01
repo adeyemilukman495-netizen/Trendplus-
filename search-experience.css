@@ -1,0 +1,39 @@
+/* Unified search entry points for Discover and Shorts */
+.discover-search{position:relative}
+.discover-search-jump{position:absolute;right:clamp(12px,3vw,28px);top:26px;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 15px;border:1px solid rgba(174,155,255,.32);border-radius:999px;background:rgba(139,92,246,.16);color:#fff;font:750 .86rem system-ui;cursor:pointer;z-index:3}
+.discover-search-jump svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.discover-search-jump:hover{background:rgba(139,92,246,.3)}
+.shorts-search-open{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.09);color:#fff;font:500 29px/1 system-ui;cursor:pointer}
+.shorts-search-open:focus-visible,.discover-search-jump:focus-visible{outline:3px solid #25d9e7;outline-offset:3px}
+.shorts-search-dialog{width:min(620px,calc(100vw - 28px));max-width:none;max-height:min(82dvh,760px);padding:0;border:1px solid rgba(183,169,255,.24);border-radius:22px;background:#10131f;color:#f7f7ff;box-shadow:0 28px 100px #000b}
+.shorts-search-dialog::backdrop{background:rgba(1,3,10,.76);backdrop-filter:blur(7px)}
+.shorts-search-sheet{padding:20px;overflow:auto;max-height:min(82dvh,760px)}
+.shorts-search-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.shorts-search-kicker{margin:0 0 4px;color:#a995ff;font-size:.65rem;font-weight:850;letter-spacing:.16em}
+.shorts-search-head h2{margin:0;font-size:1.5rem;letter-spacing:-.04em}
+.shorts-search-head>button{width:38px;height:38px;border:0;border-radius:50%;background:#24283a;color:#fff;font-size:1.6rem;cursor:pointer}
+#shorts-search-form{display:flex;align-items:center;gap:10px;min-height:54px;padding:5px 6px 5px 14px;border:1px solid rgba(183,169,255,.25);border-radius:14px;background:#1a1e2d}
+#shorts-search-form>span{font-size:1.5rem;color:#a995ff}
+#shorts-search-input{flex:1;min-width:0;border:0!important;outline:0!important;background:transparent!important;color:#fff!important;box-shadow:none!important;font:500 .95rem system-ui}
+#shorts-search-form>button{min-height:42px;padding:0 15px;border:0;border-radius:10px;background:linear-gradient(120deg,#9274ff,#5c78e8);color:#fff;font-weight:800}
+.shorts-search-scopes{display:flex;gap:7px;overflow-x:auto;margin:14px 0 8px;padding-bottom:3px}
+.shorts-search-scopes button{flex:0 0 auto;padding:8px 14px;border:1px solid #34394b;border-radius:999px;background:#191d2b;color:#c5cbe0;font-weight:750}
+.shorts-search-scopes button[aria-pressed=true]{border-color:#9274ff;background:rgba(146,116,255,.2);color:#fff}
+.shorts-search-status{margin:12px 2px;color:#9da7bf;font-size:.8rem}
+.shorts-search-group{margin-top:16px}
+.shorts-search-group h3{margin:0 0 8px;color:#c9c1ff;font-size:.82rem;letter-spacing:.02em}
+.shorts-search-result{display:flex;align-items:center;gap:12px;min-height:62px;padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.08);color:#fff;text-decoration:none}
+.shorts-search-result>span:nth-child(2){display:grid;gap:4px;min-width:0}
+.shorts-search-result b{font-size:.9rem}
+.shorts-search-result small{color:#9ca7bd;font-size:.73rem}
+.search-avatar,.search-result-play{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:linear-gradient(135deg,#9274ff,#25c9df);color:#fff;font-weight:900}
+.search-result-play{border-radius:12px;background:#252b40}
+.search-result-arrow{margin-left:auto;color:#a995ff;font-size:1.5rem}
+@media(max-width:600px){
+ .discover-search-jump{top:17px;right:12px;width:42px;min-width:42px;padding:0;justify-content:center}
+ .discover-search-jump span{display:none}
+ .discover-search .page-h{padding-right:55px}
+ .shorts-search-open{width:36px;height:36px;flex-basis:36px;font-size:26px}
+ .shorts-search-dialog{width:100%;max-width:none;max-height:92dvh;margin:auto 0 0;border-radius:22px 22px 0 0}
+ .shorts-search-sheet{padding:18px 15px calc(20px + env(safe-area-inset-bottom));max-height:92dvh}
+}

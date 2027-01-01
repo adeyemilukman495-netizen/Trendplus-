@@ -19,9 +19,9 @@ test('Earn & Points page renders the controls required by its points controller'
   }
 });
 
-test('homepage Daily Challenge card opens the actual Pulse Points challenges', async ({ request }) => {
+test('homepage navigation exposes the Daily Duel destination', async ({ request }) => {
   const html = await (await request.get('/index.html')).text();
-  expect(html).toMatch(/class="daily-pulse-card duel"[^>]*href="\.\/earn\.html"/);
+  expect(html).toContain('href="./challenge.html">Daily Duel</a>');
 });
 
 test('Daily Duel offers a working route to Pulse Points', async ({ request }) => {
