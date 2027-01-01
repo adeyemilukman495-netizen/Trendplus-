@@ -33,7 +33,7 @@ function kitsuAnimeItem(row){const a=row?.attributes||{},date=String(a.startDate
 function uniqueAnime(items){const seen=new Set();return items.filter(a=>{if(!a||!a.mal_id||seen.has(a.mal_id))return false;seen.add(a.mal_id);return true})}
 function recentAnime(items){return uniqueAnime(items).filter(a=>Number(a.year||a.aired?.prop?.from?.year||0)>=2023)}
 async function loadAnime(){
- let latestRows=[],ratedRows=[],source='Kitsu';
+ let latestRows=[],ratedRows=[];
  try{
   const results=await Promise.allSettled([getKitsu('-startDate'),getKitsu('-averageRating')]);
   if(results[0].status==='fulfilled')latestRows=results[0].value.data||[];
@@ -42,7 +42,6 @@ async function loadAnime(){
  const uniqueKitsuRows=Array.from(new Map(latestRows.concat(ratedRows).filter(row=>row&&row.id).map(row=>[String(row.id),row])).values());
  let recent=uniqueKitsuRows.map(kitsuAnimeItem).filter(a=>a.year>=2023&&a.year<=new Date().getFullYear()+1);
  if(!recent.length){
-  source='Jikan fallback';
   const request=async path=>{try{const response=await get('https://api.jikan.moe/v4/'+path);return Array.isArray(response.data)?response.data:[]}catch(_){return []}};
   const [now,upcoming]=await Promise.all([request('seasons/now?limit=25'),request('seasons/upcoming?limit=25')]);
   recent=recentAnime(now.concat(upcoming)).map(animeItem).filter(a=>Number(a.year)>=2023);
@@ -55,9 +54,9 @@ async function loadAnime(){
   .sort((a,b)=>Number(b.rating)-Number(a.rating)||Number(a.members)-Number(b.members));
  if(gems.length<6)gems=recent.filter(a=>a.members>0)
   .sort((a,b)=>Number(a.members)-Number(b.members)||Number(b.rating)-Number(a.rating));
- render('tp-ent-anime',anime.slice(0,12).map(a=>a.startDate? a: a),'Recent anime could not be loaded from the live catalogue. Please retry in a moment.');
- render('tp-ent-gems',gems.slice(0,12).map(a=>a.startDate? a: a),'No recent lower-audience anime are available right now. The list will refresh when the catalogue responds.');
- render('tp-ent-latest',latest.slice(0,12).map(a=>a.startDate? a: a),'Current and upcoming anime releases could not be loaded right now. Please check again shortly.');
+ render('tp-ent-anime',anime.slice(0,12),'Recent anime could not be loaded from the live catalogue. Please retry in a moment.');
+ render('tp-ent-gems',gems.slice(0,12),'No recent lower-audience anime are available right now. The list will refresh when the catalogue responds.');
+ render('tp-ent-latest',latest.slice(0,12),'Current and upcoming anime releases could not be loaded right now. Please check again shortly.');
 }
 async function loadTv(){const cNames=dramaFallback.cdrama.map(x=>x[0]),kNames=dramaFallback.kdrama.map(x=>x[0]);const [cRaw,kRaw]=await Promise.all([lookupMany(cNames,'C-Drama'),lookupMany(kNames,'K-Drama')]);const c=cRaw.filter(x=>Number(x.year)>=2025),k=kRaw.filter(x=>Number(x.year)>=2025);render('tp-ent-cdrama',c,'No recent C-drama posters are available from the connected public catalogue right now. Older titles are intentionally left out.');render('tp-ent-kdrama',k,'No recent K-drama posters are available from the connected public catalogue right now. Older titles are intentionally left out.');await Promise.all([loadTopicRail('tp-ent-jdrama',['j-drama'],'J-Drama',8),loadTopicRail('tp-ent-nollywood',['nollywood'],'Nollywood',8),loadTopicRail('tp-ent-bollywood',['bollywood'],'Bollywood',8),loadTopicRail('tp-ent-animation',['animation'],'Animation',8),loadTopicRail('tp-ent-movies',['movies','hollywood','international-movies'],'Movie',12)]);const recent=[...c,...k].filter(x=>Number(x.year)>=2025);render('tp-ent-trending',recent.slice(0,10))}
 function setupSearch(){const form=$('tp-ent-search-form'),input=$('tp-ent-search'),root=$('tp-ent-search-results');if(!form)return;form.addEventListener('submit',async e=>{e.preventDefault();const q=input.value.trim();if(!q){root.innerHTML='<p class="tp-ent-empty">Enter a title to search.</p>';return}root.innerHTML='<p class="tp-ent-loading">Searching anime and series…</p>';const [anime,tv]=await Promise.allSettled([get('https://api.jikan.moe/v4/anime?q='+encodeURIComponent(q)+'&limit=6'),get('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q))]);const items=[];if(anime.status==='fulfilled')items.push(...(anime.value.data||[]).slice(0,6).map(animeItem));if(tv.status==='fulfilled')items.push(...(tv.value||[]).slice(0,6).map(x=>tvItem(x.show,'Series')));root.innerHTML=items.length?items.map(card).join(''):'<p class="tp-ent-empty">No results found or the catalogue is temporarily unavailable. Try another title.</p>'})}
