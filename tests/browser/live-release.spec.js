@@ -118,6 +118,30 @@ test('live GitHub Pages release passes 390x844 navigation, console and performan
   expect(firstPartyFailures, 'failed first-party requests').toEqual([]);
 });
 
+
+test('live Home anime and Hidden Gems rails load real titles and posters', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./', { waitUntil: 'domcontentloaded' });
+
+  const rails = ['tp-ent-anime', 'tp-ent-gems', 'tp-ent-latest'];
+  for (const id of rails) {
+    const rail = page.locator('#' + id);
+    await expect(rail, id + ' section').toBeVisible();
+    await expect.poll(async () => rail.locator('.tp-ent-card').count(), {
+      message: id + ' should render catalogue titles',
+      timeout: 30000
+    }).toBeGreaterThan(0);
+    const cards = rail.locator('.tp-ent-card');
+    await expect(cards.first().locator('h3')).not.toBeEmpty();
+    await expect.poll(async () => cards.locator('img').evaluateAll(images =>
+      images.filter(image => image.complete && image.naturalWidth > 0).length
+    ), {
+      message: id + ' should display at least one working poster',
+      timeout: 15000
+    }).toBeGreaterThan(0);
+  }
+});
+
 test('live mobile navigation opens all six destinations', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (let i = 0; i < tabs.length; i++) {
