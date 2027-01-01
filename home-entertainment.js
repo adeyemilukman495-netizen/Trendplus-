@@ -39,8 +39,8 @@ async function loadAnime(){
   if(results[0].status==='fulfilled')latestRows=results[0].value.data||[];
   if(results[1].status==='fulfilled')ratedRows=results[1].value.data||[];
  }catch(_){}
- let recent=uniqueAnime(latestRows.concat(ratedRows).map((row,i)=>({row,id:row.id})).filter(x=>x.id).map(x=>x.row))
-  .map(kitsuAnimeItem).filter(a=>a.year>=2023&&a.year<=new Date().getFullYear()+1);
+ const uniqueKitsuRows=Array.from(new Map(latestRows.concat(ratedRows).filter(row=>row&&row.id).map(row=>[String(row.id),row])).values());
+ let recent=uniqueKitsuRows.map(kitsuAnimeItem).filter(a=>a.year>=2023&&a.year<=new Date().getFullYear()+1);
  if(!recent.length){
   source='Jikan fallback';
   const request=async path=>{try{const response=await get('https://api.jikan.moe/v4/'+path);return Array.isArray(response.data)?response.data:[]}catch(_){return []}};
