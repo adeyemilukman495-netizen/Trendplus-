@@ -1,15 +1,16 @@
 const { test, expect } = require('@playwright/test');
 
-test('homepage presents entertainment, football and community as one platform', async ({ page }) => {
+test('homepage presents discovery, Shorts, community and football as one platform', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
-  const hub = page.getByRole('region', { name: 'One place for every passion' });
-  await expect(hub).toBeVisible();
-  await expect(hub.getByRole('heading', { name: 'One place for every passion' })).toBeVisible();
-  await expect(hub.getByRole('link', { name: /Follow the matchday/ })).toHaveAttribute('href', './football.html');
-  await expect(hub.getByRole('link', { name: /Explore more sports/ })).toHaveAttribute('href', './sports.html');
-  await expect(hub.getByRole('link', { name: /Find your next favourite/ })).toHaveAttribute('href', './discover.html');
+  const home = page.locator('#pulse-social-home');
+  await expect(home).toBeVisible();
+  await expect(home.getByRole('heading', { name: 'Your pulse, your people.' })).toBeVisible();
+  await expect(home.getByRole('link', { name: /Find your next favourite/ })).toHaveAttribute('href', './discover.html');
+  await expect(home.getByRole('link', { name: /Watch creator clips/ })).toHaveAttribute('href', './shorts.html');
+  await expect(home.getByRole('link', { name: /Meet your fandom/ })).toHaveAttribute('href', './community.html');
+  await expect(home.getByRole('link', { name: /Follow matchday/ })).toHaveAttribute('href', './football.html');
 
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
