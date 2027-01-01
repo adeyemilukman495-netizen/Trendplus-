@@ -101,14 +101,15 @@ async function loadAnime(){
  const id='dc-anime';state.status[id]='loading';render();
  let anime=[],hidden=[];
  try{
-  const url='https://kitsu.io/api/edge/anime?filter%5BseasonYear%5D=2026&sort=-startDate&page%5Blimit%5D=40';
+  const url='https://kitsu.io/api/edge/anime?filter%5BseasonYear%5D=2026&include=genres&sort=-startDate&page%5Blimit%5D=40';
   const response=await fetch(url,{headers:{Accept:'application/vnd.api+json'}});
   if(!response.ok)throw Error('Kitsu HTTP '+response.status);
   const payload=await response.json();
   const rows=Array.isArray(payload.data)?payload.data:[];
+  const genreMap=new Map((payload.included||[]).filter(x=>x.type==='genres').map(x=>[String(x.id),x.attributes?.name]));
   const mapped=rows.map(row=>{
    const a=row.attributes||{},date=String(a.startDate||''),year=Number(date.slice(0,4));
-   return {title:a.titles?.en||a.titles?.en_jp||a.canonicalTitle||'',poster:a.posterImage?.large||a.posterImage?.medium||a.coverImage?.large||'',year:String(year||''),country:'Japan',genre:['Anime'],age:'Not provided',rating:Number(a.averageRating)||null,kind:'Anime',summary:clean(a.synopsis||a.description),url:'https://kitsu.io/anime/'+encodeURIComponent(a.slug||row.id),members:Number(a.userCount)||0,startDate:date};
+   return {title:a.titles?.en||a.titles?.en_jp||a.canonicalTitle||'',poster:a.posterImage?.large||a.posterImage?.medium||a.coverImage?.large||'',year:String(year||''),country:'Japan',genre:(row.relationships?.genres?.data||[]).map(g=>genreMap.get(String(g.id))).filter(Boolean),age:a.ageRating||'Not provided',rating:Number.isFinite(Number(a.averageRating))?Number(a.averageRating)/10:null,kind:'Anime',summary:clean(a.synopsis||a.description),url:'https://kitsu.io/anime/'+encodeURIComponent(a.slug||row.id),members:Number(a.userCount)||0,startDate:date};
   }).filter(x=>x.title&&x.year==='2026'&&safe(x.poster));
   anime=mapped.slice().sort((a,b)=>String(b.startDate).localeCompare(String(a.startDate)));
   hidden=mapped.filter(x=>x.members>0&&x.members<=250000&&Number(x.rating)>=6.8)
