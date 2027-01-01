@@ -1,7 +1,8 @@
 const { test, expect } = require('@playwright/test');
 
+test.setTimeout(90000);
+
 test('Home anime, latest updates and hidden gems resolve without stale fallback titles', async ({ page }) => {
-  test.setTimeout(90000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
