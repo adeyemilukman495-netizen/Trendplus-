@@ -29,7 +29,7 @@ function wikiItem(page,kind){
  return {title:page.title,poster:page.thumbnail?.source||'',year,country:kind==='Nollywood'?'Nigeria':kind==='Bollywood'?'India':'',genre:[],age:'Not provided',rating:null,kind,summary:extract.slice(0,220),url:'https://en.wikipedia.org/?curid='+page.pageid};
 }
 function card(x){
- const poster=safe(x.poster),meta=[x.year,x.country,x.genre.slice(0,2).join(' · ')].filter(Boolean).join(' • '),rating=Number(x.rating);
+ const poster=safe(x.poster),meta=[x.releaseDate,x.year,x.country,x.genre.slice(0,2).join(' · ')].filter(Boolean).join(' • '),rating=Number(x.rating);
  const image=poster?'<img loading="lazy" decoding="async" src="'+esc(poster)+'" alt="Poster or artwork for '+esc(x.title)+'" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'dc-no-poster\',textContent:\'Artwork unavailable\'}))">':'<div class="dc-no-poster">Artwork unavailable</div>';
  const href=safe(x.url)||'https://www.google.com/search?q='+encodeURIComponent(x.title+' trailer and details');
  return '<article class="dc-poster-card" data-title="'+esc(x.title)+'"><a class="dc-poster-link" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="Explore '+esc(x.title)+'">'+image+(Number.isFinite(rating)&&rating>0?'<span class="dc-rating">★ '+rating.toFixed(1)+'</span>':'')+'</a><div class="dc-poster-info"><h4>'+esc(x.title)+'</h4><p>'+esc(meta||x.kind)+'</p><small>'+(x.age!=='Not provided'?'Age: '+esc(x.age):'Age rating not provided by source')+'</small></div></article>';
@@ -72,7 +72,7 @@ async function pool(items,worker,limit=2){
 }
 async function loadAnime(){
  try{
-  const top=await get('https://api.jikan.moe/v4/top/anime?filter=bypopularity&limit=24');
+  const top=await get('https://api.jikan.moe/v4/seasons/now?limit=24');
   const anime=(top.data||[]).map(a=>animeItem(a,'Anime'));
   state.items.push(...anime);
   const hidden=anime.filter(x=>x.members<350000&&Number(x.rating)>=7.5).slice(0,12).map(x=>({...x,kind:'Hidden Gems'}));
@@ -80,7 +80,7 @@ async function loadAnime(){
  }catch(_){state.errors['dc-anime']='Anime catalogue could not load. Refresh to retry.';state.errors['dc-hidden-gems']='Hidden gems could not load. Refresh to retry.'}
  try{
   await sleep(1100);
-  const movies=await get('https://api.jikan.moe/v4/top/anime?type=movie&limit=18');
+  const movies=await get('https://api.jikan.moe/v4/anime?type=movie&order_by=start_date&sort=desc&limit=24');
   state.items.push(...(movies.data||[]).filter(x=>x.type==='Movie').map(x=>animeItem(x,'Anime Movies')));
  }catch(_){state.errors['dc-anime-movies']='Anime film catalogue could not load. Refresh to retry.'}
  try{
@@ -110,14 +110,21 @@ async function wikiSearch(title,kind,id){
  const pages=Object.values(data.query?.pages||{});
  const target=norm(title);
  const exact=pages.find(page=>norm(page.title)===target||norm(page.title).startsWith(target)&&target.length>8);
- if(!exact||!exact.thumbnail?.source)return null;
+ if(!exact)return null;
  return wikiItem(exact,kind);
 }
-async function loadWikiCollection(kind,titles,country,id){
+async function loadWikiCollection(kind,titles,id){
  const found=[];
- await pool(titles,async title=>{try{const item=await wikiSearch(title,kind,id);if(item&&!found.some(x=>norm(x.title)===norm(item.title)))found.push({...item,country})}catch(_){}},3);
+ await pool(titles,async details=>{
+  try{
+   const item=await wikiSearch(details.title,kind,id);
+   const record=item||{title:details.title,poster:'',age:'Not provided',rating:null,summary:'',url:''};
+   if(!found.some(x=>norm(x.title)===norm(details.title)))found.push({...record,title:details.title,year:String(details.year),releaseDate:details.date,country:details.country||'',genre:details.genre||[],kind});
+  }catch(_){}
+ },3);
+ found.sort((a,b)=>String(b.releaseDate).localeCompare(String(a.releaseDate)));
  state.items.push(...found);
- if(!found.length)state.errors[id]=kind+' posters could not be verified from the public catalogue right now.';
+ if(!found.length)state.errors[id]=kind+' latest-film posters could not be verified from the public catalogue right now.';
 }
 function init(){
  const toggle=$('dc-filter-toggle'),panel=$('dc-filter-panel');
@@ -129,9 +136,41 @@ function init(){
   loadTV('C-Drama',['The Double','The Legend of Shen Li','Blossoms in Adversity','Are You the One','Love Between Fairy and Devil','Hidden Love','The Untamed'],'China','dc-cdrama'),
   loadTV('K-Drama',['When Life Gives You Tangerines','Weak Hero','Moving','Lovely Runner','Queen of Tears','A Shop for Killers','Squid Game','The Glory'],'South Korea','dc-kdrama'),
   loadTV('J-Drama',['First Love','Alice in Borderland','House of Ninjas','The Makanai','Midnight Diner'],'Japan','dc-jdrama'),
-  loadWikiCollection('Movies',['Dune: Part Two','Oppenheimer','Barbie (film)','Parasite (2019 film)','The Batman (film)','Everything Everywhere All at Once','Godzilla Minus One','The Wild Robot'],'','dc-movies'),
-  loadWikiCollection('Nollywood',['The Black Book (2023 film)','A Sunday Affair','King of Boys','Anikulapo','A Naija Christmas','The Wedding Party','Lionheart (2018 film)','The Milkmaid (2019 film)'],'Nigeria','dc-nollywood'),
-  loadWikiCollection('Bollywood',['12th Fail','Laapataa Ladies','Jawan (film)','Pathaan','RRR','Dangal (film)','3 Idiots','Gangubai Kathiawadi'],'India','dc-bollywood')
+  loadWikiCollection('Movies',[
+   {title:'Godzilla Minus Zero',date:'2026-11-03',year:2026,country:'Japan',genre:['Science Fiction']},
+   {title:'The Cat in the Hat',date:'2026-10-31',year:2026,country:'United States',genre:['Animation']},
+   {title:'Wildwood',date:'2026-10-22',year:2026,country:'United States',genre:['Animation']},
+   {title:'Clayface',date:'2026-10-19',year:2026,country:'United States',genre:['Drama']},
+   {title:'You Can See Everything',date:'2026-10-16',year:2026,country:'United States',genre:['Documentary']},
+   {title:'La Bola Negra',date:'2026-09-25',year:2026,country:'Spain',genre:['Drama']},
+   {title:'The Odyssey',date:'2026-07-15',year:2026,country:'United States',genre:['Adventure']},
+   {title:'The Invite',date:'2026-06-25',year:2026,country:'United States',genre:['Comedy']},
+   {title:'Toy Story 5',date:'2026-06-17',year:2026,country:'United States',genre:['Animation']},
+   {title:'Backrooms',date:'2026-05-27',year:2026,country:'United States',genre:['Horror']},
+   {title:'Obsession',date:'2026-05-13',year:2026,country:'United States',genre:['Horror']},
+   {title:'Project Hail Mary',date:'2026-03-15',year:2026,country:'United States',genre:['Science Fiction']},
+   {title:'Fatherland',date:'2026-06-19',year:2026,country:'Poland',genre:['Drama']}
+  ],'dc-movies'),
+  loadWikiCollection('Nollywood',[
+   {title:'The Four: No One Fights Alone',date:'2026-12-11',year:2026,country:'Nigeria',genre:['Drama']},
+   {title:"The Secret Lives of Baba Segi's Wives",date:'2026-12-04',year:2026,country:'Nigeria',genre:['Drama']},
+   {title:'Bestie',date:'2026-12-16',year:2026,country:'Nigeria',genre:['Drama']},
+   {title:'Black Market',date:'2026-10-02',year:2026,country:'Nigeria',genre:['Thriller']},
+   {title:'Call of My Life',date:'2026-05-01',year:2026,country:'Nigeria',genre:['Romance','Comedy']},
+   {title:'Agbara Nla: The Return',date:'2026-10-01',year:2026,country:'Nigeria',genre:['Drama']},
+   {title:'Love and New Notes',date:'2026-02-01',year:2026,country:'Nigeria',genre:['Romance']},
+   {title:'The Return of Arinzo',date:'2026-04-03',year:2026,country:'Nigeria',genre:['Drama']}
+  ],'dc-nollywood'),
+  loadWikiCollection('Bollywood',[
+   {title:'King',date:'2026-12-24',year:2026,country:'India',genre:['Action']},
+   {title:'Chor Nikal Ke Bhaga 2',date:'2026-12-17',year:2026,country:'India',genre:['Thriller']},
+   {title:'Ramayana: Part 1',date:'2026-11-05',year:2026,country:'India',genre:['Fantasy']},
+   {title:'Drishyam: The Conclusion',date:'2026-10-02',year:2026,country:'India',genre:['Thriller']},
+   {title:'Mirzapur: The Movie',date:'2026-09-04',year:2026,country:'India',genre:['Crime']},
+   {title:'Toxic',date:'2026-08-26',year:2026,country:'India',genre:['Action']},
+   {title:'Awarapan 2',date:'2026-08-14',year:2026,country:'India',genre:['Action','Drama']},
+   {title:'Mardaani 3',date:'2026-01-30',year:2026,country:'India',genre:['Crime','Thriller']}
+  ],'dc-bollywood')
  ];
  Promise.allSettled(jobs).then(()=>{
   for(const [id,kind] of [['dc-anime','Anime'],['dc-anime-movies','Anime Movies'],['dc-movies','Movies'],['dc-cdrama','C-Drama'],['dc-kdrama','K-Drama'],['dc-jdrama','J-Drama'],['dc-hidden-gems','Hidden Gems'],['dc-nollywood','Nollywood'],['dc-bollywood','Bollywood']]){
