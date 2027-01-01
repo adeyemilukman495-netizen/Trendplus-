@@ -51,6 +51,7 @@ test('Discover loads separate poster collections and recovers from broken poster
     return route.fulfill({ json: show ? [{ show }] : [] });
   });
   await page.route('https://img.test/**', route => route.abort());
+  await page.route('https://en.wikipedia.org/api/rest_v1/page/summary/*', route => route.fulfill({ json: { type: 'standard', extract: 'No test poster available.' } }));
 
   await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#dc-anime .dc-poster-card')).toHaveCount(1, { timeout: 15000 });
@@ -81,6 +82,7 @@ test('Discover filters apply across rails and Clear all restores every collectio
     } : null;
     return route.fulfill({ json: show ? [{ show }] : [] });
   });
+  await page.route('https://en.wikipedia.org/api/rest_v1/page/summary/*', route => route.fulfill({ json: { type: 'standard', extract: 'No test poster available.' } }));
 
   await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#dc-anime .dc-poster-card')).toHaveCount(1, { timeout: 15000 });
