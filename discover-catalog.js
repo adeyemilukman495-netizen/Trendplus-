@@ -6,7 +6,7 @@ const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim()
 const norm=s=>String(s||'').normalize('NFKD').replace(/[^a-z0-9]/gi,'').toLowerCase();
 const ids=['dc-anime','dc-anime-movies','dc-movies','dc-cdrama','dc-kdrama','dc-jdrama','dc-hidden-gems','dc-nollywood','dc-bollywood'];
 const groups={'Anime':'dc-anime','Anime Movies':'dc-anime-movies','Movies':'dc-movies','C-Drama':'dc-cdrama','K-Drama':'dc-kdrama','J-Drama':'dc-jdrama','Hidden Gems':'dc-hidden-gems','Nollywood':'dc-nollywood','Bollywood':'dc-bollywood'};
-const state={items:[],filters:{year:'',country:'',genre:'',age:'',kind:''},status:{},errors:{}};
+const state={items:[],filters:{year:'',country:'',genre:'',age:'',kind:''},status:{},errors:{}};\nids.forEach(id=>state.status[id]='loading');
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function get(url){
  let last;
