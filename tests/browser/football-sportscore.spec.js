@@ -125,6 +125,7 @@ async function mockSportScore(page, options = {}) {
 test('SportScore live fixtures map into TrendPulse cards and keep string match IDs', async ({ page }) => {
   const requests = await mockSportScore(page);
   await page.goto('/football.html', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('tab', { name: 'Live', exact: true }).click();
 
   await expect(page.locator('#status')).toContainText('Updated just now');
   await expect(page.locator('.fixture')).toHaveCount(1);
