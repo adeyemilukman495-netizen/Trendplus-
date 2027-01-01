@@ -45,6 +45,19 @@ test('Home anime, latest updates and hidden gems render recent poster-backed tit
     });
   });
 
+  await page.route('https://cdn.example.test/**', route => route.fulfill({
+    status: 200, contentType: 'image/png',
+    body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/m7sAAAAASUVORK5CYII=', 'base64')
+  }));
+  await page.route('https://en.wikipedia.org/api/rest_v1/page/summary/**', route => {
+    const article = decodeURIComponent(new URL(route.request().url()).pathname.split('/').pop());
+    return route.fulfill({ json: {
+      extract: 'A 2026 feature film.',
+      thumbnail: { source: 'https://cdn.example.test/poster-' + article + '.jpg' },
+      content_urls: { desktop: { page: 'https://en.wikipedia.org/wiki/' + article } }
+    }});
+  });
+
   await page.route('https://api.tvmaze.com/search/shows**', route =>
     route.fulfill({ status: 200, contentType: 'application/json', body: '[]' })
   );
@@ -72,6 +85,11 @@ test('Home anime, latest updates and hidden gems render recent poster-backed tit
     await expect(rail).not.toContainText(/Loading (anime|discoveries)|Searching for hidden gems/i);
     await expect(rail.locator('.tp-ent-card')).toHaveCount(4);
     await expect(rail.locator('img')).toHaveCount(4);
+  }
+
+  await expect(page.locator('#tp-ent-movies .tp-ent-card')).toHaveCount(13, { timeout: 30000 });
+  for (const meta of await page.locator('#tp-ent-movies .tp-ent-card-meta').allInnerTexts()) {
+    expect(meta).toContain('2026');
   }
 
   const forbiddenOldTitles = ['Oppenheimer', 'Barbie', 'Avengers: Endgame', 'The Batman'];
