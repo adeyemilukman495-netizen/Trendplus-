@@ -60,7 +60,7 @@ function installCatalogueMocks(page, { animeFailure=false, wrongShows=false } = 
     }
     return route.fulfill({ json: { data: [{
       ...anime, mal_id: 103, title: 'Hidden Gem Anime', title_english: 'Hidden Gem Anime',
-      members: 25000, score: 8.4, year: 2022,
+      members: 25000, score: 8.4, year: 2026,
       images: { jpg: { large_image_url: 'https://img.test/hidden.jpg' } }
     }] } });
   });
