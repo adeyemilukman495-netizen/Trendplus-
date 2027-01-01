@@ -77,7 +77,7 @@ function installCatalogueMocks(page, { animeFailure=false, wrongShows=false } = 
     if (!allowed.includes(title)) return route.fulfill({ json: { query: { pages: {} } } });
     const id = allowed.indexOf(title)+301;
     return route.fulfill({ json: { query: { pages: {
-      [id]: { pageid: id, title, extract: title+' is a 2024 feature film.', thumbnail: { source: 'https://img.test/wiki-'+id+'.jpg' } }
+      [id]: { pageid: id, title, extract: title+' is a 2026 feature film.', thumbnail: { source: 'https://img.test/wiki-'+id+'.jpg' } }
     } } } });
   });
 }
