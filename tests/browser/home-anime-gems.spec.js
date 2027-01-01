@@ -17,18 +17,32 @@ test('Home anime, latest updates and hidden gems render recent poster-backed tit
     url: 'https://myanimelist.net/anime/' + id
   });
 
-  await page.route('https://api.jikan.moe/v4/**', async route => {
-    const upcoming = route.request().url().includes('/seasons/upcoming');
-    const data = upcoming
-      ? [
-          makeAnime(91001, 'New Season Discovery A', 2027, 42000, 8.4),
-          makeAnime(91002, 'New Season Discovery B', 2027, 68000, 8.1)
-        ]
-      : [
-          makeAnime(91003, 'Current Season Discovery A', 2026, 55000, 8.5),
-          makeAnime(91004, 'Current Season Discovery B', 2026, 92000, 8.2)
-        ];
-    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ data }) });
+  await page.route('https://kitsu.io/api/edge/anime**', async route => {
+    const titles = [
+      ['91001', 'Fresh Season Discovery A', '2026-11-01', '84.0', 42000],
+      ['91002', 'Fresh Season Discovery B', '2026-10-12', '81.0', 68000],
+      ['91003', 'Fresh Season Discovery C', '2026-09-20', '85.0', 55000],
+      ['91004', 'Fresh Season Discovery D', '2026-08-15', '82.0', 92000]
+    ];
+    const data = titles.map(([id, title, startDate, averageRating, userCount]) => ({
+      id,
+      type: 'anime',
+      attributes: {
+        titles: { en: title },
+        canonicalTitle: title,
+        slug: title.toLowerCase().replace(/ /g, '-'),
+        posterImage: { large: 'https://cdn.example.test/anime-' + id + '.jpg' },
+        averageRating,
+        userCount,
+        startDate,
+        synopsis: 'A recent anime release for Home feed testing.'
+      }
+    }));
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/vnd.api+json',
+      body: JSON.stringify({ data })
+    });
   });
 
   await page.route('https://api.tvmaze.com/search/shows**', route =>
