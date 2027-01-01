@@ -12,7 +12,7 @@ const page=file.replace(/\.html?$/,'');
 const active={
  'index':'home','':'home','discover':'discover','shorts':'shorts','community':'community',
  'messages':'community','members':'community','football':'football','earn':'profile','points':'profile','challenge':'profile','leaderboard':'profile',
- 'profile':'profile','watchlist':'profile','reviews':'profile',
+ 'profile':'profile','watchlist':'profile','reviews':'profile','watch':'discover',
  'trending':'discover','rising':'discover','battles':'discover','history':'discover','catalog':'discover',
  'movies':'discover','tv-series':'discover','anime':'discover','k-drama':'discover','c-drama':'discover','j-drama':'discover',
  'nollywood':'discover','bollywood':'discover','animation':'discover','gaming':'discover','music':'discover',
@@ -64,7 +64,7 @@ function addMore(nav,asList){
  const summary=document.createElement('summary');summary.textContent='More';more.append(summary);
  const menu=document.createElement('div');menu.className='nav-menu';
  const extras=[
-  ['./trending.html','Trending'],['./rising.html','Rising'],['./battles.html','Battles'],
+  ['./watch.html','Watch'],['./trending.html','Trending'],['./rising.html','Rising'],['./battles.html','Battles'],
   ['./challenge.html','Daily Duel'],['./history.html','Trend History'],['./catalog.html','Explore catalogue'],
   ['./watchlist.html','Watchlist'],['./reviews.html','Reviews'],['./messages.html','Messages'],
   ['./members.html','Members'],['./football.html','Football'],['./profile.html','Profile']

@@ -1,0 +1,14 @@
+(()=>{'use strict';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const form=$('#watch-form'),input=$('#watch-query'),region=$('#watch-region'),status=$('#watch-status'),suggestions=$('#watch-suggestions');
+const regions=['ng','gh','za','gb','us','ca'];let kind='all';
+try{const saved=localStorage.getItem('tp-watch-region');if(regions.includes(saved))region.value=saved}catch(_){}
+function searchUrl(title){return 'https://www.justwatch.com/'+region.value+'/search?q='+encodeURIComponent(title.trim())}
+function openSearch(title){const clean=String(title||'').trim();if(!clean)return;status.textContent='Opening authorised viewing options for “'+clean+'” in '+region.options[region.selectedIndex].text+'. Confirm availability and terms with the provider.';window.open(searchUrl(clean),'_blank','noopener,noreferrer')}
+form.addEventListener('submit',e=>{e.preventDefault();const title=input.value.trim();if(title.length<2){status.textContent='Enter at least two characters to search.';input.focus();return}openSearch(title)});
+region.addEventListener('change',()=>{try{localStorage.setItem('tp-watch-region',region.value)}catch(_){};status.textContent='Viewing country set to '+region.options[region.selectedIndex].text+'. Search a title to check its options.';render()});
+document.querySelectorAll('[data-kind]').forEach(btn=>btn.addEventListener('click',()=>{kind=btn.dataset.kind;document.querySelectorAll('[data-kind]').forEach(x=>{const active=x===btn;x.classList.toggle('is-active',active);x.setAttribute('aria-pressed',String(active))});render()}));
+function category(t){const c=String(t.category||'').toLowerCase();if(c==='anime')return'anime';if(['k-drama','c-drama','j-drama','tv-series'].includes(c))return'series';return'movie'}
+function render(){const all=Array.isArray(window.TP_TOPICS)?window.TP_TOPICS:[];const seen=new Set();const list=all.filter(t=>t&&t.title&&!seen.has(t.title.toLowerCase())&&seen.add(t.title.toLowerCase())).filter(t=>kind==='all'||category(t)===kind).slice(0,16);if(!list.length){suggestions.innerHTML='<p class="watch-empty">No catalogue suggestions are available right now. Use the search box above to look up any title.</p>';return}suggestions.innerHTML=list.map(t=>'<article class="watch-suggestion"><div><small>'+esc(String(t.category||'Entertainment').replace(/-/g,' '))+'</small><h3>'+esc(t.title)+'</h3><p>Check viewing options in '+esc(region.options[region.selectedIndex].text)+'.</p></div><button type="button" data-watch-title="'+esc(t.title)+'">Find where to watch ↗</button></article>').join('');suggestions.querySelectorAll('[data-watch-title]').forEach(btn=>btn.addEventListener('click',()=>openSearch(btn.dataset.watchTitle)))}
+render();
+})();
