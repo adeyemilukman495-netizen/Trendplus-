@@ -21,7 +21,7 @@ const anime = {
 };
 const animeMovie = {
   ...anime, mal_id: 102, title: 'Sample Anime Film', title_english: 'Sample Anime Film',
-  type: 'Movie', year: 2024, members: 900000, score: 9.0, rating: 'R - 17+',
+  type: 'Movie', year: 2026, members: 900000, score: 9.0, rating: 'R - 17+',
   images: { jpg: { large_image_url: 'https://img.test/anime-film.jpg' } }
 };
 const show = (id, name, country, year, genre='Drama') => ({
@@ -214,4 +214,21 @@ test('curated film rails keep their titles visible when the metadata provider fa
   await expect(page.locator('#dc-nollywood .dc-poster-card')).toHaveCount(0, { timeout: 20000 });
   await expect(page.locator('#dc-bollywood .dc-poster-card')).toHaveCount(0, { timeout: 20000 });
   await expect(page.locator('#dc-movies')).toContainText('no titles with verified poster artwork');
+});
+
+
+test('anime rails recover from Kitsu failure and anime films load independently', async ({ page }) => {
+  installCatalogueMocks(page);
+  await page.route('https://kitsu.io/api/edge/anime**', route => route.fulfill({ status: 503, json: { error: 'unavailable' } }));
+  await page.route('https://api.jikan.moe/v4/anime?*', route => {
+    const url = new URL(route.request().url());
+    if (url.searchParams.get('type') === 'movie') return route.fulfill({ json: { data: [animeMovie] } });
+    return route.fulfill({ json: { data: [{ ...anime, mal_id: 9901, title: '2027 Fallback Anime', title_english: '2027 Fallback Anime', year: 2027, aired: { from: '2027-01-01' } }] } });
+  });
+  await page.route('https://api.jikan.moe/v4/seasons/**', route => route.fulfill({ json: { data: [] } }));
+  await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#dc-anime .dc-poster-card').filter({ hasText: '2027 Fallback Anime' })).toBeVisible({ timeout: 25000 });
+  await expect(page.locator('#dc-anime-movies .dc-poster-card').filter({ hasText: 'Sample Anime Film' })).toBeVisible({ timeout: 12000 });
+  await expect(page.locator('#dc-anime')).not.toContainText('Loading this collection');
+  await expect(page.locator('#dc-anime-movies')).not.toContainText('Loading this collection');
 });
