@@ -56,7 +56,10 @@ function filterRoomRows(){
  roomList.querySelectorAll('.wa-room').forEach(row=>{
   const matchesText=!q||row.dataset.roomName.includes(q)||row.dataset.roomCategory.includes(q);
   const matchesFilter=activeRoomFilter==='all'||(activeRoomFilter==='joined'?row.dataset.member==='true':row.dataset.roomCategory===activeRoomFilter);
-  row.hidden=!(matchesText&&matchesFilter);
+  const visible=matchesText&&matchesFilter;
+  row.hidden=!visible;
+  if(visible)row.style.removeProperty('display');
+  else row.style.setProperty('display','none','important');
  });
 }
 function renderRoomFilters(rooms){
