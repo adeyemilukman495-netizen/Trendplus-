@@ -34,3 +34,28 @@
 .dc-data-note{margin:0;color:#8490aa;font-size:.72rem;line-height:1.5}
 @media(max-width:760px){.dc-catalog-top{align-items:flex-start;flex-direction:column}.dc-filter-toggle{align-self:flex-start}.dc-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-poster-card{flex-basis:clamp(136px,39vw,166px)}.dc-collection-head{align-items:flex-start}.dc-collection-head>a{font-size:.72rem}}
 @media(max-width:380px){.dc-filter-grid{grid-template-columns:1fr}.dc-poster-card{flex-basis:142px}}
+
+/* Discover filter usability pass: clearer controls, instant-filter feedback and mobile spacing */
+.dc-filter-grid label{font-size:.82rem;line-height:1.3}
+.dc-filter-grid select{min-height:48px;font-size:.88rem;cursor:pointer}
+.dc-filter-grid select:focus-visible,.dc-filter-actions button:focus-visible,.dc-filter-toggle:focus-visible,.dc-active-chip button:focus-visible{outline:2px solid #9b8cff;outline-offset:3px}
+.dc-filter-actions{padding-top:4px}
+.dc-filter-actions #dc-filter-status{flex:1 1 100%;min-height:20px;line-height:1.45}
+.dc-active-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dc-active-filters[hidden]{display:none!important}
+.dc-active-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid rgba(167,139,250,.35);border-radius:999px;background:rgba(139,92,246,.13);color:#e9e4ff;font-size:.76rem;font-weight:750}
+.dc-active-chip button{display:grid;place-items:center;width:20px;height:20px;padding:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:1rem;line-height:1}
+.dc-empty{display:block;min-width:0;max-width:100%;line-height:1.5}
+.dc-poster-card{flex-basis:clamp(150px,17vw,194px)}
+@media(max-width:760px){
+ .dc-filter-panel{padding:14px;border-radius:16px}
+ .dc-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .dc-filter-grid label{font-size:.76rem}
+ .dc-filter-grid select{min-height:46px;font-size:.84rem}
+ .dc-filter-actions{display:grid;grid-template-columns:1fr 1fr}
+ .dc-filter-actions button{min-height:44px}
+ .dc-filter-actions #dc-filter-status{grid-column:1/-1}
+ .dc-active-filters{margin-top:10px}
+ .dc-poster-card{flex-basis:clamp(148px,42vw,174px)}
+}
+@media(max-width:360px){.dc-filter-grid{grid-template-columns:1fr}.dc-filter-actions{grid-template-columns:1fr}}
