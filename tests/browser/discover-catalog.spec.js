@@ -94,11 +94,12 @@ test('year, country, genre, age rating and category filters are populated from l
 
   await page.locator('#dc-filter-toggle').click();
   await expect(page.locator('#dc-filter-panel')).toBeVisible();
-  await expect(page.locator('#dc-year option')).toContainText(['2026', '2025', '2024', '2022']);
-  await expect(page.locator('#dc-country option')).toContainText(['Japan', 'China', 'South Korea', 'Nigeria', 'India']);
-  await expect(page.locator('#dc-genre option')).toContainText(['Action', 'Drama', 'Mystery']);
-  await expect(page.locator('#dc-age option')).toContainText(['PG-13', 'R', 'Not provided']);
-  await expect(page.locator('#dc-kind option')).toContainText(['Anime', 'Anime Movies', 'Movies', 'C-Drama', 'K-Drama', 'J-Drama', 'Hidden Gems', 'Nollywood', 'Bollywood']);
+  const options = async id => page.locator('#'+id+' option').allTextContents();
+  expect(await options('dc-year')).toEqual(expect.arrayContaining(['2026', '2025', '2024', '2022']));
+  expect(await options('dc-country')).toEqual(expect.arrayContaining(['Japan', 'China', 'South Korea', 'Nigeria', 'India']));
+  expect(await options('dc-genre')).toEqual(expect.arrayContaining(['Action', 'Drama', 'Mystery']));
+  expect(await options('dc-age')).toEqual(expect.arrayContaining(['PG-13', 'R', 'Not provided']));
+  expect(await options('dc-kind')).toEqual(expect.arrayContaining(['Anime', 'Anime Movies', 'Movies', 'C-Drama', 'K-Drama', 'J-Drama', 'Hidden Gems', 'Nollywood', 'Bollywood']));
 
   await page.locator('#dc-year').selectOption('2026');
   await page.locator('#dc-country').selectOption('Japan');
