@@ -38,7 +38,7 @@ function wikiItem(page,kind){
 }
 function card(x){
  const poster=safe(x.poster),meta=[x.releaseDate,x.year,x.country,(x.genre||[]).slice(0,2).join(' · ')].filter(Boolean).join(' • '),rating=Number(x.rating);
- const image=poster?'<img loading="lazy" decoding="async" src="'+esc(poster)+'" alt="Poster or artwork for '+esc(x.title)+'" onerror="const rail=this.closest(\'.dc-poster-rail\');this.closest(\'.dc-poster-card\')?.remove();if(rail&&!rail.querySelector(\'.dc-poster-card\'))rail.innerHTML=\'<p class=&quot;dc-empty&quot;>No verified poster artwork is available in this collection right now.</p>\'">':'<div class="dc-no-poster">Artwork unavailable</div>';
+ const image=poster?'<img loading="lazy" decoding="async" src="'+esc(poster)+'" alt="Poster or artwork for '+esc(x.title)+'" onerror="const rail=this.closest(\'.dc-poster-rail\');this.closest(\'.dc-poster-card\')?.remove();if(rail&&!rail.querySelector(\'.dc-poster-card\'))rail.innerHTML=\'<p class=&quot;dc-empty&quot;>No verified poster artwork is available in this collection right now.</p>\'">' :'';
  const href=safe(x.url)||'https://www.google.com/search?q='+encodeURIComponent(x.title+' trailer and details');
  return '<article class="dc-poster-card" data-title="'+esc(x.title)+'"><a class="dc-poster-link" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="Explore '+esc(x.title)+'">'+image+(Number.isFinite(rating)&&rating>0?'<span class="dc-rating">★ '+rating.toFixed(1)+'</span>':'')+'</a><div class="dc-poster-info"><h4>'+esc(x.title)+'</h4><p>'+esc(meta||x.kind)+'</p><small>'+(x.age!=='Not provided'?'Age: '+esc(x.age):'Age rating not provided by source')+'</small></div></article>';
 }
