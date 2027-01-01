@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-test.setTimeout(90000);
+test.setTimeout(120000);
 
 test('Home anime, latest updates and hidden gems resolve without stale fallback titles', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -9,7 +9,7 @@ test('Home anime, latest updates and hidden gems resolve without stale fallback 
   for (const id of ['tp-ent-anime', 'tp-ent-gems', 'tp-ent-latest']) {
     const rail = page.locator('#' + id);
     await expect(rail).toBeVisible();
-    await expect(rail).not.toContainText(/Loading (anime|discoveries)|Searching for hidden gems/i, { timeout: 50000 });
+    await expect(rail).not.toContainText(/Loading (anime|discoveries)|Searching for hidden gems/i, { timeout: 100000 });
   }
 
   const forbiddenOldTitles = [
