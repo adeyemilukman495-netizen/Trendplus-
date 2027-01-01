@@ -57,3 +57,15 @@
   .tp-film-card { grid-template-columns: 76px minmax(0, 1fr); gap: .6rem; padding: .65rem; }
   .tp-film-poster { width: 76px; height: 114px; }
 }
+
+/* Country-aware legal viewing actions */
+.tp-film-provider-panel{margin:.7rem 0 .35rem;padding:.7rem;border:1px solid rgba(139,92,246,.28);border-radius:12px;background:linear-gradient(135deg,rgba(139,92,246,.10),rgba(6,182,212,.06));}
+.tp-film-provider-heading{margin:0 0 .5rem;color:#f7f7ff;font-size:.76rem;font-weight:850;letter-spacing:.02em}
+.tp-film-provider-actions{display:flex;flex-wrap:wrap;gap:.45rem}
+.tp-film-provider-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:.48rem .62rem;border-radius:9px;text-decoration:none;font-size:.7rem;font-weight:800;line-height:1.25}
+.tp-film-provider-actions .tp-film-watch{margin:0;background:#8b5cf6;color:#fff!important;border:1px solid #8b5cf6}
+.tp-film-youtube{background:rgba(255,55,75,.13);color:#ff8492!important;border:1px solid rgba(255,80,100,.36)}
+.tp-film-trailer{background:rgba(6,182,212,.1);color:#67e8f9!important;border:1px solid rgba(6,182,212,.3)}
+.tp-film-provider-panel small{display:block;margin-top:.55rem;color:#aeb7ce;font-size:.66rem;line-height:1.45}
+.tp-film-region-row select{min-width:190px}
+@media(max-width:480px){.tp-film-provider-actions{display:grid;grid-template-columns:1fr}.tp-film-provider-actions a{width:100%;min-height:39px}}
