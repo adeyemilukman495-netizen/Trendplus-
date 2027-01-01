@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-const CACHE='tp-media-details-v2',TTL=3*864e5;
+const CACHE='tp-media-details-v3',TTL=3*864e5;
 const CATEGORIES=new Set(['movies','hollywood','international-movies','bollywood','nollywood','animation','anime','k-drama','c-drama','j-drama','tv-series']);
 const REGIONS=[['ng','Nigeria'],['us','United States'],['gb','United Kingdom'],['ca','Canada']];
 let cache={};
@@ -20,7 +20,20 @@ async function details(t){
   const c=new AbortController(),timer=setTimeout(()=>c.abort(),8000);let r;
   try{r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t.article.replace(/_/g,' ')),{headers:{Accept:'application/json'},signal:c.signal})}finally{clearTimeout(timer)}
   if(!r.ok)throw new Error('summary unavailable');const d=await r.json(),extract=clean(d.extract||'');
-  const item={image:safeHttps(d.thumbnail?.source||d.originalimage?.source),summary:extract||fallback.summary,year:summaryDate(extract),article:safeHttps(d.content_urls?.desktop?.page)||fallback.article};
+  let releaseDate='';
+  if(d.wikibase_item){
+   try{
+    const wr=await fetch('https://www.wikidata.org/wiki/Special:EntityData/'+encodeURIComponent(d.wikibase_item)+'.json',{headers:{Accept:'application/json'}});
+    if(wr.ok){
+     const entity=(await wr.json()).entities?.[d.wikibase_item];
+     const claim=entity?.claims?.P577?.find(x=>x.mainsnak?.datavalue?.value?.time);
+     const raw=claim?.mainsnak?.datavalue?.value?.time;
+     const match=raw&&raw.match(/^[+]?([0-9]{4})-([0-9]{2})-([0-9]{2})/);
+     if(match){const [_,y,m,day]=match;releaseDate=Number(m)===0?y:new Date(Date.UTC(Number(y),Number(m)-1,Number(day)||1)).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+    }
+   }catch(_){}
+  }
+  const item={image:safeHttps(d.thumbnail?.source||d.originalimage?.source),summary:extract||fallback.summary,year:summaryDate(extract),releaseDate,article:safeHttps(d.content_urls?.desktop?.page)||fallback.article};
   cache[t.article]=item;return item;
  }catch(_){return fallback}
 }
@@ -46,7 +59,7 @@ function card(t,d,compact){
  const trailer='https://www.youtube.com/results?search_query='+q+'+official+trailer';
  const file=authorised(t);
  const text=(d.summary||'Details are not available yet.').slice(0,compact?155:290);
- return '<article class="tp-film-card">'+(d.image?'<img class="tp-film-poster" loading="lazy" decoding="async" src="'+esc(d.image)+'" alt="Artwork for '+esc(t.title)+'">':'<div class="tp-film-poster tp-film-no-poster" aria-hidden="true">🎬<span>Poster unavailable</span></div>')+'<div class="tp-film-copy"><span class="tp-film-category">'+esc(t.category.replace(/-/g,' '))+'</span><h3>'+esc(t.title)+'</h3><p class="tp-film-release">'+esc(d.year?'Release year: '+d.year:'Release date not confirmed')+'</p><p class="tp-film-summary" data-tp-smarttext>'+esc(text)+(d.summary&&d.summary.length>(compact?155:290)?'…':'')+'</p><div class="tp-film-actions"><a href="'+esc(trailer)+'" target="_blank" rel="noopener noreferrer">Official trailer search ↗</a><a href="'+esc(d.article)+'" target="_blank" rel="noopener noreferrer">Title details ↗</a></div><a class="tp-film-watch" href="'+esc(watch)+'" target="_blank" rel="noopener noreferrer">Find legal viewing options · '+esc(country)+' ↗</a>'+downloadMarkup(file)+'</div></article>';
+ return '<article class="tp-film-card">'+(d.image?'<img class="tp-film-poster" loading="lazy" decoding="async" src="'+esc(d.image)+'" alt="Artwork for '+esc(t.title)+'">':'<div class="tp-film-poster tp-film-no-poster" aria-hidden="true">🎬<span>Poster unavailable</span></div>')+'<div class="tp-film-copy"><span class="tp-film-category">'+esc(t.category.replace(/-/g,' '))+'</span><h3>'+esc(t.title)+'</h3><p class="tp-film-release">'+esc(d.releaseDate?'Release date: '+d.releaseDate:(d.year?'Release year: '+d.year:'Release date not confirmed'))+'</p><p class="tp-film-summary" data-tp-smarttext>'+esc(text)+(d.summary&&d.summary.length>(compact?155:290)?'…':'')+'</p><div class="tp-film-actions"><a href="'+esc(trailer)+'" target="_blank" rel="noopener noreferrer">Official trailer ↗</a><a href="'+esc(d.article)+'" target="_blank" rel="noopener noreferrer">Title details ↗</a></div><a class="tp-film-watch" href="'+esc(watch)+'" target="_blank" rel="noopener noreferrer">Check authorised streaming · '+esc(country)+' ↗</a>'+downloadMarkup(file)+'</div></article>';
 }
 const renderTokens=new WeakMap();
 let lastHomeSignature='';
