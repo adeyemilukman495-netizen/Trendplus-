@@ -1,5 +1,13 @@
 const { test, expect } = require('@playwright/test');
 
+test.beforeEach(async ({ page }) => {
+  // The catalogue is public; isolate these tests from the separate Supabase sign-in gate.
+  await page.route('**/auth-gate.js*', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: "document.documentElement.classList.remove('tp-auth-checking');"
+  }));
+});
+
 const anime = {
   mal_id: 101, title: 'Sample Anime', title_english: 'Sample Anime',
   type: 'TV', year: 2026, score: 8.8, rating: 'PG-13 - Teens 13 or older',
