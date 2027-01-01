@@ -22,8 +22,8 @@
   status.textContent='Searching TrendPulse…';
   const wantsCreators=scope==='all'||scope==='creators',wantsShorts=scope==='all'||scope==='shorts',wantsTitles=scope==='all'||scope==='titles';
   const tasks=[];
-  if(wantsCreators)tasks.push((async()=>{if(!window.backend?.searchProfiles)throw Error('Creator search is unavailable.');return ['creators',await backend.searchProfiles(q)]})());
-  if(wantsShorts)tasks.push((async()=>{if(!window.backend?.getShorts)throw Error('Shorts search is unavailable.');let user=null;try{user=await backend.currentUser()}catch(e){}const rows=await backend.getShorts(user);const term=q.toLowerCase();return ['shorts',rows.filter(x=>[x.title,x.caption,x.category,x.profiles?.display_name,x.profiles?.username].some(v=>String(v||'').toLowerCase().includes(term))).slice(0,12)]})());
+  if(wantsCreators)tasks.push((async()=>{if(!window.TPBackend?.searchProfiles)throw Error('Creator search is unavailable.');return ['creators',await window.TPBackend.searchProfiles(q)]})());
+  if(wantsShorts)tasks.push((async()=>{if(!window.TPBackend?.getShorts)throw Error('Shorts search is unavailable.');let user=null;try{user=await window.TPBackend.currentUser()}catch(e){}const rows=await window.TPBackend.getShorts(user);const term=q.toLowerCase();return ['shorts',rows.filter(x=>[x.title,x.caption,x.category,x.profiles?.display_name,x.profiles?.username].some(v=>String(v||'').toLowerCase().includes(term))).slice(0,12)]})());
   const settled=await Promise.allSettled(tasks);
   if(mine!==requestNo)return;
   let count=0,errors=0;
