@@ -23,6 +23,15 @@ test('six-destination tile navigation is consistent and fits a 390px mobile view
     const links = nav.locator('a');
     await expect(links).toHaveCount(6);
     await expect(nav.locator('small')).toHaveText(tabs.map(tab => tab.label));
+    await expect(nav.locator('a[href*="earn"]')).toHaveCount(0);
+    const navColors = await nav.evaluate(element => ({
+      background: getComputedStyle(element).backgroundColor,
+      tile: getComputedStyle(element.querySelector('a')).backgroundColor,
+      label: getComputedStyle(element.querySelector('small')).color
+    }));
+    expect(navColors.background, path).toBe('rgb(5, 5, 5)');
+    expect(navColors.tile, path).toBe('rgb(17, 17, 17)');
+    expect(navColors.label, path).toBe('rgb(245, 245, 245)');
     for (let i = 0; i < tabs.length; i++) await expect(links.nth(i)).toHaveAttribute('href', tabs[i].href);
     const geometry = await nav.evaluate(element => {
       const rect = element.getBoundingClientRect();

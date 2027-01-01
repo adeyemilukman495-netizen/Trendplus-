@@ -38,9 +38,11 @@ test('legacy points URL forwards visitors to the complete Earn & Points page', a
 test('mobile navigation order is Home, Discover, Shorts, Community, Football, Profile', async ({ page }) => {
   await page.setContent('<header class="top"><div class="bar"><nav aria-label="Main"><ul><li><a href="./">Home</a></li></ul></nav></div></header>');
   await page.addScriptTag({ path: require.resolve('../../navigation.js') });
-  await expect(page.locator('.tp-bottom-nav a')).toHaveText([
-    '🏠Home','🔍Discover','▶️Shorts','👥Community','⚽Football','👤Profile'
+  await expect(page.locator('.tp-bottom-nav small')).toHaveText([
+    'Home','Discover','Shorts','Community','Football','Profile'
   ]);
+  await expect(page.locator('.tp-bottom-nav .tp-nav-icon svg')).toHaveCount(6);
+  await expect(page.locator('.tp-bottom-nav a[href="./earn.html"]')).toHaveCount(0);
   await expect(page.locator('header.top nav')).toContainText('Shorts');
 });
 

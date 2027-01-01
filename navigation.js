@@ -19,20 +19,20 @@ const active={
  'technology':'discover','sports':'discover','internet-culture':'discover'
 }[page]||'';
 const items=[
- ['home','🏠','Home','./'],
- ['discover','🔍','Discover','./discover.html'],
- ['shorts','▶️','Shorts','./shorts.html'],
- ['community','👥','Community','./community.html'],
- ['football','⚽','Football','./football.html'],
- ['profile','👤','Profile','./profile.html']
+ ['home','Home','./','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9a1.2 1.2 0 0 1-1.2 1.2h-5.1v-6.2H9.3V21H4.2A1.2 1.2 0 0 1 3 19.8z"/></svg>'],
+ ['discover','Discover','./discover.html','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg>'],
+ ['shorts','Shorts','./shorts.html','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8 19.5 11a1.2 1.2 0 0 1 0 2L7 20.2A1.2 1.2 0 0 1 5.2 19V5a1.2 1.2 0 0 1 1.8-1.2Z"/></svg>'],
+ ['community','Community','./community.html','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 20v-1.4a4 4 0 0 0-4-4h-5a4 4 0 0 0-4 4V20"/><circle cx="10" cy="7.5" r="3.5"/><path d="M20.5 20v-1.4a4 4 0 0 0-3-3.9M16 4.2a3.5 3.5 0 0 1 0 6.7"/></svg>'],
+ ['football','Football','./football.html','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="m12 7 3.2 2.3-1.2 3.8h-4L8.8 9.3zM12 7V3M8.8 9.3 5 8M14 13.1l3.6 2.2M10 13.1l-2.2 3.4M15.2 9.3 19 8M7.8 16.5l1 4M17.6 15.3l-1 4"/></svg>'],
+ ['profile','Profile','./profile.html','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg>']
 ];
 const nav=document.createElement('nav');
 nav.className='tp-bottom-nav';
 nav.setAttribute('aria-label','Primary navigation');
 nav.setAttribute('data-tp-global-nav','true');
-for(const [key,icon,label,href] of items){
+for(const [key,label,href,icon] of items){
  const a=document.createElement('a');a.href=href;a.dataset.section=key;
- const glyph=document.createElement('span');glyph.setAttribute('aria-hidden','true');glyph.textContent=icon;
+ const glyph=document.createElement('span');glyph.className='tp-nav-icon';glyph.setAttribute('aria-hidden','true');glyph.innerHTML=icon;
  const text=document.createElement('small');text.textContent=label;
  a.append(glyph,text);
  if(active===key){a.setAttribute('aria-current','page');a.setAttribute('aria-label',label+' (current page)');}
