@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=s=>{try{const u=new URL(s);return u.protocol==='https:'?u.href:''}catch(_){return ''}};
 const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\\s+/g,' ').trim();
-const state={items:[],filters:{year:'',country:'',genre:'',age:'',kind:''},failed:new Set()};
+const state={items:[],filters:{year:'',country:'',genre:'',age:'',kind:''},errors:{}};
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function get(url,attempt=0){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
@@ -49,7 +49,7 @@ function render(){
  Object.entries(groups).forEach(([kind,id])=>{
   const root=$(id);if(!root)return;
   const items=state.items.filter(x=>x.kind===kind&&matches(x));
-  root.innerHTML=items.length?items.map(card).join(''):'<p class="dc-empty">No verified titles match these filters in this collection. Clear a filter or try another category.</p>';
+  root.innerHTML=state.errors[id]?'<p class="dc-empty">'+esc(state.errors[id])+'</p>':(items.length?items.map(card).join(''):'<p class="dc-empty">No verified titles match these filters in this collection. Clear a filter or try another category.</p>');
  });
  const active=Object.values(state.filters).filter(Boolean).length;
  const count=$('dc-filter-count'),status=$('dc-filter-status');
@@ -57,11 +57,8 @@ function render(){
  if(status)status.textContent=active?state.items.filter(matches).length+' matching titles across all collections.':'Filters apply to every collection below.';
 }
 async function loadAnime(){
- const top=await get('https://api.jikan.moe/v4/top/anime?limit=18');
- state.items.push(...(top.data||[]).map(a=>animeItem(a,'Anime')));
- await sleep(1100);
- const movies=await get('https://api.jikan.moe/v4/top/anime?type=movie&limit=18');
- state.items.push(...(movies.data||[]).filter(a=>a.type==='Movie').map(a=>animeItem(a,'Anime Movies')));
+ try{const top=await get('https://api.jikan.moe/v4/top/anime?limit=18');state.items.push(...(top.data||[]).map(a=>animeItem(a,'Anime')))}catch(_){state.errors['dc-anime']='Anime catalogue could not load. Refresh to retry.'}
+ try{await sleep(1100);const movies=await get('https://api.jikan.moe/v4/top/anime?type=movie&limit=18');state.items.push(...(movies.data||[]).filter(a=>a.type==='Movie').map(a=>animeItem(a,'Anime Movies')))}catch(_){state.errors['dc-anime-movies']='Anime film catalogue could not load. Refresh to retry.'}
 }
 async function tvSearch(title,kind,expectedCountry=''){
  const rows=await get('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(title));
@@ -92,10 +89,7 @@ async function loadMovies(){
  const titles=['Dune','Oppenheimer','Barbie','Parasite','The Batman','Everything Everywhere All at Once','The Menu','Poor Things'];
  state.items.push(...await mapLimited(titles,title=>tvSearch(title,'Movies'),2));
 }
-function setFailure(id,label){
- const root=$(id);if(root)root.innerHTML='<p class="dc-empty">'+esc(label)+' could not load right now. Please refresh or try again later; other collections remain available.</p>';
- state.failed.add(id);
-}
+function setFailure(id,label){state.errors[id]=label+' could not load right now. Please refresh or try again later; other collections remain available.';}
 function init(){
  const toggle=$('dc-filter-toggle'),panel=$('dc-filter-panel');
  toggle?.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open))});
@@ -107,15 +101,9 @@ function init(){
   ['year','country','genre','age','kind'].forEach(k=>{const el=$('dc-'+k);if(el)el.value='';state.filters[k]=''});
   render();
  });
- Promise.allSettled([loadAnime(),loadDramas(),loadMovies()]).then(results=>{
-  if(results[0].status==='rejected'){setFailure('dc-anime','Anime');setFailure('dc-anime-movies','Anime films')}
-  if(results[1].status==='rejected'){setFailure('dc-cdrama','Drama');setFailure('dc-kdrama','Drama')}
-  if(results[2].status==='rejected')setFailure('dc-movies','Movies');
+ Promise.allSettled([loadAnime(),loadDramas(),loadMovies()]).then(()=>{
+  for(const [id,label,kind] of [['dc-anime','Anime','Anime'],['dc-anime-movies','Anime films','Anime Movies'],['dc-movies','Movies','Movies'],['dc-cdrama','C-Dramas','C-Drama'],['dc-kdrama','K-Dramas','K-Drama']])if(!state.errors[id]&&!state.items.some(x=>x.kind===kind))setFailure(id,label);
   populateFilters();render();
-  for(const [id,label] of [['dc-anime','Anime'],['dc-anime-movies','Anime films'],['dc-movies','Movies'],['dc-cdrama','C-Dramas'],['dc-kdrama','K-Dramas']]){
-   if(state.failed.has(id))continue;
-   if(!state.items.some(x=>({'dc-anime':'Anime','dc-anime-movies':'Anime Movies','dc-movies':'Movies','dc-cdrama':'C-Drama','dc-kdrama':'K-Drama'})[id]===x.kind))setFailure(id,label);
-  }
  });
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
