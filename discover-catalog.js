@@ -137,8 +137,7 @@ async function loadWikiCollection(kind,titles,id){
  await pool(titles,async details=>{
   try{
    const page=await wikiSearch(details.title);
-   if(!page)return;
-   const record=wikiItem(page,kind);
+   const record=page?wikiItem(page,kind):{title:details.title,poster:'',age:'Not provided',rating:null,summary:'Public artwork and description are not available yet.',url:''};
    found.push({...record,title:details.title,year:String(details.year),releaseDate:details.date,country:details.country||record.country,genre:details.genre||[],kind});
   }catch(_){}
  },2);
