@@ -34,16 +34,17 @@ test('six-destination tile navigation is consistent and fits a 390px mobile view
       const style = getComputedStyle(element);
       return {
         fixed: style.position === 'fixed',
-        columns: style.gridTemplateColumns.split(' ').length,
-        rows: style.gridTemplateRows.split(' ').length,
+        linkTops: [...element.querySelectorAll('a')].map(link => link.getBoundingClientRect().top),
         left: rect.left, right: rect.right, bottom: rect.bottom,
         clientWidth: element.clientWidth, scrollWidth: element.scrollWidth,
         linkRects, viewportWidth: innerWidth, viewportHeight: innerHeight
       };
     });
     expect(geometry.fixed, path).toBeTruthy();
-    expect(geometry.columns, path).toBe(4);
-    expect(geometry.rows, path).toBe(2);
+    expect(geometry.linkTops.every(top => Math.abs(top - geometry.linkTops[0]) <= 2), path).toBeTruthy();
+    for (let i = 1; i < geometry.linkRects.length; i++) {
+      expect(geometry.linkRects[i].left, path).toBeGreaterThanOrEqual(geometry.linkRects[i - 1].right - 1);
+    }
     expect(geometry.left, path).toBeGreaterThanOrEqual(0);
     expect(geometry.right, path).toBeLessThanOrEqual(geometry.viewportWidth);
     expect(geometry.bottom, path).toBeLessThanOrEqual(geometry.viewportHeight + 1);
