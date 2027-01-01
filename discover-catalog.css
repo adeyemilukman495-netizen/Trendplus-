@@ -1,0 +1,36 @@
+/* Discover poster rails and Pina-style catalogue filters */
+.dc-catalog{margin-top:34px!important;margin-bottom:28px!important}
+.dc-catalog-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:18px}
+.dc-eyebrow,.dc-collection-head>div>span{color:#8fb9ff;font-size:.68rem;font-weight:900;letter-spacing:.16em}
+.dc-catalog-top h2{font-size:clamp(1.55rem,3vw,2.2rem);margin:.3rem 0;letter-spacing:-.045em}
+.dc-catalog-top p:not(.dc-eyebrow){color:#a1a8c1;margin:0;font-size:.9rem}
+.dc-filter-toggle{display:flex;align-items:center;gap:9px;flex:0 0 auto;padding:12px 16px;border:1px solid rgba(167,139,250,.35);border-radius:13px;background:#171d34;color:#fff;font-weight:800}
+.dc-filter-toggle span{display:grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:#7655e8;font-size:.72rem}
+.dc-filter-panel{margin:0 0 24px;padding:18px;border:1px solid rgba(167,139,250,.23);border-radius:18px;background:linear-gradient(145deg,#151b31,#0d1224)}
+.dc-filter-panel[hidden]{display:none!important}
+.dc-filter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.dc-filter-grid label{display:grid;gap:7px;color:#b9c1d8;font-size:.78rem;font-weight:750}
+.dc-filter-grid select{width:100%;min-width:0;min-height:43px;padding:0 10px;border:1px solid rgba(183,195,255,.16);border-radius:10px;background:#090f20;color:#f5f6ff}
+.dc-filter-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.dc-filter-actions button{padding:10px 15px;border-radius:10px;background:linear-gradient(110deg,#805ce9,#4d80e8);color:white;font-weight:800}
+.dc-filter-actions #dc-reset{background:#202943;border:1px solid rgba(183,195,255,.18)}
+.dc-filter-actions span{color:#9ca7c2;font-size:.78rem}
+.dc-collection{margin:28px 0 34px}
+.dc-collection-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:13px}
+.dc-collection-head h3{font-size:clamp(1.45rem,3vw,2rem);margin:3px 0 0;letter-spacing:-.05em}
+.dc-collection-head>a{color:#a9b9ff;font-size:.8rem;font-weight:800;text-decoration:none;white-space:nowrap}
+.dc-poster-rail{display:flex;gap:13px;overflow-x:auto;overflow-y:hidden;padding:3px 2px 14px;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#4b4c83 transparent}
+.dc-poster-card{flex:0 0 clamp(142px,17vw,188px);min-width:0;scroll-snap-align:start;overflow:hidden;border:1px solid rgba(183,195,255,.14);border-radius:15px;background:linear-gradient(155deg,#171e35,#0e1428)}
+.dc-poster-link{position:relative;display:block;aspect-ratio:2/3;overflow:hidden;background:#0b1020}
+.dc-poster-link img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.dc-poster-card:hover img{transform:scale(1.045)}
+.dc-rating{position:absolute;left:8px;top:8px;padding:5px 7px;border-radius:7px;background:rgba(5,8,18,.85);color:#fff;font-size:.7rem;font-weight:850}
+.dc-poster-info{padding:10px 10px 12px}
+.dc-poster-info h4{font-size:.88rem;line-height:1.25;margin:0 0 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dc-poster-info p{min-height:28px;margin:0 0 5px;color:#a1a8c1;font-size:.68rem;line-height:1.35}
+.dc-poster-info small{color:#8f9bb8;font-size:.64rem}
+.dc-no-poster{display:grid;place-items:center;width:100%;height:100%;padding:12px;color:#9ba5c1;text-align:center;font-size:.8rem}
+.dc-loading,.dc-empty{flex:1;min-width:200px;padding:20px;border:1px dashed rgba(183,195,255,.18);border-radius:13px;color:#a1a8c1;font-size:.85rem}
+.dc-data-note{margin:0;color:#8490aa;font-size:.72rem;line-height:1.5}
+@media(max-width:760px){.dc-catalog-top{align-items:flex-start;flex-direction:column}.dc-filter-toggle{align-self:flex-start}.dc-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-poster-card{flex-basis:clamp(136px,39vw,166px)}.dc-collection-head{align-items:flex-start}.dc-collection-head>a{font-size:.72rem}}
+@media(max-width:380px){.dc-filter-grid{grid-template-columns:1fr}.dc-poster-card{flex-basis:142px}}
