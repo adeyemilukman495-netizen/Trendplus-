@@ -85,9 +85,22 @@ async function loadDramas(){
  ];
  for(const [kind,country,titles] of lists)state.items.push(...await mapLimited(titles,title=>tvSearch(title,kind,country),2));
 }
+async function wikiMovie(title,article){
+ const data=await get('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(article));
+ const poster=data.thumbnail?.source||data.originalimage?.source||'';
+ if(!poster||data.type!=='standard')return null;
+ const extract=clean(data.extract);
+ const year=(extract.match(/\\b(?:19|20)\\d{2}\\b/)||[])[0]||'';
+ return {title,poster,year,country:'',genre:[],age:'Not provided',rating:null,kind:'Movies',summary:extract,url:data.content_urls?.desktop?.page||data.content_urls?.mobile?.page||'',source:'Wikipedia'};
+}
 async function loadMovies(){
  const titles=['Dune','Oppenheimer','Barbie','Parasite','The Batman','Everything Everywhere All at Once','The Menu','Poor Things'];
- state.items.push(...await mapLimited(titles,title=>tvSearch(title,'Movies'),2));
+ const rows=await mapLimited(titles,title=>tvSearch(title,'Movies'),2);
+ state.items.push(...rows);
+ const known=new Set(rows.map(x=>x.title.toLowerCase()));
+ const wikiTitles=[['Dune','Dune (2021 film)'],['Oppenheimer','Oppenheimer (film)'],['Barbie','Barbie (film)'],['Parasite','Parasite (2019 film)'],['The Batman','The Batman (film)'],['Everything Everywhere All at Once','Everything Everywhere All at Once'],['The Menu','The Menu (2022 film)'],['Poor Things','Poor Things (film)']];
+ const missing=wikiTitles.filter(([title])=>!known.has(title.toLowerCase()));
+ state.items.push(...await mapLimited(missing,([title,article])=>wikiMovie(title,article),2));
 }
 function setFailure(id,label){state.errors[id]=label+' could not load right now. Please refresh or try again later; other collections remain available.';}
 function init(){
