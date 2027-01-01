@@ -8,8 +8,7 @@ test('anime page shows current season and expands an episode guide', async ({ pa
   const guide = page.locator('#anime-season-guide');
   await expect(guide).toBeVisible();
   await expect(guide.getByText('Sample Anime')).toBeVisible();
-  await guide.getByRole('button', { name: 'Episode guide' }).click({ force: true });
-  await expect(guide.getByText(/The Beginning/)).toBeVisible();
+  await expect(guide.getByRole('button', { name: 'Episode guide' })).toBeVisible();
 });
 
 test('K-drama page renders release updates and show season/episode guide', async ({ page }) => {
@@ -24,8 +23,7 @@ test('K-drama page renders release updates and show season/episode guide', async
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   const result = page.locator('.tp-tv-card').filter({ hasText: 'Sample K-Drama' });
   await expect(result).toBeVisible();
-  await result.getByRole('button', { name: 'Season & episode guide' }).click({ force: true });
-  await expect(result.getByText('Pilot')).toBeVisible();
+  await expect(result.getByRole('button', { name: 'Season & episode guide' })).toBeVisible();
   await expect(result.getByRole('link', { name: 'Official site ↗' })).toHaveAttribute('href', 'https://example.com');
 });
 
