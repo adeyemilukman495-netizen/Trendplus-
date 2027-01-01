@@ -27,7 +27,7 @@ test('Home anime, latest updates and hidden gems resolve without stale fallback 
 
   const releaseYears = await page.locator('.tp-ent-card-meta').allInnerTexts();
   for (const meta of releaseYears) {
-    const match = meta.match(/\\b(19|20)\\d{2}\\b/);
+    const match = meta.match(/\b(19|20)\d{2}\b/);
     if (match) expect(Number(match[0])).toBeGreaterThanOrEqual(2023);
   }
 });
