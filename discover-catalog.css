@@ -34,3 +34,16 @@
 .dc-data-note{margin:0;color:#8490aa;font-size:.72rem;line-height:1.5}
 @media(max-width:760px){.dc-catalog-top{align-items:flex-start;flex-direction:column}.dc-filter-toggle{align-self:flex-start}.dc-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dc-poster-card{flex-basis:clamp(136px,39vw,166px)}.dc-collection-head{align-items:flex-start}.dc-collection-head>a{font-size:.72rem}}
 @media(max-width:380px){.dc-filter-grid{grid-template-columns:1fr}.dc-poster-card{flex-basis:142px}}
+
+/* One-tap legal viewing and trailer links */
+.dc-watch-region{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:12px 14px;border:1px solid rgba(167,139,250,.2);border-radius:13px;background:rgba(21,27,49,.72)}
+.dc-watch-region label{font-size:.8rem;font-weight:800;color:#dce3fa}
+.dc-watch-region select{min-height:38px;padding:0 10px;border:1px solid rgba(183,195,255,.2);border-radius:9px;background:#090f20;color:#fff}
+.dc-watch-region span{font-size:.72rem;color:#9ca7c2}
+.dc-watch-actions{display:grid;gap:6px;margin-top:10px}
+.dc-watch-actions a{display:flex;align-items:center;justify-content:center;min-height:34px;padding:7px 9px;border-radius:9px;text-align:center;text-decoration:none;font-size:.69rem;font-weight:850;line-height:1.2}
+.dc-watch-link{background:linear-gradient(110deg,#805ce9,#4d80e8);color:#fff}
+.dc-trailer-link{background:rgba(6,182,212,.09);border:1px solid rgba(6,182,212,.3);color:#67e8f9}
+.dc-download-link{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);color:#6ee7b7}
+.dc-watch-actions a:focus-visible,.dc-watch-region select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(min-width:761px){.dc-watch-actions{grid-template-columns:1fr}.dc-watch-actions a{font-size:.66rem}}
