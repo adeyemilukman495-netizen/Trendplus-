@@ -3,7 +3,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const clean=s=>String(s||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 const CACHE='tp-media-details-v3',TTL=3*864e5;
 const CATEGORIES=new Set(['movies','hollywood','international-movies','bollywood','nollywood','animation','anime','k-drama','c-drama','j-drama','tv-series']);
-const REGIONS=[['ng','Nigeria'],['gh','Ghana'],['za','South Africa'],['in','India'],['us','United States'],['gb','United Kingdom'],['ca','Canada'],['jp','Japan'],['kr','South Korea']];
+const REGIONS=[['ng','Nigeria'],['gh','Ghana'],['za','South Africa'],['ke','Kenya'],['ug','Uganda'],['tz','Tanzania'],['in','India'],['ph','Philippines'],['us','United States'],['gb','United Kingdom'],['ca','Canada'],['au','Australia'],['jp','Japan'],['kr','South Korea']];
 let cache={};
 try{const x=JSON.parse(localStorage.getItem(CACHE)||'null');if(x&&Date.now()-x.time<TTL&&x.data)cache=x.data}catch(_){}
 const all=(window.TP_TOPICS||[]).filter(t=>t&&t.title&&t.article&&CATEGORIES.has(t.category));
