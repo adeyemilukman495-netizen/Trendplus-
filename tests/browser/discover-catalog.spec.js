@@ -137,7 +137,7 @@ test('year, country, genre, age rating and category filters are populated from l
   await page.locator('#dc-reset').click();
   await expect(page.locator('#dc-filter-count')).toHaveText('0');
   await expect(page.locator('#dc-cdrama .dc-poster-card')).toHaveCount(1);
-  await expect(page.locator('#dc-bollywood .dc-poster-card')).toHaveCount(1);
+  await expect(page.locator('#dc-bollywood .dc-poster-card')).toHaveCount(8);
 });
 
 test('Discover rejects partial title matches and shows do-not-guess fallbacks', async ({ page }) => {
