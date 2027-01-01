@@ -154,7 +154,7 @@ async function loadWikiCollection(kind,titles,id){
  await pool(titles,async details=>{
   try{
    const page=await wikiSearch(details.title);
-   if(!page?.thumbnail?.source||! /\\b2026\\b/.test(page.extract||''))return;
+   if(!page?.thumbnail?.source||! /\b2026\b/.test(page.extract||''))return;
    const record=wikiItem(page,kind);
    if(!safe(record.poster))return;
    found.push({...record,title:details.title,year:String(details.year),releaseDate:details.date,country:details.country||record.country,genre:details.genre||[],kind});
