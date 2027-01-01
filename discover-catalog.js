@@ -28,11 +28,29 @@ function wikiItem(page,kind){
  const year=(extract.match(/\b(?:19|20)\d{2}\b/)||[])[0]||'';
  return {title:page.title,poster:page.thumbnail?.source||'',year,country:kind==='Nollywood'?'Nigeria':kind==='Bollywood'?'India':'',genre:[],age:'Not provided',rating:null,kind,summary:extract.slice(0,220),url:'https://en.wikipedia.org/?curid='+page.pageid};
 }
+function watchRegion(){
+ const allowed=['ng','ca','us','gb'];
+ try{const value=localStorage.getItem('tp-film-region')||'ng';return allowed.includes(value)?value:'ng'}catch(_){return 'ng'}
+}
+function authorisedDownload(x){
+ const list=Array.isArray(window.TP_AUTHORIZED_DOWNLOADS)?window.TP_AUTHORIZED_DOWNLOADS:[];
+ const title=norm(x.title);
+ return list.find(item=>{
+  if(!item||item.direct_download!==true||!item.rights_basis||!item.provider)return false;
+  const url=safe(item.url);
+  const names=[item.title,...(Array.isArray(item.titles)?item.titles:[])].filter(Boolean).map(norm);
+  return !!url&&names.includes(title);
+ })||null;
+}
 function card(x){
- const poster=safe(x.poster),meta=[x.year,x.country,x.genre.slice(0,2).join(' · ')].filter(Boolean).join(' • '),rating=Number(x.rating);
+ const poster=safe(x.poster),meta=[x.year,x.country,x.genre.slice(0,2).join(' · ')].filter(Boolean).join(' • '),rating=Number(x.rating),region=watchRegion(),q=encodeURIComponent(x.title);
  const image=poster?'<img loading="lazy" decoding="async" src="'+esc(poster)+'" alt="Poster or artwork for '+esc(x.title)+'" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'dc-no-poster\',textContent:\'Artwork unavailable\'}))">':'<div class="dc-no-poster">Artwork unavailable</div>';
- const href=safe(x.url)||'https://www.google.com/search?q='+encodeURIComponent(x.title+' trailer and details');
- return '<article class="dc-poster-card" data-title="'+esc(x.title)+'"><a class="dc-poster-link" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="Explore '+esc(x.title)+'">'+image+(Number.isFinite(rating)&&rating>0?'<span class="dc-rating">★ '+rating.toFixed(1)+'</span>':'')+'</a><div class="dc-poster-info"><h4>'+esc(x.title)+'</h4><p>'+esc(meta||x.kind)+'</p><small>'+(x.age!=='Not provided'?'Age: '+esc(x.age):'Age rating not provided by source')+'</small></div></article>';
+ const href=safe(x.url)||'https://www.google.com/search?q='+encodeURIComponent(x.title+' details');
+ const watch='https://www.justwatch.com/'+region+'/search?q='+q;
+ const trailer='https://www.youtube.com/results?search_query='+encodeURIComponent(x.title+' official trailer');
+ const file=authorisedDownload(x);
+ const download=file?'<a class="dc-download-link" href="'+esc(safe(file.url))+'" target="_blank" rel="noopener noreferrer">Authorised download ↗</a>':'';
+ return '<article class="dc-poster-card" data-title="'+esc(x.title)+'"><a class="dc-poster-link" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer" aria-label="Explore '+esc(x.title)+'">'+image+(Number.isFinite(rating)&&rating>0?'<span class="dc-rating">★ '+rating.toFixed(1)+'</span>':'')+'</a><div class="dc-poster-info"><h4>'+esc(x.title)+'</h4><p>'+esc(meta||x.kind)+'</p><small>'+(x.age!=='Not provided'?'Age: '+esc(x.age):'Age rating not provided by source')+'</small><div class="dc-watch-actions"><a class="dc-watch-link" href="'+esc(watch)+'" target="_blank" rel="noopener noreferrer">Find where to watch ↗</a><a class="dc-trailer-link" href="'+esc(trailer)+'" target="_blank" rel="noopener noreferrer">YouTube trailer ↗</a>'+download+'</div></div></article>';
 }
 function fillSelect(id,values,placeholder){
  const el=$(id);if(!el)return;
@@ -120,6 +138,8 @@ async function loadWikiCollection(kind,titles,country,id){
  if(!found.length)state.errors[id]=kind+' posters could not be verified from the public catalogue right now.';
 }
 function init(){
+ const regionSelect=$('dc-watch-region');
+ if(regionSelect){regionSelect.value=watchRegion();regionSelect.addEventListener('change',()=>{try{localStorage.setItem('tp-film-region',regionSelect.value)}catch(_){};render()})}
  const toggle=$('dc-filter-toggle'),panel=$('dc-filter-panel');
  toggle?.addEventListener('click',()=>{const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open))});
  $('dc-apply')?.addEventListener('click',()=>{['year','country','genre','age','kind'].forEach(k=>{const el=$('dc-'+k);state.filters[k]=el?el.value:''});render()});
