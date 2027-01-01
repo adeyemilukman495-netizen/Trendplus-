@@ -97,38 +97,66 @@ async function pool(items,worker,limit=2){
   while(true){const index=next++;if(index>=items.length)return;try{await worker(items[index],index)}catch(_){}await sleep(350)}
  }));
 }
-async function loadAnime(){
- const id='dc-anime';state.status[id]='loading';render();
- let anime=[],hidden=[];
- try{
-  const url='https://kitsu.io/api/edge/anime?filter%5BseasonYear%5D=2026&include=genres&sort=-startDate&page%5Blimit%5D=40';
-  const response=await fetch(url,{headers:{Accept:'application/vnd.api+json'}});
-  if(!response.ok)throw Error('Kitsu HTTP '+response.status);
-  const payload=await response.json();
-  const rows=Array.isArray(payload.data)?payload.data:[];
-  const genreMap=new Map((payload.included||[]).filter(x=>x.type==='genres').map(x=>[String(x.id),x.attributes?.name]));
-  const mapped=rows.map(row=>{
-   const a=row.attributes||{},date=String(a.startDate||''),year=Number(date.slice(0,4));
-   return {title:a.titles?.en||a.titles?.en_jp||a.canonicalTitle||'',poster:a.posterImage?.large||a.posterImage?.medium||a.coverImage?.large||'',year:String(year||''),country:'Japan',genre:(row.relationships?.genres?.data||[]).map(g=>genreMap.get(String(g.id))).filter(Boolean),age:a.ageRating||'Not provided',rating:Number.isFinite(Number(a.averageRating))?Number(a.averageRating)/10:null,kind:'Anime',summary:clean(a.synopsis||a.description),url:'https://kitsu.io/anime/'+encodeURIComponent(a.slug||row.id),members:Number(a.userCount)||0,startDate:date};
-  }).filter(x=>x.title&&x.year==='2026'&&safe(x.poster));
-  anime=mapped.slice().sort((a,b)=>String(b.startDate).localeCompare(String(a.startDate)));
-  hidden=mapped.filter(x=>x.members>0&&x.members<=250000&&Number(x.rating)>=6.8)
-   .sort((a,b)=>Number(b.rating)-Number(a.rating)||Number(a.members)-Number(b.members));
-  if(hidden.length<4)hidden=mapped.filter(x=>x.members>0&&x.members<=500000&&Number(x.rating)>=6.2)
-   .sort((a,b)=>Number(b.rating)-Number(a.rating)||Number(a.members)-Number(b.members));
-  updateCollection(id,anime,'No 2026 anime with verified poster artwork are available from the catalogue right now.');
-  updateCollection('dc-hidden-gems',hidden.map(x=>({...x,kind:'Hidden Gems'})),'No 2026 hidden-gem anime currently meet the rating, audience and poster-artwork checks.');
- }catch(_){
-  updateCollection(id,[],'The 2026 anime catalogue could not load. Check your connection and refresh.');
-  updateCollection('dc-hidden-gems',[],'2026 hidden gems are unavailable because the anime catalogue did not respond.');
- }
+async function loadAnimeMovies(){
  const movieId='dc-anime-movies';state.status[movieId]='loading';render();
  try{
-  await sleep(1200);
-  const data=await get('https://api.jikan.moe/v4/anime?type=movie&order_by=start_date&sort=desc&limit=24');
+  const year=new Date().getFullYear();
+  const data=await get('https://api.jikan.moe/v4/anime?type=movie&start_date='+(year-1)+'-01-01&order_by=start_date&sort=desc&limit=24');
   const movies=(data.data||[]).filter(x=>x.type==='Movie').map(x=>animeItem(x,'Anime Movies')).filter(x=>safe(x.poster));
-  updateCollection(movieId,movies,movies.length?'':'No anime films with verified poster artwork were returned by the source.');
+  updateCollection(movieId,movies,movies.length?'':'No recent anime films with verified poster artwork were returned by the source.');
  }catch(_){updateCollection(movieId,[],'Anime film catalogue could not load. Check your connection and tap Refresh.')}
+}
+async function loadAnime(){
+ const movieJob=loadAnimeMovies();
+ const id='dc-anime';state.status[id]='loading';render();
+ let mapped=[];
+ try{
+  const years=[new Date().getFullYear(),new Date().getFullYear()-1];
+  const payloads=await Promise.all(years.map(async year=>{
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+   try{
+    const url='https://kitsu.io/api/edge/anime?filter%5BseasonYear%5D='+encodeURIComponent(String(year))+'&include=genres&sort=-startDate&page%5Blimit%5D=40';
+    const response=await fetch(url,{headers:{Accept:'application/vnd.api+json'},signal:controller.signal});
+    if(!response.ok)throw Error('Kitsu HTTP '+response.status);
+    return await response.json();
+   }finally{clearTimeout(timer)}
+  }));
+  const rows=payloads.flatMap(payload=>Array.isArray(payload.data)?payload.data:[]);
+  const included=payloads.flatMap(payload=>payload.included||[]);
+  const genreMap=new Map(included.filter(x=>x.type==='genres').map(x=>[String(x.id),x.attributes?.name]));
+  mapped=Array.from(new Map(rows.filter(row=>row&&row.id).map(row=>[String(row.id),row])).values()).map(row=>{
+   const a=row.attributes||{},date=String(a.startDate||''),year=Number(date.slice(0,4));
+   return {title:a.titles?.en||a.titles?.en_jp||a.canonicalTitle||'',poster:a.posterImage?.large||a.posterImage?.medium||a.coverImage?.large||'',year:String(year||''),country:'Japan',genre:(row.relationships?.genres?.data||[]).map(g=>genreMap.get(String(g.id))).filter(Boolean),age:a.ageRating||'Not provided',rating:Number.isFinite(Number(a.averageRating))?Number(a.averageRating)/10:null,kind:'Anime',summary:clean(a.synopsis||a.description),url:'https://kitsu.io/anime/'+encodeURIComponent(a.slug||row.id),members:Number(a.userCount)||0,startDate:date};
+  }).filter(x=>x.title&&Number(x.year)>=new Date().getFullYear()-1&&Number(x.year)<=new Date().getFullYear()+1&&safe(x.poster));
+ }catch(_){mapped=[]}
+ if(!mapped.length){
+  try{
+   const year=new Date().getFullYear(),startDate=(year-1)+'-01-01',endDate=(year+1)+'-12-31';
+   const [catalogue,now,upcoming]=await Promise.all([
+    get('https://api.jikan.moe/v4/anime?start_date='+startDate+'&end_date='+endDate+'&order_by=start_date&sort=desc&limit=25'),
+    get('https://api.jikan.moe/v4/seasons/now?limit=25'),
+    get('https://api.jikan.moe/v4/seasons/upcoming?limit=25')
+   ]);
+   const rows=[...(catalogue.data||[]),...(now.data||[]),...(upcoming.data||[])];
+   const seen=new Set();
+   mapped=rows.filter(x=>{const key=x.mal_id||x.url;if(!key||seen.has(key))return false;seen.add(key);return true})
+    .map(x=>({...animeItem(x,'Anime'),members:Number(x.members)||0}))
+    .filter(x=>x.title&&x.poster&&Number(x.year)>=year-1&&Number(x.year)<=year+1);
+  }catch(_){mapped=[]}
+ }
+ mapped.sort((a,b)=>String(b.startDate||'').localeCompare(String(a.startDate||''))||Number(b.year)-Number(a.year)||Number(b.rating)-Number(a.rating));
+ const hidden=mapped.filter(x=>x.members>0&&x.members<=250000&&Number(x.rating)>=6.8)
+  .sort((a,b)=>Number(b.rating)-Number(a.rating)||Number(a.members)-Number(b.members));
+ const gems=hidden.length>=4?hidden:mapped.filter(x=>x.members>0&&x.members<=500000&&Number(x.rating)>=6.2)
+  .sort((a,b)=>Number(b.rating)-Number(a.rating)||Number(a.members)-Number(b.members));
+ if(mapped.length){
+  updateCollection(id,mapped,'No recent anime with verified poster artwork are available.');
+  updateCollection('dc-hidden-gems',gems.map(x=>({...x,kind:'Hidden Gems'})),'No recent hidden gems currently meet the rating, audience and poster-artwork checks.');
+ }else{
+  updateCollection(id,[],'The live anime catalogue could not load. Check your connection and refresh.');
+  updateCollection('dc-hidden-gems',[],'Hidden gems are unavailable because the anime catalogue did not respond.');
+ }
+ await movieJob;
 }
 async function tvSearch(title,kind,expectedCountry){
  const rows=await get('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(title));
