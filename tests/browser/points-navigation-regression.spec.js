@@ -19,14 +19,11 @@ test('Earn & Points page renders the controls required by its points controller'
   }
 });
 
-test('homepage navigation exposes the Daily Duel destination', async ({ request }) => {
+test('homepage uses the current entertainment-first experience without the retired Daily Duel link', async ({ request }) => {
   const html = await (await request.get('/index.html')).text();
-  expect(html).toContain('href="./challenge.html">Daily Duel</a>');
-});
-
-test('Daily Duel offers a working route to Pulse Points', async ({ request }) => {
-  const html = await (await request.get('/challenge.html')).text();
-  expect(html).toContain('href="./earn.html"');
+  expect(html).toContain('id="tp-ent-title"');
+  expect(html).toContain('Find your next');
+  expect(html).not.toContain('href="./challenge.html">Daily Duel</a>');
 });
 
 test('legacy points URL forwards visitors to the complete Earn & Points page', async ({ request }) => {
