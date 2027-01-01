@@ -28,32 +28,19 @@ const normal=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 async function findTv(title,kind){try{const rows=await get('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(title));const hit=(rows||[]).map(x=>x.show).find(s=>s&&normal(s.name)===normal(title));return hit&&(kind!=='Movie'||hit.type==='Movie')?tvItem(hit,kind):null}catch(_){return null}}
 async function lookupMany(titles,kind){const out=[];for(let i=0;i<titles.length;i+=4){const batch=await Promise.all(titles.slice(i,i+4).map(t=>findTv(t,kind)));out.push(...batch.filter(Boolean));if(i+4<titles.length)await new Promise(r=>setTimeout(r,250))}return out}
 const JIKAN_CACHE='tp-home-jikan-v2',JIKAN_TTL=30*60*1000;
-async function getJikan(path){const key=JIKAN_CACHE+':'+path;try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&Date.now()-saved.time<JIKAN_TTL&&saved.value)return saved.value}catch(_){}let lastError;for(let attempt=0;attempt<2;attempt++){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);try{const response=await fetch('https://api.jikan.moe/v4/'+path,{headers:{Accept:'application/json'},signal:controller.signal});if(!response.ok)throw new Error('Jikan catalogue returned '+response.status);const value=await response.json();try{localStorage.setItem(key,JSON.stringify({time:Date.now(),value}))}catch(_){}return value}catch(error){lastError=error;if(attempt===0)await new Promise(r=>setTimeout(r,1400))}finally{clearTimeout(timer)}}throw lastError||new Error('Anime catalogue unavailable')}
+async function getJikan(path){const key=JIKAN_CACHE+':'+path;try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&Date.now()-saved.time<JIKAN_TTL&&saved.value)return saved.value}catch(_){}let lastError;for(let attempt=0;attempt<2;attempt++){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);try{const response=await fetch('https://api.jikan.moe/v4/'+path,{headers:{Accept:'application/json'},signal:controller.signal});if(!response.ok)throw new Error('Jikan catalogue returned '+response.status);const value=await response.json();try{localStorage.setItem(key,JSON.stringify({time:Date.now(),value}))}catch(_){}return value}catch(error){lastError=error;if(attempt===0)await new Promise(r=>setTimeout(r,1400))}finally{clearTimeout(timer)}}throw lastError||new Error('Anime catalogue unavailable')}
 function uniqueAnime(items){const seen=new Set();return items.filter(a=>{if(!a||!a.mal_id||seen.has(a.mal_id))return false;seen.add(a.mal_id);return true})}
 function recentAnime(items){return uniqueAnime(items).filter(a=>Number(a.year||a.aired?.prop?.from?.year||0)>=2023)}
 async function loadAnime(){
  const request=async path=>{try{const data=await getJikan(path);return Array.isArray(data.data)?data.data:[]}catch(_){return []}};
  const current=await request('seasons/now?limit=18');
- await new Promise(r=>setTimeout(r,1300));
+ await new Promise(r=>setTimeout(r,1100));
  const upcoming=await request('seasons/upcoming?limit=18');
  const currentRecent=recentAnime(current.concat(upcoming));
- let gemPool=currentRecent.slice();
- let gems=gemPool.filter(a=>a.members>0&&a.members<=250000&&Number(a.score)>=7).sort((a,b)=>Number(b.score)-Number(a.score));
- if(gems.length<6){
-  await new Promise(r=>setTimeout(r,1300));
-  const recentRated=await request('anime?order_by=score&sort=desc&min_score=7.5&max_members=250000&start_date=2023-01-01&limit=25&sfw=true');
-  gemPool=recentAnime(gemPool.concat(recentRated));
-  gems=gemPool.filter(a=>a.members>0&&a.members<=250000&&Number(a.score)>=7).sort((a,b)=>Number(b.score)-Number(a.score));
- }
- if(gems.length<6){
-  await new Promise(r=>setTimeout(r,1300));
-  const popular=await request('top/anime?filter=bypopularity&limit=25');
-  gemPool=recentAnime(gemPool.concat(popular));
-  gems=gemPool.filter(a=>a.members>0&&a.members<=500000&&Number(a.score)>=7).sort((a,b)=>Number(b.score)-Number(a.score));
- }
- const widerGems=gemPool.filter(a=>a.members>0&&a.members<=500000&&Number(a.score)>=7).sort((a,b)=>Number(b.score)-Number(a.score));
- const anime=currentRecent.sort((a,b)=>Number(b.year||0)-Number(a.year||0)||Number(b.score||0)-Number(a.score||0));
- const latest=currentRecent.sort((a,b)=>String(b.aired?.from||'').localeCompare(String(a.aired?.from||''))||Number(b.year||0)-Number(a.year||0));
+ const gems=currentRecent.filter(a=>a.members>0&&a.members<=250000&&Number(a.score)>=7).sort((a,b)=>Number(b.score)-Number(a.score));
+ const widerGems=currentRecent.filter(a=>a.members>0&&a.members<=500000&&Number(a.score)>=6.5).sort((a,b)=>Number(b.score)-Number(a.score));
+ const anime=currentRecent.slice().sort((a,b)=>Number(b.year||0)-Number(a.year||0)||Number(b.score||0)-Number(a.score||0));
+ const latest=currentRecent.slice().sort((a,b)=>String(b.aired?.from||'').localeCompare(String(a.aired?.from||''))||Number(b.year||0)-Number(a.year||0));
  render('tp-ent-anime',anime.slice(0,12).map(animeItem),'Recent anime could not be loaded from the live catalogue. Please retry in a moment.');
  render('tp-ent-gems',(gems.length?gems:widerGems).slice(0,12).map(animeItem),'No recent high-rated, lower-audience anime are available right now. The list will refresh when the catalogue responds.');
  render('tp-ent-latest',latest.slice(0,12).map(animeItem),'Current and upcoming anime releases could not be loaded right now. Please check again shortly.');
