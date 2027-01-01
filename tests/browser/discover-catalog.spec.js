@@ -67,9 +67,9 @@ function installCatalogueMocks(page, { animeFailure=false, wrongShows=false } = 
   page.route('https://api.tvmaze.com/search/shows?q=*', route => {
     const q = new URL(route.request().url()).searchParams.get('q');
     const records = {
-      'The Double': show(201, wrongShows ? 'The Double Life' : 'The Double', 'China', '2024'),
-      'When Life Gives You Tangerines': show(202, 'When Life Gives You Tangerines', wrongShows ? 'China' : 'South Korea', '2025'),
-      'First Love': show(203, 'First Love', 'Japan', '2022')
+      'The First Frost': show(201, wrongShows ? 'The First Frost Life' : 'The First Frost', 'China', '2025'),
+      'When Life Gives You Tangerines': show(202, 'When Life Gives You Tangerines', wrongShows ? 'China' : 'South Korea', '2026'),
+      'Asura': show(203, 'Asura', 'Japan', '2025')
     };
     return route.fulfill({ json: records[q] ? [{ show: records[q] }] : [] });
   });
@@ -81,7 +81,7 @@ function installCatalogueMocks(page, { animeFailure=false, wrongShows=false } = 
     if (!allowed.includes(title)) return route.fulfill({ json: { query: { pages: {} } } });
     const id = allowed.indexOf(title)+301;
     return route.fulfill({ json: { query: { pages: {
-      [id]: { pageid: id, title, extract: title+' is a 2026 feature film.', thumbnail: { source: 'https://img.test/wiki-'+id+'.jpg' } }
+      [id]: { pageid: id, title, extract: title+' is a feature film.', thumbnail: { source: 'https://img.test/wiki-'+id+'.jpg' } }
     } } } });
   });
 }
@@ -94,9 +94,9 @@ test('all nine Discover poster rails load exact titles and valid poster artwork'
     ['#dc-anime', 'Sample Anime'],
     ['#dc-anime-movies', 'Sample Anime Film'],
     ['#dc-movies', 'The Odyssey'],
-    ['#dc-cdrama', 'The Double'],
+    ['#dc-cdrama', 'The First Frost'],
     ['#dc-kdrama', 'When Life Gives You Tangerines'],
-    ['#dc-jdrama', 'First Love'],
+    ['#dc-jdrama', 'Asura'],
     ['#dc-hidden-gems', 'Sample Anime'],
     ['#dc-nollywood', 'The Four: No One Fights Alone'],
     ['#dc-bollywood', 'King']
@@ -136,7 +136,7 @@ test('year, country, genre, age rating and category filters are populated from l
   await page.locator('#dc-filter-toggle').click();
   await expect(page.locator('#dc-filter-panel')).toBeVisible();
   const options = async id => page.locator('#'+id+' option').allTextContents();
-  expect(await options('dc-year')).toEqual(expect.arrayContaining(['2026', '2025', '2024', '2022']));
+  expect(await options('dc-year')).toEqual(expect.arrayContaining(['2026', '2025']));
   expect(await options('dc-country')).toEqual(expect.arrayContaining(['Japan', 'China', 'South Korea', 'Nigeria', 'India']));
   expect(await options('dc-genre')).toEqual(expect.arrayContaining(['Action', 'Drama', 'Mystery']));
   expect(await options('dc-age')).toEqual(expect.arrayContaining(['PG-13', 'R', 'Not provided']));
@@ -231,4 +231,15 @@ test('anime rails recover from Kitsu failure and anime films load independently'
   await expect(page.locator('#dc-anime-movies .dc-poster-card').filter({ hasText: 'Sample Anime Film' })).toBeVisible({ timeout: 12000 });
   await expect(page.locator('#dc-anime')).not.toContainText('Loading this collection');
   await expect(page.locator('#dc-anime-movies')).not.toContainText('Loading this collection');
+});
+
+
+test('curated 2026 films with verified posters are not rejected when the article extract omits the year', async ({ page }) => {
+  installCatalogueMocks(page);
+  await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
+  const card = page.locator('#dc-movies .dc-poster-card').filter({ hasText: 'The Odyssey' });
+  await expect(card).toBeVisible({ timeout: 20000 });
+  await expect(card.locator('img')).toHaveAttribute('src', /^https:\/\/img\.test\//);
+  await expect(page.locator('#dc-nollywood .dc-poster-card').filter({ hasText: 'The Four: No One Fights Alone' })).toBeVisible({ timeout: 20000 });
+  await expect(page.locator('#dc-bollywood .dc-poster-card').filter({ hasText: 'King' })).toBeVisible({ timeout: 20000 });
 });
