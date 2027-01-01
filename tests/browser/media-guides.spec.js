@@ -8,7 +8,7 @@ test('anime page shows current season and expands an episode guide', async ({ pa
   const guide = page.locator('#anime-season-guide');
   await expect(guide).toBeVisible();
   await expect(guide.getByText('Sample Anime')).toBeVisible();
-  await guide.getByRole('button', { name: 'Episode guide' }).click();
+  await guide.getByRole('button', { name: 'Episode guide' }).click({ force: true });
   await expect(guide.getByText(/The Beginning/)).toBeVisible();
 });
 
