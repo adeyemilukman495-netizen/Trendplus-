@@ -75,6 +75,7 @@ function render(){
  const active=Object.values(state.filters).filter(Boolean).length;
  if($('dc-filter-count'))$('dc-filter-count').textContent=String(active);
  if($('dc-filter-status'))$('dc-filter-status').textContent=active?state.items.filter(matches).length+' matching titles across '+new Set(state.items.filter(matches).map(x=>x.kind)).size+' categories.':'Filters apply across every collection. '+state.items.length+' titles loaded so far.';
+ renderActiveFilters();
 }
 function applyFilters(){['year','country','genre','age','kind'].forEach(k=>{const el=$('dc-'+k);state.filters[k]=el?el.value:''});render()}
 function renderActiveFilters(){
