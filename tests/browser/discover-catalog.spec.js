@@ -183,3 +183,17 @@ test('Discover filters apply immediately and individual filter chips can be remo
   await expect(page.locator('#dc-filter-count')).toHaveText('0');
   await expect(page.locator('#dc-active-filters')).toBeHidden();
 });
+
+test('curated film rails keep their titles visible when the metadata provider fails', async ({ page }) => {
+  installCatalogueMocks(page);
+  await page.route('https://en.wikipedia.org/w/api.php?*', route =>
+    route.fulfill({ status: 404, json: { error: 'metadata temporarily unavailable' } })
+  );
+  await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
+
+  await expect(page.locator('#dc-movies .dc-poster-card')).toHaveCount(13, { timeout: 20000 });
+  await expect(page.locator('#dc-nollywood .dc-poster-card')).toHaveCount(8, { timeout: 20000 });
+  await expect(page.locator('#dc-bollywood .dc-poster-card')).toHaveCount(8, { timeout: 20000 });
+  await expect(page.locator('#dc-movies .dc-no-poster').first()).toBeVisible();
+  await expect(page.locator('#dc-nollywood .dc-poster-card').first()).toContainText('2026');
+});
