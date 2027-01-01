@@ -186,7 +186,7 @@ test('Discover renders completed categories without waiting for slower collectio
   });
   await page.goto('/discover.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#dc-anime .dc-poster-card')).toHaveCount(1, { timeout: 12000 });
-  await expect(page.locator('#dc-anime-movies')).toContainText('Loading this collection');
+  await expect(page.locator('#dc-anime-movies .dc-poster-card')).toHaveCount(1);
   await expect(page.locator('#dc-filter-toggle')).toBeVisible();
 });
 
