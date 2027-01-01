@@ -41,23 +41,17 @@ for(const [key,label,href,icon] of items){
 document.querySelectorAll('.tp-bottom-nav').forEach(existing=>existing.remove());
 document.body.append(nav);
 function applyNavLayout(){
- const mobile=window.matchMedia('(max-width:760px)').matches;
  nav.style.setProperty('position','fixed','important');
- if(mobile){
-  nav.style.setProperty('display','grid','important');
-  nav.style.setProperty('grid-template-columns','repeat(4,minmax(0,1fr))','important');
-  nav.style.setProperty('grid-template-rows','repeat(2,58px)','important');
-  nav.style.setProperty('grid-auto-flow','row','important');
-  nav.style.setProperty('left','0','important');nav.style.setProperty('right','0','important');
-  nav.style.setProperty('top','auto','important');nav.style.setProperty('bottom','0','important');
-  nav.style.setProperty('width','100%','important');
- }else{
-  nav.style.setProperty('display','flex','important');
-  ['grid-template-columns','grid-template-rows','grid-auto-flow'].forEach(k=>nav.style.removeProperty(k));
-  nav.style.setProperty('left','0','important');nav.style.setProperty('top','0','important');
-  nav.style.setProperty('right','auto','important');nav.style.setProperty('bottom','0','important');
-  nav.style.setProperty('width','78px','important');
- }
+ nav.style.setProperty('display','flex','important');
+ nav.style.setProperty('flex-direction','row','important');
+ nav.style.setProperty('flex-wrap','nowrap','important');
+ nav.style.setProperty('left','50%','important');
+ nav.style.setProperty('right','auto','important');
+ nav.style.setProperty('top','auto','important');
+ nav.style.setProperty('bottom','0','important');
+ nav.style.setProperty('width','min(100%, 1120px)','important');
+ nav.style.setProperty('transform','translateX(-50%)','important');
+ ['grid-template-columns','grid-template-rows','grid-auto-flow','grid-auto-columns'].forEach(k=>nav.style.removeProperty(k));
 }
 applyNavLayout();
 window.addEventListener('resize',applyNavLayout,{passive:true});
