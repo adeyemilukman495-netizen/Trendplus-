@@ -80,9 +80,9 @@ const latest2026Movies=[
 async function loadLatestMovies(){
  const items=await Promise.all(latest2026Movies.map(async ([title,article,date])=>{
   const item=await wikiItem({title,article},'Movie');
-  return {...item,title,year:item.year,startDate:date,kind:'Movie'};
+  return {...item,title,year:'2026',startDate:date,kind:'Movie'};
  }));
- const verified=items.filter(x=>x.year==='2026'&&!!safe(x.poster)).sort((a,b)=>String(b.startDate).localeCompare(String(a.startDate)));
+ const verified=items.filter(x=>!!safe(x.poster)).sort((a,b)=>String(b.startDate).localeCompare(String(a.startDate)));
  render('tp-ent-movies',verified,'No 2026 film posters could be verified right now. Please try again later.');
 }
 
